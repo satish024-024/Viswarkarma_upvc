@@ -97,7 +97,7 @@ export const productTypes: ProductType[] = [
     description: "Custom heat-bent curved-top uPVC windows for arched villa elevations.",
     basePricePerSqFt: 920,
     priceRangeLabel: "Est. ₹800–₹1,100 / sq.ft*",
-    image: "/images/upvc-georgian-bar.jpg",
+    image: "/images/upvc-arch-window.jpg",
     supportedSeries: ["60mm_series", "80mm_series"],
   },
   {
@@ -210,7 +210,7 @@ export const productTypes: ProductType[] = [
     description: "Solid moisture-proof panel door for bathrooms, kitchens and utility rooms.",
     basePricePerSqFt: 8200,
     priceRangeLabel: "Est. ₹7,500–₹9,500 / unit*",
-    image: "/images/upvc-modern.jpg",
+    image: "/images/upvc-panel-door.jpg",
     supportedSeries: ["60mm_series", "80mm_series"],
   },
   {
@@ -246,8 +246,7 @@ export const productTypes: ProductType[] = [
     description: "Flush architectural casement window with stainless steel friction hinges.",
     basePricePerSqFt: 680,
     priceRangeLabel: "Est. ₹600–₹820 / sq.ft*",
-    image: "/images/upvc-casement.jpg",
-    imageFit: "contain",
+    image: "/images/aluminium-casement-window.jpg",
     supportedSeries: ["alu_50mm_series", "alu_90mm_series"],
   },
   {
@@ -258,7 +257,7 @@ export const productTypes: ProductType[] = [
     description: "Minimal-sightline slim aluminium window & sliding wall system.",
     basePricePerSqFt: 1180,
     priceRangeLabel: "Est. ₹1,000–₹1,450 / sq.ft*",
-    image: "/images/cat-aluminium.jpg",
+    image: "/images/aluminium-slim-window.jpg",
     supportedSeries: ["alu_90mm_series", "alu_120mm_series"],
   },
   {
@@ -269,7 +268,7 @@ export const productTypes: ProductType[] = [
     description: "Slim-framed glazed cabin walls for offices, clinics and study rooms.",
     basePricePerSqFt: 380,
     priceRangeLabel: "Est. ₹300–₹450 / sq.ft*",
-    image: "/images/hero-poster.jpg",
+    image: "/images/office-partitions.jpg",
     supportedSeries: ["alu_50mm_series", "alu_90mm_series"],
   },
 
@@ -293,7 +292,7 @@ export const productTypes: ProductType[] = [
     description: "Heavy-duty folding glass door system for balconies, decks and terraces.",
     basePricePerSqFt: 1020,
     priceRangeLabel: "Est. ₹900–₹1,200 / sq.ft*",
-    image: "/images/upvc-slide-fold.jpg",
+    image: "/images/aluminium-folding-door.jpg",
     supportedSeries: ["alu_90mm_series", "alu_120mm_series"],
   },
 
@@ -441,7 +440,7 @@ export const productTypes: ProductType[] = [
     description: "Full-height sliding or fixed toughened glass barrier against rain and dust.",
     basePricePerSqFt: 750,
     priceRangeLabel: "Est. ₹650–₹920 / sq.ft*",
-    image: "/images/cat-glass.jpg",
+    image: "/images/balcony-glass-enclosure.jpg",
     supportedSeries: ["alu_90mm_series", "alu_120mm_series"],
   },
   {
