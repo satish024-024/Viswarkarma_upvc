@@ -28,11 +28,27 @@ export default function Homepage() {
   useEffect(() => {
     let raf = 0;
     let target = 0;
-    const tick = () => {
+    let progress = 0;
+    let requested = -1;
+    let last = 0;
+    // ChatGPT Astra technique: frame-quantized seeks, never queue while seeking, smooth push-in zoom.
+    const tick = (now: number) => {
       const video = videoRef.current;
-      if (video && video.duration && !video.seeking) {
-        const diff = target - video.currentTime;
-        if (Math.abs(diff) > 0.02) video.currentTime += diff * 0.35;
+      const dt = last ? Math.min(now - last, 64) : 16;
+      last = now;
+      progress += (target - progress) * (1 - Math.exp(-dt / 58));
+      if (Math.abs(target - progress) < 0.0005) progress = target;
+      if (video && video.duration) {
+        const ease = progress * progress * (3 - 2 * progress);
+        video.style.transform = `scale(${1 + 0.12 * ease})`;
+        if (!video.seeking && video.readyState) {
+          const end = Math.max(0, Math.round(video.duration * 24) - 1);
+          const frame = Math.round(progress * end);
+          if (requested !== frame) {
+            requested = frame;
+            video.currentTime = frame === 0 ? 0 : (frame + 0.25) / 24;
+          }
+        }
       }
       raf = requestAnimationFrame(tick);
     };
@@ -41,7 +57,7 @@ export default function Homepage() {
       if (!hero || !video || !video.duration) return;
       const total = hero.offsetHeight - window.innerHeight;
       const progress = Math.min(1, Math.max(0, window.scrollY / total));
-      target = progress * video.duration;
+      target = progress;
     };
     onScroll();
     raf = requestAnimationFrame(tick);
@@ -55,7 +71,7 @@ export default function Homepage() {
       {/* 1. HERO: scroll plays the door-opening video */}
       <section ref={heroRef} className="relative h-[220vh]">
         <div className="sticky top-0 h-screen overflow-hidden">
-          <video ref={videoRef} src="/hero-video.mp4" poster="/images/hero-poster.jpg" muted playsInline preload="auto" aria-label="Sliding door opening" className="absolute inset-0 h-full w-full object-cover"><source src="/hero-video-mobile.mp4" media="(max-width: 768px)" type="video/mp4" /></video>
+          <video ref={videoRef} poster="/door/wide.jpg" muted playsInline preload="auto" disablePictureInPicture aria-label="Sliding door opening" className="absolute inset-0 h-full w-full object-cover origin-[48%_45%] md:origin-[64%_45%]"><source src="/door/portrait.mp4" media="(max-aspect-ratio: 4/5)" type="video/mp4" /><source src="/door/wide.mp4" type="video/mp4" /></video>
           <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/55 to-transparent" />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
             <div className="max-w-2xl space-y-6">
