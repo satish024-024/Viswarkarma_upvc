@@ -19,7 +19,7 @@ export const serviceVerticals: ServiceVertical[] = [
     title: "uPVC Windows & Doors",
     slug: "upvc",
     description: "uPVC profiles with thermal insulation, sound reduction, water-tight sealing and multi-point locking security. Custom sizes for homes and villas in Rajahmundry.",
-    image: "/images/upvc-sliding.jpg",
+    image: "/images/cat-upvc.jpg",
     system: "upvc",
     features: ["Profile Warranty Support", "Multi-point Locking Systems", "Steel Reinforcement Core", "Sound Insulation", "Low Maintenance"]
   },
@@ -28,7 +28,7 @@ export const serviceVerticals: ServiceVertical[] = [
     title: "Aluminium Windows & Doors",
     slug: "aluminium",
     description: "Slim aluminium systems for large openings and modern elevations, fabricated to size at our Bommuru workshop.",
-    image: "/images/upvc-casement.jpg",
+    image: "/images/cat-aluminium.jpg",
     system: "aluminium",
     features: ["Slim Profiles", "Large Opening Options", "Anodized & Powder Coated Finishes", "Strong Structural Frames"]
   },
@@ -37,7 +37,7 @@ export const serviceVerticals: ServiceVertical[] = [
     title: "Mosquito Mesh Systems",
     slug: "mosquito-mesh",
     description: "Pleated, sliding and roll-up mosquito mesh fitted into window and door profiles, including wide balcony doors.",
-    image: "/images/ss-mesh.jpg",
+    image: "/images/cat-mesh.jpg",
     system: "mesh",
     features: ["Pleated, Sliding & Roll-up systems", "Stainless Steel Mesh Options", "Fiberglass Mesh", "Smooth Operation"]
   },
@@ -46,7 +46,7 @@ export const serviceVerticals: ServiceVertical[] = [
     title: "Glass Railing & Structural Glass",
     slug: "glass-railing",
     description: "Frameless glass railings for balconies, elevation glass and toughened glass work, measured and installed by our team.",
-    image: "/images/glass-sliding-door.jpg",
+    image: "/images/cat-glass.jpg",
     system: "glass",
     features: ["Toughened & Laminated Safety Glass", "Stainless Steel Fittings", "Balcony Glass Railing", "Elevation Glass"]
   }
