@@ -21,6 +21,12 @@ import { formatTelHref, formatWhatsAppHref } from '@/lib/utils';
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc';
 
+const SORT_OPTIONS: { value: SortOption; label: string }[] = [
+  { value: 'featured', label: 'Featured' },
+  { value: 'price-asc', label: 'Low to High' },
+  { value: 'price-desc', label: 'High to Low' },
+];
+
 export default function CatalogueClient() {
   const [selectedCategory, setSelectedCategory] = useState<CatalogueCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -164,21 +170,34 @@ export default function CatalogueClient() {
               )}
             </div>
 
-            <div className="flex items-center gap-2 sm:w-56">
+            <div
+              className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              role="radiogroup"
+              aria-label="Sort products by price"
+            >
               <SlidersHorizontal
-                className="w-4 h-4 text-brand-muted shrink-0 hidden sm:block"
+                className="w-3.5 h-3.5 text-brand-muted shrink-0 mr-0.5"
                 aria-hidden="true"
               />
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                aria-label="Sort products by price"
-                className="w-full h-10 px-3 rounded-lg border border-brand-border bg-slate-50 text-xs sm:text-sm font-semibold text-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20 focus:bg-white cursor-pointer"
-              >
-                <option value="featured">Sort: Featured</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-              </select>
+              {SORT_OPTIONS.map((opt) => {
+                const active = sortBy === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setSortBy(opt.value)}
+                    className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-bold border transition-colors cursor-pointer min-h-[36px] ${
+                      active
+                        ? 'bg-brand-primary text-white border-brand-primary'
+                        : 'bg-slate-50 text-brand-primary border-brand-border hover:bg-slate-100'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
