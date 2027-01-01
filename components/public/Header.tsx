@@ -17,6 +17,7 @@ export default function Header() {
 
   const navigation = [
     { name: 'Home', href: '/' },
+    { name: 'Catalogue', href: '/catalogue' },
     { name: 'About', href: '/about' },
     {
       name: 'uPVC',
@@ -74,7 +75,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-5">
+          <nav className="hidden lg:flex items-center gap-4">
             {navigation.map((item) => {
               if (item.submenu) {
                 return (
