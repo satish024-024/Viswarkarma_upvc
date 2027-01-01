@@ -45,7 +45,8 @@ export interface CategoryGuideItem {
 }
 
 // Plain-English guides for every product category we fabricate in Bommuru, Rajahmundry.
-// Estimate ranges are reference guides only (see lib/data/dhatri-reference.md).
+// Estimate ranges use lower-mid India 2026-27 published guides for Rajahmundry positioning.
+// Final written quote is always given after free site measurement.
 // Images are example/catalogue visuals, not completed project photos.
 export const categoryGuides: CategoryGuideItem[] = [
   {
@@ -68,8 +69,31 @@ export const categoryGuides: CategoryGuideItem[] = [
       colour: "Standard white, plus wood-grain or dark grey laminated foil finishes (confirmed on sample swatch)."
     },
     priceGuide: "Est. ₹450–₹600 / sq.ft*",
-    priceDisclaimer: "Estimate only based on standard sizes and clear glass. Final written quote after free site measurement.",
+    priceDisclaimer: "Estimate only (lower-mid of ₹450–₹650 guide) for standard sizes and clear glass. Final written quote after free site measurement.",
     maintenance: "Wipe frames with mild soap and water every few weeks. Vacuum dust and grit out of the bottom track every 2–3 months so rollers glide smoothly."
+  },
+  {
+    id: "upvc-3track-mesh-slider",
+    title: "uPVC 3-Track Mesh Sliding Windows",
+    group: "uPVC",
+    image: "/images/upvc-3track-mesh.jpg",
+    href: "/catalogue/upvc-3track-mesh-slider",
+    whatItIs: "A wider three-track uPVC sliding frame carrying two glass shutters plus a dedicated third shutter fitted with mosquito mesh. Keep glass open for evening breeze while the mesh keeps insects out.",
+    whereItSuits: "Bedrooms, living rooms, kitchens, and apartments in Rajahmundry where mosquitoes are heavy after sunset.",
+    benefits: [
+      "Built-in mesh shutter glides smoothly on its own dedicated track.",
+      "Full cross-ventilation with dust and mosquito protection.",
+      "Choose fiberglass, SS304 stainless steel, or heavy-duty pet-resistant mesh.",
+      "Steel-reinforced frame holds wider bedroom and hall spans firmly."
+    ],
+    options: {
+      glass: "5mm clear, tinted, frosted, toughened, or DGU glass paired with fiberglass or SS304 mesh shutter.",
+      hardware: "Heavy-duty tandem rollers, interlocking crescent/touch locks, and brush seals on all three tracks.",
+      colour: "Standard white, anthracite grey, golden oak, or walnut laminated foils."
+    },
+    priceGuide: "Est. ₹550–₹720 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹550–₹800 guide) incl. standard mesh. Final written quote after free site measurement.",
+    maintenance: "Vacuum all three tracks every 2–3 months and brush dust off the mesh gently with a soft brush."
   },
   {
     id: "upvc-casement-window",
@@ -91,9 +115,124 @@ export const categoryGuides: CategoryGuideItem[] = [
       hardware: "SS friction stay hinges (12\" / 16\"), multi-point espag locking rods, and ergonomic crank/lever handles.",
       colour: "Standard white, or laminated foil finishes such as dark grey and wood tones."
     },
-    priceGuide: "Est. ₹450–₹600 / sq.ft*",
-    priceDisclaimer: "Estimate only based on standard sizes and clear glass. Final written quote after free site measurement.",
+    priceGuide: "Est. ₹550–₹750 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹550–₹850 guide) based on standard sizes and clear glass. Final written quote after free site measurement.",
     maintenance: "Clean glass and rubber gaskets with a damp cloth; do not apply oil on rubber seals. Put a drop of light lubricant on friction-stay pivots once a year."
+  },
+  {
+    id: "upvc-tilt-turn-window",
+    title: "uPVC Tilt & Turn Windows",
+    group: "uPVC",
+    image: "/images/upvc-tilt-turn.jpg",
+    href: "/catalogue/upvc-tilt-turn-window",
+    whatItIs: "Dual-action European-style window: turn the handle halfway to tilt the top inward for gentle draft-free airflow, or turn fully to swing the entire sash inward for wide ventilation and easy cleaning from inside.",
+    whereItSuits: "AC bedrooms, upper-floor apartments where outside glass is hard to reach, and study rooms needing quiet tight sealing.",
+    benefits: [
+      "Tilt mode ventilates safely while reducing rain entry and keeping kids safer.",
+      "Inward turn mode lets you clean exterior glass easily from indoors.",
+      "Multi-point compression sealing cuts street noise and monsoon drafts.",
+      "Steel-reinforced sash keeps alignment smooth for years."
+    ],
+    options: {
+      glass: "Clear, tinted, frosted, toughened, or 20mm–24mm DGU acoustic glass.",
+      hardware: "Dual-action European tilt-and-turn gear, corner drives, multi-point espag lock, and heavy-duty lever handle.",
+      colour: "Standard white, anthracite grey, golden oak, or walnut laminated foils."
+    },
+    priceGuide: "Est. ₹700–₹900 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹700–₹1,000 guide) based on tilt-and-turn hardware grade and glass. Final written quote after free site measurement.",
+    maintenance: "Wipe rubber gaskets gently with a damp cloth and oil tilt-turn locking cams lightly once a year."
+  },
+  {
+    id: "upvc-top-hung-window",
+    title: "uPVC Top-Hung / Awning Windows",
+    group: "uPVC",
+    image: "/images/upvc-top-hung.jpg",
+    href: "/catalogue/upvc-top-hung-window",
+    whatItIs: "Outward-opening windows hinged at the top edge. The bottom pushes outward on friction stays so the glass pane itself acts as a small rain canopy while letting stale air escape.",
+    whereItSuits: "Bathrooms, kitchens, utility walls, stair landings, and high-level clerestory openings.",
+    benefits: [
+      "Allows ventilation even during light monsoon drizzle.",
+      "Keeps privacy easily when fitted with acid-etched frosted glass.",
+      "Tight four-side gasket seal blocks wind gusts when shut.",
+      "Compact hardware fits neatly above doors or beside fixed glass panels."
+    ],
+    options: {
+      glass: "Frosted privacy glass, tinted glass, clear 5mm glass, or toughened glass.",
+      hardware: "Stainless steel top-hung friction stays, single or multi-point espag lock, and lever handle.",
+      colour: "White standard, plus grey or wood-grain laminated foils."
+    },
+    priceGuide: "Est. ₹550–₹720 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹550–₹800 guide) for standard sizes. Final written quote after free site measurement.",
+    maintenance: "Clean frosted glass and outer frame with mild soap; avoid oil on rubber gaskets."
+  },
+  {
+    id: "upvc-bay-window",
+    title: "uPVC Bay Windows",
+    group: "uPVC",
+    image: "/images/upvc-corner-window.jpg",
+    href: "/catalogue/upvc-bay-window",
+    whatItIs: "A three- or five-panel projecting window assembly joined at clean angles (typically 135° or 90°) using structural corner bay poles. It pushes outward slightly to create extra indoor ledge or seating space.",
+    whereItSuits: "Master bedrooms, living rooms, villa facades, and reading nooks with garden or street views.",
+    benefits: [
+      "Adds natural daylight from three angles and makes rooms feel larger.",
+      "Creates a charming window seat or indoor planter ledge.",
+      "Combines fixed centre glass with side casement or sliding shutters.",
+      "Steel bay poles lock angled joints firmly against monsoon wind."
+    ],
+    options: {
+      glass: "Clear, tinted, reflective, toughened, or DGU heat-control glass.",
+      hardware: "Structural steel-reinforced bay poles, SS friction stays, and multi-point locks on operable leaves.",
+      colour: "White, anthracite grey, golden oak, or walnut laminated foils."
+    },
+    priceGuide: "Est. ₹800–₹1,100 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹800–₹1,300 premium guide) depending on angles, bay poles, and glass. Final written quote after free site measurement.",
+    maintenance: "Wipe sill ledge and outer mullions with mild soap water; inspect exterior silicone joints before monsoon."
+  },
+  {
+    id: "upvc-arch-window",
+    title: "uPVC Arch Windows",
+    group: "uPVC",
+    image: "/images/upvc-georgian-bar.jpg",
+    href: "/catalogue/upvc-arch-window",
+    whatItIs: "Custom heat-bent curved-top uPVC windows crafted to match arched masonry openings. Available as fixed architectural arches or paired with lower casement/sliding shutters.",
+    whereItSuits: "Villa front elevations, double-height foyers, stairwells, pooja rooms, and heritage-style homes.",
+    benefits: [
+      "Precision curved frame matches arched walls cleanly without messy gaps.",
+      "Enhances curb appeal with soft architectural curves.",
+      "Will not rot, swell, or warp like carved wooden arches exposed to sun and rain.",
+      "Can be fitted with clear, stained-look, or frosted glass."
+    ],
+    options: {
+      glass: "Custom-cut curved clear, tinted, frosted, toughened, or decorative glass.",
+      hardware: "Fixed glazing beads on arch crown; optional friction stays and multi-point locks on lower operable sash.",
+      colour: "Classic white, golden oak, walnut, or anthracite grey."
+    },
+    priceGuide: "Est. ₹800–₹1,100 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹800–₹1,300 premium guide) — depends on arch radius and template measurement. Final written quote after free site measurement.",
+    maintenance: "Wash glass normally and wipe curved frames with mild soap water."
+  },
+  {
+    id: "upvc-georgian-bar-window",
+    title: "uPVC Georgian Bar Windows",
+    group: "uPVC",
+    image: "/images/upvc-georgian-bar.jpg",
+    href: "/catalogue/upvc-georgian-bar-window",
+    whatItIs: "Classic colonial-style uPVC windows divided by crisp internal or surface-mounted grid bars (Georgian bars). Gives the timeless look of heritage multi-pane windows with modern weather sealing.",
+    whereItSuits: "Independent villas, bungalows, front elevations, cafes, and heritage-inspired living rooms.",
+    benefits: [
+      "Timeless colonial grid look with zero wooden repainting.",
+      "Internal bars sealed inside DGU glass stay dust-free and easy to wipe.",
+      "Combines with casement, fixed, or French door frames.",
+      "Full gasket sealing keeps monsoon water and dust out."
+    ],
+    options: {
+      glass: "Clear, tinted, or DGU double-glazed units with white, gold, or grey internal Georgian bars.",
+      hardware: "SS friction stays, multi-point espag locks, and classic lever handles.",
+      colour: "Classic white, golden oak, walnut, or custom laminated foil finishes."
+    },
+    priceGuide: "Est. ₹800–₹1,100 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹800–₹1,300 premium guide) depending on grid pattern and DGU glass. Final written quote after free site measurement.",
+    maintenance: "Internal bars need no cleaning — just wipe the smooth outer glass pane normally."
   },
   {
     id: "upvc-fixed-window",
@@ -115,9 +254,78 @@ export const categoryGuides: CategoryGuideItem[] = [
       hardware: "No moving locks or hinges — secured with glazing beads and weather-grade EPDM gaskets.",
       colour: "Standard white, plus laminated foil colour options to match nearby windows."
     },
-    priceGuide: "Est. ₹300–₹450 / sq.ft*",
-    priceDisclaimer: "Estimate only based on standard sizes and clear glass. Final written quote after free site measurement.",
+    priceGuide: "Est. ₹350–₹500 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹350–₹550 guide) based on standard sizes and clear glass. Final written quote after free site measurement.",
     maintenance: "Wash glass with normal glass cleaner and wipe the uPVC frame with mild soap water. Check silicone sealant edges during monsoon season."
+  },
+  {
+    id: "upvc-floor-to-ceiling-fixed",
+    title: "Floor-to-Ceiling Fixed Glass Window",
+    group: "uPVC",
+    image: "/images/floor-ceiling-fixed.jpg",
+    href: "/catalogue/upvc-floor-to-ceiling-fixed",
+    whatItIs: "Full-height architectural fixed picture window spanning from floor slab to ceiling beam. Maximises daylight and uninterrupted outdoor views across lobbies, staircases, and living rooms.",
+    whereItSuits: "Double-height foyers, staircase towers, villa living rooms, and contemporary street-facing walls.",
+    benefits: [
+      "Brings generous daylight deep into interior rooms.",
+      "Uses thick toughened or laminated safety glass for impact protection.",
+      "Permanent airtight sealing reduces dust, heat, and street noise.",
+      "Clean straight vertical mullions complement modern elevations."
+    ],
+    options: {
+      glass: "8mm–12mm toughened clear, tinted, reflective, laminated, or DGU solar-control glass.",
+      hardware: "Steel-reinforced transom/mullion couplers, glazing beads, and weather-grade structural silicone.",
+      colour: "White, matte black, anthracite grey, or bronze/wood-grain options."
+    },
+    priceGuide: "Est. ₹380–₹520 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹350–₹550 fixed glass guide); toughened/DGU glass thickness confirmed at measurement. Final written quote after free site measurement.",
+    maintenance: "Clean accessible panes with standard glass cleaner; plan periodic exterior wash on upper floors."
+  },
+  {
+    id: "upvc-corner-window",
+    title: "uPVC Corner Glass Windows",
+    group: "uPVC",
+    image: "/images/upvc-corner-window.jpg",
+    href: "/catalogue/upvc-corner-window",
+    whatItIs: "Two windows meeting cleanly at a 90-degree building corner, either with a slim steel-reinforced corner post or a clean glass-to-glass siliconed corner joint for a wide panoramic look.",
+    whereItSuits: "Corner bedrooms, modern living rooms, rooftop sit-outs, and villas overlooking gardens or green views.",
+    benefits: [
+      "Opens up two walls of daylight with dramatic panoramic sightlines.",
+      "Combines fixed corner glass with operable side sliders or casements.",
+      "Weatherproof structural silicone sealing prevents corner monsoon leaks.",
+      "Makes compact corner rooms feel noticeably bigger and brighter."
+    ],
+    options: {
+      glass: "Toughened clear, tinted, reflective, or DGU glass (essential for glass-to-glass corner joints).",
+      hardware: "Structural corner coupler post (or structural silicone), plus matching locks on adjacent operable shutters.",
+      colour: "Classic white, anthracite grey, golden oak, or walnut laminated foils."
+    },
+    priceGuide: "Est. ₹800–₹1,100 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹800–₹1,300 specialty guide) depending on corner post vs. glass-to-glass joint. Final written quote after free site measurement.",
+    maintenance: "Wipe frames and glass gently; inspect corner silicone bead annually before monsoon."
+  },
+  {
+    id: "upvc-bathroom-ventilator",
+    title: "uPVC Bathroom Ventilator / Louver",
+    group: "uPVC",
+    image: "/images/upvc-ventilator.jpg",
+    href: "/catalogue/upvc-bathroom-ventilator",
+    whatItIs: "Compact, 100% moisture-proof uPVC bathroom ventilator fitted with angled frosted glass louvers for continuous airflow, optional built-in exhaust fan cutout, and optional insect mesh backing.",
+    whereItSuits: "Bathrooms, toilets, utility wash areas, storerooms, and kitchen exhaust walls.",
+    benefits: [
+      "Never rusts, swells, or peels in humid steamy bathrooms.",
+      "Angled frosted louvers let steam out while maintaining complete privacy.",
+      "Dedicated exhaust fan cutout keeps wall finishing clean and neat.",
+      "Optional fine mesh layer stops mosquitoes from entering through the louver."
+    ],
+    options: {
+      glass: "4mm–5mm frosted/pinhead privacy glass louvers; optional fixed glass panel beside exhaust cutout.",
+      hardware: "Fixed or adjustable louver clips, integrated exhaust frame ring, and optional back insect mesh.",
+      colour: "Classic white, ivory, or selected laminated tones to match bathroom tiles."
+    },
+    priceGuide: "Est. ₹300–₹420 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹300–₹450 ventilator guide); exhaust fan supplied separately. Final written quote after free site measurement.",
+    maintenance: "Rinse or wipe louvers gently with mild bathroom soap; avoid harsh acids on seals."
   },
   {
     id: "upvc-french-door",
@@ -138,8 +346,8 @@ export const categoryGuides: CategoryGuideItem[] = [
       hardware: "Heavy-duty 2D/3D door hinges, multi-point lock body with key cylinder, and D-handles or lever handles.",
       colour: "White or wood-grain / dark grey laminated foil finishes."
     },
-    priceGuide: "Est. ₹500–₹800 / sq.ft*",
-    priceDisclaimer: "Estimate only based on profile series, hardware, and glass choice. Final written quote after free site measurement.",
+    priceGuide: "Est. ₹600–₹850 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹600–₹950 guide) based on profile series, hardware, and glass choice. Final written quote after free site measurement.",
     maintenance: "Keep hinge pins lightly oiled once a year and wipe door gaskets clean of dust. Avoid slamming both leaves against the stoppers."
   },
   {
@@ -161,9 +369,55 @@ export const categoryGuides: CategoryGuideItem[] = [
       hardware: "Heavy-duty tandem rollers, flush/D-pull handles, multi-point locking latch with key cylinder.",
       colour: "White standard, plus laminated foil colour options on order."
     },
-    priceGuide: "Est. ₹400–₹600 / sq.ft*",
-    priceDisclaimer: "Estimate only (toughened glass and heavy tracks affect final rate). Final written quote after free site measurement.",
+    priceGuide: "Est. ₹500–₹750 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹500–₹900 guide); toughened glass and heavy tracks affect final rate. Final written quote after free site measurement.",
     maintenance: "Brush and vacuum the sliding track regularly — sand and small pebbles wear down rollers fastest. Clean glass and wipe seals with mild soap."
+  },
+  {
+    id: "upvc-slide-fold-door",
+    title: "uPVC Slide & Fold (Bi-Fold) Doors",
+    group: "uPVC",
+    image: "/images/upvc-slide-fold.jpg",
+    href: "/catalogue/upvc-slide-fold-door",
+    whatItIs: "Multi-panel hinged glass doors that fold neatly like a concertina and stack flat to one or both sides, opening up to 90% of the entire wall width.",
+    whereItSuits: "Living room to garden walls, large balconies, terrace party decks, and dining-verandah openings.",
+    benefits: [
+      "Opens almost the entire opening for seamless indoor-outdoor living.",
+      "Smooth top-hung or bottom-rolling bogie hardware moves multi-panel stacks effortlessly.",
+      "One lead panel can work as an everyday single swing door.",
+      "Perimeter EPDM gaskets seal tightly against monsoon wind and dust when shut."
+    ],
+    options: {
+      glass: "Toughened clear, tinted, frosted, or DGU double-glazed safety glass.",
+      hardware: "Heavy-duty bi-fold hinge bogies, intermediate carriers, multi-point locks, and flush D-handles.",
+      colour: "Classic white, anthracite grey, golden oak, or walnut laminated foils."
+    },
+    priceGuide: "Est. ₹800–₹1,050 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹800–₹1,200 guide) depending on panel count and hardware brand. Final written quote after free site measurement.",
+    maintenance: "Keep bottom track free of grit and leaves; lubricate hinge pins lightly once a year."
+  },
+  {
+    id: "upvc-lift-slide-door",
+    title: "uPVC Lift & Slide Doors",
+    group: "uPVC",
+    image: "/images/glass-sliding-door.jpg",
+    href: "/catalogue/upvc-lift-slide-door",
+    whatItIs: "Premium heavy-duty sliding door system where rotating the handle gently lifts the giant glass sash off its weather seals so it glides with fingertip ease, then lowers it back down for an airtight lock.",
+    whereItSuits: "Large villa balconies, penthouses, sea- or river-facing decks, and tall wide living-room walls.",
+    benefits: [
+      "Carries very tall and heavy toughened/DGU glass panes smoothly.",
+      "Compression sealing when lowered gives far better sound and rain blocking than standard sliders.",
+      "Low-threshold floor track makes stepping onto balconies easy and trip-free.",
+      "Heavy-duty locking secures wide spans reliably."
+    ],
+    options: {
+      glass: "8mm–12mm toughened safety glass, laminated acoustic glass, or 24mm DGU units.",
+      hardware: "European lift-and-slide carriage rollers, long lever handle, stainless steel rail track, and multi-point hook lock.",
+      colour: "White, anthracite grey, golden oak, or walnut laminated foils."
+    },
+    priceGuide: "Est. ₹850–₹1,150 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹800–₹1,200+ guide) based on sash weight and glass spec. Final written quote after free site measurement.",
+    maintenance: "Keep the stainless steel bottom rail clean of sand and grit so carriages roll silently."
   },
   {
     id: "upvc-panel-door",
@@ -189,12 +443,35 @@ export const categoryGuides: CategoryGuideItem[] = [
     maintenance: "Rinse or wipe with mild soap water; avoid harsh acid bathroom cleaners directly on the door surface or hinges."
   },
   {
+    id: "upvc-main-entrance-panel",
+    title: "uPVC Main Entrance Panel Door",
+    group: "uPVC",
+    image: "/images/upvc-main-door.jpg",
+    href: "/catalogue/upvc-main-entrance-panel",
+    whatItIs: "Heavy-duty steel-reinforced uPVC entrance door featuring decorative insulated sandwich panels with optional vertical frosted or clear toughened glass inserts.",
+    whereItSuits: "Apartment foyers, utility-side entrances, covered villa porches, and modern residential main doors.",
+    benefits: [
+      "Rich wood-grain laminated look without termites, swelling, or yearly polishing.",
+      "Reinforced door frame and multi-point hook lock for everyday security.",
+      "Insulated core cuts hallway noise and keeps AC air indoors.",
+      "Easy wipe-clean surface stands up to monsoon humidity."
+    ],
+    options: {
+      glass: "Optional vertical frosted or toughened clear glass strip; decorative panel motifs available.",
+      hardware: "Heavy-duty 3D door hinges, multi-point mortise lock with key cylinder, and stainless steel pull/lever handle.",
+      colour: "Walnut, golden oak, anthracite grey, or classic white laminated finishes."
+    },
+    priceGuide: "Est. ₹9,500–₹14,500 / unit*",
+    priceDisclaimer: "Estimate per standard single entrance door unit depending on foil finish, panel design, and lockset. Final written quote after free site measurement.",
+    maintenance: "Wipe laminated panel and SS handle with a soft damp cloth; lubricate cylinder lightly once a year."
+  },
+  {
     id: "aluminium-sliding-window",
-    title: "Aluminium Sliding Windows",
+    title: "Aluminium Sliding Windows (38mm)",
     group: "Aluminium",
     image: "/images/cat-aluminium.jpg",
     href: "/aluminium/windows#aluminium-sliding-window",
-    whatItIs: "Slim metal-framed sliding windows extruded from structural aluminium alloy (commonly 6063 T6). Shutters slide sideways on tracks with a clean, narrow border around the glass.",
+    whatItIs: "Slim metal-framed sliding windows extruded from structural aluminium alloy (commonly 38mm / 6063 T6). Shutters slide sideways on tracks with a clean, narrow border around the glass.",
     whereItSuits: "Modern homes, wide balcony walls, commercial shops, offices, and upper floors that need strong wind resistance.",
     benefits: [
       "Narrow frame profiles allow a larger glass area and cleaner outside view.",
@@ -207,8 +484,8 @@ export const categoryGuides: CategoryGuideItem[] = [
       hardware: "Heavy-duty nylon/SS rollers, slimline pull locks, interlocking seals, and optional corner cleats.",
       colour: "Powder-coated white, matte black, anthracite grey, brown, or anodized silver/champagne finishes."
     },
-    priceGuide: "Est. ₹550–₹700 / sq.ft*",
-    priceDisclaimer: "Estimate only based on section weight, finish, and glass. Final written quote after free site measurement.",
+    priceGuide: "Est. ₹450–₹650 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹450–₹750 38mm guide) based on section weight, finish, and glass. Final written quote after free site measurement.",
     maintenance: "Vacuum dust out of the bottom track every 2–3 months and wipe powder-coated frames with a soft cloth and mild detergent."
   },
   {
@@ -231,40 +508,86 @@ export const categoryGuides: CategoryGuideItem[] = [
       hardware: "SS friction stays, multi-point locks, and colour-matched lever handles.",
       colour: "Matte black, grey, white, bronze, or anodized metallic finishes."
     },
-    priceGuide: "Est. ₹600–₹750 / sq.ft*",
-    priceDisclaimer: "Estimate only based on section thickness, coating, and glass. Final written quote after free site measurement.",
+    priceGuide: "Est. ₹600–₹820 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹600–₹950 guide) based on section thickness, coating, and glass. Final written quote after free site measurement.",
     maintenance: "Wipe frames and glass gently with mild soapy water; avoid abrasive scrubbers that can scratch powder coating."
   },
   {
+    id: "aluminium-slim-window",
+    title: "Slim Architectural Aluminium System",
+    group: "Aluminium",
+    image: "/images/cat-aluminium.jpg",
+    href: "/catalogue/aluminium-slim-window",
+    whatItIs: "Ultra-slim architectural aluminium sliding and window system engineered with minimal sightlines (concealed outer frames and super-narrow interlocks) for maximum uninterrupted glass views.",
+    whereItSuits: "Luxury villas, penthouses, contemporary living rooms, and architect-designed homes.",
+    benefits: [
+      "Ultra-narrow metal borders create a sleek near-frameless glass aesthetic.",
+      "High-strength structural alloy carries tall floor-to-ceiling panes.",
+      "Precision multi-wheel stainless steel rollers glide effortlessly.",
+      "Premium anodized or matte powder-coated finishes resist fading and rust."
+    ],
+    options: {
+      glass: "8mm–12mm toughened glass, laminated safety glass, or DGU solar-control units.",
+      hardware: "Concealed recessed pulls, heavy-duty SS tandem rollers, and multi-point flush locks.",
+      colour: "Matte black, charcoal grey, bronze anodized, or champagne metallic finishes."
+    },
+    priceGuide: "Est. ₹1,000–₹1,450 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹1,000–₹1,800 slim system guide) based on profile brand, glass, and opening height. Final written quote after free site measurement.",
+    maintenance: "Clean glass with mild spray and vacuum recessed floor tracks periodically."
+  },
+  {
     id: "aluminium-balcony-door",
-    title: "Aluminium Balcony Doors",
+    title: "Aluminium Balcony Sliding Doors",
     group: "Aluminium",
     image: "/images/glass-sliding-door.jpg",
     href: "/aluminium/doors#aluminium-balcony-door",
-    whatItIs: "Heavy-duty slimline sliding, lift-and-slide, or bi-fold glass doors built from deep aluminium tracks designed to carry tall, heavy glass panels.",
+    whatItIs: "Heavy-duty slimline sliding and lift-and-slide glass doors built from deep aluminium tracks designed to carry tall, heavy glass panels.",
     whereItSuits: "Large balconies, penthouses, living-room decks, and patio walls where you want wide uninterrupted glass views.",
     benefits: [
       "Supports tall and wide glass panes with very slim vertical joints.",
       "Low-threshold tracks make stepping onto the balcony comfortable.",
-      "Multi-track and folding layouts open up a huge share of the wall.",
+      "Multi-track layouts open up a wide share of the wall.",
       "Powder-coated or anodized aluminium will not warp under direct afternoon sun."
     ],
     options: {
       glass: "8mm–12mm toughened glass, tinted/reflective glass, laminated safety glass, or DGU units.",
-      hardware: "Heavy-duty tandem/lift-and-slide rollers, multi-point locks, long pull handles, and heavy SS hinges for bi-fold units.",
+      hardware: "Heavy-duty tandem/lift-and-slide rollers, multi-point locks, and long pull handles.",
       colour: "Matte black, charcoal grey, champagne, anodized silver, or custom powder-coated shades."
     },
-    priceGuide: "Est. ₹650–₹900 / sq.ft* (sliding) · Est. ₹850–₹1,050 / sq.ft* (bi-fold/casement)",
+    priceGuide: "Est. ₹650–₹950 / sq.ft*",
     priceDisclaimer: "Estimate only based on span, glass thickness, and roller hardware. Final written quote after free site measurement.",
     maintenance: "Clear leaves, grit, and dust from the bottom track regularly so heavy glass panels roll effortlessly. Rinse hardware gently if exposed to rain dust."
   },
   {
+    id: "aluminium-folding-door",
+    title: "Aluminium Folding (Bi-Fold) Doors",
+    group: "Aluminium",
+    image: "/images/upvc-slide-fold.jpg",
+    href: "/catalogue/aluminium-folding-door",
+    whatItIs: "Slim yet ultra-rigid aluminium concertina folding doors. Multiple tall glass leaves hinge together and fold neatly aside to turn an entire balcony wall into open space.",
+    whereItSuits: "Terrace sit-outs, villa garden walls, rooftop lounges, cafes, and wide balcony openings.",
+    benefits: [
+      "Strong slim aluminium profiles handle taller spans than standard uPVC bi-folds.",
+      "Opens nearly the entire wall width for gatherings and evening breeze.",
+      "Smooth stainless steel bogie rollers carry heavy toughened/DGU panes.",
+      "Weather-resistant powder-coated finishes stand up to strong sun and rain."
+    ],
+    options: {
+      glass: "8mm–10mm toughened clear, tinted, frosted, or DGU safety glass.",
+      hardware: "Heavy-duty aluminium bi-fold hinge bogies, intermediate carriers, drop bolts, and multi-point handle lock.",
+      colour: "Matte black, charcoal grey, bronze, anodized silver, or custom powder coat."
+    },
+    priceGuide: "Est. ₹900–₹1,200 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹900–₹1,400 folding guide) depending on panel count and track hardware. Final written quote after free site measurement.",
+    maintenance: "Sweep sand and leaves out of the bottom channel; oil hinge pins lightly once a year."
+  },
+  {
     id: "office-partitions",
-    title: "Office Partitions",
-    group: "uPVC",
+    title: "Office Glass Partitions",
+    group: "Aluminium",
     image: "/images/hero-poster.jpg",
     href: "/upvc/windows#office-partitions",
-    whatItIs: "Fixed or partly openable glazed walls built with uPVC or slim aluminium frames to divide an interior floor into cabins, meeting rooms, or study areas without brick work.",
+    whatItIs: "Fixed or partly openable glazed walls built with slim aluminium or uPVC frames to divide an interior floor into cabins, meeting rooms, or study areas without brick work.",
     whereItSuits: "Offices, clinics, showrooms, coaching centres, and home study rooms in Rajahmundry.",
     benefits: [
       "Installed cleanly with minimal dust and disruption compared to masonry walls.",
@@ -275,10 +598,10 @@ export const categoryGuides: CategoryGuideItem[] = [
     options: {
       glass: "Clear toughened glass, frosted/etched privacy glass, tinted glass, or double glazing for meeting rooms.",
       hardware: "Patch fittings or framed hinges, floor springs (on glass doors), pull handles, and simple cylindrical locks.",
-      colour: "White uPVC or powder-coated grey/black/silver aluminium frames."
+      colour: "Powder-coated grey/black/silver aluminium or white uPVC frames."
     },
-    priceGuide: "Est. ₹300–₹500 / sq.ft*",
-    priceDisclaimer: "Estimate only based on frame material (uPVC or aluminium), glass thickness, and door inclusions. Final written quote after free site measurement.",
+    priceGuide: "Est. ₹300–₹450 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹300–₹500 partition guide) based on frame material, glass thickness, and door inclusions. Final written quote after free site measurement.",
     maintenance: "Clean glass panels with standard glass spray and wipe frames with a damp cloth. Check door closer/hinge alignment annually in busy offices."
   },
   {
@@ -296,17 +619,17 @@ export const categoryGuides: CategoryGuideItem[] = [
       "Fiberglass sliding mesh offers an affordable, clear-view option for regular windows."
     ],
     options: {
-      glass: "Mesh media options: pleated polyester screen, SS304 stainless steel wire mesh, or PVC-coated fiberglass mesh.",
+      glass: "Mesh media options: fiberglass (₹40–₹90/sq.ft*), SS304 stainless steel (₹150–₹250/sq.ft*), or pleated folding mesh (₹180–₹280/sq.ft*).",
       hardware: "Aluminium/uPVC outer frame, magnetic catch strips, low bottom guide cord (pleated), or track rollers (sliding).",
       colour: "Dark grey/black mesh (easiest to see through) with white, grey, brown, or black frame."
     },
-    priceGuide: "Est. ₹40–₹80 / sq.ft* (fiberglass/sliding) · ₹120–₹150 / sq.ft* (SS304) · ₹180–₹220 / sq.ft* (pleated)",
-    priceDisclaimer: "Estimate add-on rates only; depends on opening size and frame compatibility. Final written quote after free site measurement.",
+    priceGuide: "Est. ₹40–₹250 / sq.ft* (fiberglass ₹40–₹90 · SS304 ₹150–₹250 · pleated ₹180–₹280)",
+    priceDisclaimer: "Estimate add-on rates only (typical mesh add-on ₹100–₹250/sq.ft*); depends on opening size and frame compatibility. Final written quote after free site measurement.",
     maintenance: "Brush off loose dust with a soft paintbrush or handheld vacuum. Wipe SS304 mesh with a damp cloth; do not push or lean hard on pleated screens."
   },
   {
     id: "glass-railing",
-    title: "Glass Railing",
+    title: "Frameless Glass Railing",
     group: "Glass",
     image: "/images/cat-glass.jpg",
     href: "/glass-railing#glass-railing",
@@ -323,13 +646,59 @@ export const categoryGuides: CategoryGuideItem[] = [
       hardware: "SS304/SS316 floor spigots, aluminium base U-channels, glass clamps, and optional slim SS top handrail.",
       colour: "Clear or lightly tinted glass with brushed/mirror stainless steel or matte black/grey channels."
     },
-    priceGuide: "Final written quote on site survey",
-    priceDisclaimer: "Priced by running feet after measuring slab edge, glass thickness, and fitting grade during free site measurement in Rajahmundry.",
+    priceGuide: "Est. ₹650–₹850 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹650–₹950 guide) depending on glass thickness, spigot vs. U-channel, and handrail. Final written quote after site survey.",
     maintenance: "Clean glass with mild soap and a squeegee to avoid hard-water marks. Wipe SS spigots and handrails with a dry microfiber cloth occasionally."
   },
   {
+    id: "glass-shower-partition",
+    title: "Frameless Glass Shower Partition",
+    group: "Glass",
+    image: "/images/glass-shower-partition.jpg",
+    href: "/catalogue/glass-shower-partition",
+    whatItIs: "Clean dry-and-wet bathroom separator made of 8mm–10mm toughened safety glass held with stainless steel wall clamps, hinges, or a sliding rail kit.",
+    whereItSuits: "Modern master bathrooms, apartments, guest bathrooms, and hotel suites.",
+    benefits: [
+      "Keeps vanity and toilet area dry and clean after showers.",
+      "Transparent or frosted glass keeps compact bathrooms feeling spacious.",
+      "SS304 rust-resistant hinges and waterproof PVC seal strips prevent splash leaks.",
+      "Custom cut to exact wall-to-wall tile measurements."
+    ],
+    options: {
+      glass: "8mm–10mm toughened clear, frosted, fluted, or lightly tinted safety glass.",
+      hardware: "SS304 wall-to-glass hinges, sliding rail kit, L-brackets, towel-bar pull handle, and clear sweep seals.",
+      colour: "Chrome, brushed SS, or matte black fittings."
+    },
+    priceGuide: "Est. ₹450–₹650 / sq.ft*",
+    priceDisclaimer: "Estimate only for toughened glass panel; shower fitting kits and sliding hardware confirmed after bathroom measurement. Final written quote after free site measurement.",
+    maintenance: "Squeegee water off glass after use to reduce hard-water spots; wipe with mild soap water."
+  },
+  {
+    id: "balcony-glass-enclosure",
+    title: "Balcony Glass Enclosure",
+    group: "Glass",
+    image: "/images/cat-glass.jpg",
+    href: "/catalogue/balcony-glass-enclosure",
+    whatItIs: "Full-height sliding or fixed toughened glass enclosure built along a balcony parapet to block wind, dust, pigeons, and monsoon rain while keeping the full outside view.",
+    whereItSuits: "High-rise apartment balconies, utility sit-outs, road-facing verandahs, and rooftop lounges.",
+    benefits: [
+      "Turns dusty or rainy balconies into usable indoor-outdoor rooms year-round.",
+      "Blocks street noise, pigeons, and heavy monsoon splashes.",
+      "Clear toughened glass preserves full natural daylight and views.",
+      "Can slide open on pleasant evenings for fresh air."
+    ],
+    options: {
+      glass: "8mm–12mm toughened clear, tinted, or reflective safety glass.",
+      hardware: "Slim aluminium tracks or frameless top/bottom slider channels, weather seals, and flush pull locks.",
+      colour: "Clear or tinted glass with matte black, grey, white, or anodized aluminium channels."
+    },
+    priceGuide: "Est. ₹650–₹920 / sq.ft*",
+    priceDisclaimer: "Estimate only (lower-mid of ₹650–₹950 guide) depending on glass thickness, height, and floor-level access. Final written quote after site survey.",
+    maintenance: "Keep bottom track swept free of grit; wipe glass with mild soap and a squeegee."
+  },
+  {
     id: "elevation-glass",
-    title: "Elevation Glass",
+    title: "Elevation Glass & Facade",
     group: "Glass",
     image: "/images/cat-aluminium.jpg",
     href: "/elevation-work#elevation-glass",
@@ -352,7 +721,7 @@ export const categoryGuides: CategoryGuideItem[] = [
   }
 ];
 
-// Complete category lineup with estimate-only reference ranges (see lib/data/dhatri-reference.md).
+// Complete category lineup with lower-mid India 2026-27 estimate ranges.
 // Images are example/catalogue visuals, not completed project photos.
 export const categoryShowcase: CategoryShowcaseItem[] = [
   {
@@ -369,7 +738,7 @@ export const categoryShowcase: CategoryShowcaseItem[] = [
     title: "uPVC Casement Windows",
     group: "uPVC",
     benefit: "Outward-opening sashes with friction stays for full airflow and tight sealing.",
-    priceGuide: "Est. ₹450–₹600 / sq.ft*",
+    priceGuide: "Est. ₹550–₹750 / sq.ft*",
     image: "/images/upvc-casement.jpg",
     href: "/upvc/windows#upvc-casement-window",
     imageFit: "contain"
@@ -379,7 +748,7 @@ export const categoryShowcase: CategoryShowcaseItem[] = [
     title: "uPVC Fixed Windows",
     group: "uPVC",
     benefit: "Sealed glass frames that bring daylight into stairwells and elevations.",
-    priceGuide: "Est. ₹300–₹450 / sq.ft*",
+    priceGuide: "Est. ₹350–₹500 / sq.ft*",
     image: "/images/casement-window.jpg",
     href: "/upvc/windows#upvc-fixed-window",
     imageFit: "contain"
@@ -389,7 +758,7 @@ export const categoryShowcase: CategoryShowcaseItem[] = [
     title: "uPVC French Doors",
     group: "uPVC",
     benefit: "Double-leaf glass doors with multi-point locks for sit-outs and terraces.",
-    priceGuide: "Est. ₹500–₹800 / sq.ft*",
+    priceGuide: "Est. ₹600–₹850 / sq.ft*",
     image: "/images/upvc-double-door.jpg",
     href: "/upvc/doors#upvc-french-door"
   },
@@ -398,7 +767,7 @@ export const categoryShowcase: CategoryShowcaseItem[] = [
     title: "uPVC Sliding Doors",
     group: "uPVC",
     benefit: "Wide balcony sliders on reinforced tracks with toughened glass options.",
-    priceGuide: "Est. ₹400–₹600 / sq.ft*",
+    priceGuide: "Est. ₹500–₹750 / sq.ft*",
     image: "/images/hero-poster.jpg",
     href: "/upvc/doors#upvc-sliding-door"
   },
@@ -416,7 +785,7 @@ export const categoryShowcase: CategoryShowcaseItem[] = [
     title: "Aluminium Sliding & Casement",
     group: "Aluminium",
     benefit: "Slim metal frames in powder-coated or anodized finishes for wide views.",
-    priceGuide: "Est. ₹550–₹750 / sq.ft*",
+    priceGuide: "Est. ₹450–₹820 / sq.ft*",
     image: "/images/cat-aluminium.jpg",
     href: "/aluminium/windows"
   },
@@ -425,16 +794,16 @@ export const categoryShowcase: CategoryShowcaseItem[] = [
     title: "Aluminium Balcony Doors",
     group: "Aluminium",
     benefit: "Heavy-duty slim sliding and folding doors built for large glass spans.",
-    priceGuide: "Est. ₹650–₹900 / sq.ft*",
+    priceGuide: "Est. ₹650–₹950 / sq.ft*",
     image: "/images/glass-sliding-door.jpg",
     href: "/aluminium/doors#aluminium-balcony-door"
   },
   {
     id: "cat-office-partition",
     title: "Office Partitions",
-    group: "uPVC",
-    benefit: "Fixed and glazed uPVC or aluminium partitions for clean, quiet workspaces.",
-    priceGuide: "Est. ₹300–₹500 / sq.ft*",
+    group: "Aluminium",
+    benefit: "Fixed and glazed aluminium or uPVC partitions for clean, quiet workspaces.",
+    priceGuide: "Est. ₹300–₹450 / sq.ft*",
     image: "/images/hero-poster.jpg",
     href: "/upvc/windows#office-partitions"
   },
@@ -443,7 +812,7 @@ export const categoryShowcase: CategoryShowcaseItem[] = [
     title: "Pleated & Sliding Mesh",
     group: "Mesh",
     benefit: "Folding pleated, sliding and SS304 insect screens for windows and balconies.",
-    priceGuide: "Est. ₹40–₹220 / sq.ft* add-on",
+    priceGuide: "Est. ₹40–₹250 / sq.ft* add-on",
     image: "/images/cat-mesh.jpg",
     href: "/mesh/mosquito-mesh#pleated-sliding-mesh"
   },
@@ -452,7 +821,7 @@ export const categoryShowcase: CategoryShowcaseItem[] = [
     title: "Glass Railing",
     group: "Glass",
     benefit: "Frameless toughened safety glass balustrades with SS spigot fittings.",
-    priceGuide: "Final written quote on survey",
+    priceGuide: "Est. ₹650–₹850 / sq.ft*",
     image: "/images/cat-glass.jpg",
     href: "/glass-railing#glass-railing"
   },
