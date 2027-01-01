@@ -1,11 +1,13 @@
 import React from 'react';
+import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { MapPin, Truck } from 'lucide-react';
 import { serviceAreas } from '@/lib/data/business';
 
 export const metadata = {
-  title: 'Service Areas & Locations Served | Daddy uPVC & Aluminium',
-  description: 'Daddy uPVC serves Bangalore (Whitefield, Indiranagar, Jayanagar), Mysuru, and Tumakuru, providing direct transport and professional installation.',
+  title: 'Service Areas in Rajahmundry | Viswakarma uPVC & Aluminium',
+  description: 'Viswakarma uPVC & Aluminium serves Rajahmundry (Bommuru, Dowleswaram, Katheru), Rajanagaram and nearby areas with free site measurement and installation.',
 };
 
 export default function ServiceAreasPage() {
@@ -16,7 +18,7 @@ export default function ServiceAreasPage() {
       <div className="space-y-3 max-w-2xl">
         <span className="text-xs font-bold text-brand-secondary uppercase tracking-wider block">OUR REGIONAL REACH</span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-primary tracking-tight">
-          Areas We Serve Across Karnataka
+          Areas We Serve Around Rajahmundry
         </h1>
         <p className="text-sm text-brand-muted leading-relaxed">
           From our local fabrication plant, we dispatch custom window sashes and technicians directly to building sites.
@@ -37,7 +39,7 @@ export default function ServiceAreasPage() {
       </div>
 
       {/* Locations Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {serviceAreas.map((area) => (
           <Card key={area.id} className="border-brand-border bg-white flex flex-col justify-between">
             <CardContent className="p-6 space-y-4">
@@ -56,12 +58,21 @@ export default function ServiceAreasPage() {
 
               {area.isMajor && (
                 <div className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded px-2.5 py-0.5 inline-block self-start">
-                  Daily Installation Dispatches
+                  Free Site Measurement
                 </div>
               )}
             </CardContent>
           </Card>
         ))}
+      </div>
+
+      <div className="flex flex-wrap gap-3">
+        <Link href="/contact">
+          <Button className="font-bold">Book Free Site Measurement</Button>
+        </Link>
+        <Link href="/quote">
+          <Button variant="secondary" className="font-bold">Estimate Window Cost</Button>
+        </Link>
       </div>
 
     </div>

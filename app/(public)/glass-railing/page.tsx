@@ -5,8 +5,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
 export const metadata = {
-  title: 'Frameless Glass Railings & Balustrades | Daddy uPVC & Aluminium',
-  description: 'Premium structural glass railings for balconies, terrace parapets, and indoor stairs. Using 12mm laminated toughened safety glass and SS316 spigots.',
+  title: 'Glass Railings in Rajahmundry | Frameless Balcony Glass | Viswakarma uPVC & Aluminium',
+  description: 'Frameless glass railings for balconies, terraces and stairs using toughened safety glass and stainless steel fittings in Rajahmundry.',
 };
 
 export default function GlassRailingPage() {
@@ -33,24 +33,45 @@ export default function GlassRailingPage() {
 
       {/* Grid of details */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6">
-        <Card className="border-brand-border bg-white flex flex-col justify-between">
-          <CardContent className="p-6 sm:p-8 space-y-4">
-            <h3 className="font-bold text-lg text-brand-primary">Frameless Spigot Systems</h3>
-            <p className="text-xs text-brand-muted leading-relaxed">
-              Glass panels are held in place by solid, heavy-duty floor mounts called spigots, cast in corrosion-free SS316. Ideal for modern villa balconies, creating a seamless boundary with zero vertical frames. We utilize 12mm thick laminated toughened glass for absolute safety.
-            </p>
-          </CardContent>
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[16/10] bg-slate-100 border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/cat-glass.jpg" alt="Example frameless balcony glass railing with stainless steel spigots" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <CardContent className="p-6 sm:p-8 space-y-3">
+              <h3 className="font-bold text-lg text-brand-primary">Frameless Spigot Systems</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Toughened laminated safety glass mounted on corrosion-resistant SS316 floor spigots for unobstructed balcony views.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2.5 py-0.5 rounded">
+                Final written quote on site survey
+              </span>
+            </CardContent>
+          </div>
         </Card>
 
-        <Card className="border-brand-border bg-white flex flex-col justify-between">
-          <CardContent className="p-6 sm:p-8 space-y-4">
-            <h3 className="font-bold text-lg text-brand-primary">U-Channel Profiles & Handrails</h3>
-            <p className="text-xs text-brand-muted leading-relaxed">
-              Glass sheets are slotted directly into an aluminium continuous floor-mounted U-channel base, wrapped in satin or timber cladding. Top handrails can be fitted using slim stainless steel tubes to provide extra climbing safety and panel alignment.
-            </p>
-          </CardContent>
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[16/10] bg-slate-100 border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/hero-poster.jpg" alt="Example architectural glass railing and balcony opening" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <CardContent className="p-6 sm:p-8 space-y-3">
+              <h3 className="font-bold text-lg text-brand-primary">U-Channel Profiles & Handrails</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Glass panels slotted into floor-mounted aluminium U-channels with slim stainless steel top handrails for alignment and safety.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2.5 py-0.5 rounded">
+                Final written quote on site survey
+              </span>
+            </CardContent>
+          </div>
         </Card>
       </div>
+      <p className="text-[11px] text-brand-muted">
+        * Example system photos shown. Final written quotation depends on running feet, glass thickness and fitting grade after free site measurement in Rajahmundry.
+      </p>
 
     </div>
   );

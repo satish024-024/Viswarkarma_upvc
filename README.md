@@ -1,6 +1,6 @@
-# Viswarkarma uPVC & Aluminium Website Platform (V1)
+# Viswakarma uPVC & Aluminium Website Platform (V1)
 
-A production-grade, customer-facing web platform for a **25+ year family-run uPVC, Aluminium, Mosquito Mesh, and Architectural Glass fabrication & installation business**.
+A production-grade, customer-facing web platform for a **family-run uPVC, Aluminium, Mosquito Mesh, and Architectural Glass fabrication & installation business**.
 
 This platform is structured around a **WhatsApp-First conversion funnel** with an interactive price estimator. It has **no client login, customer accounts, or admin auth in V1**, keeping the codebase slim, highly secure, and focused on generating qualified leads.
 
@@ -19,7 +19,7 @@ This platform is structured around a **WhatsApp-First conversion funnel** with a
 ## 📁 Directory Structure
 
 ```
-d:/Daddy_upvc/
+Viswakarma_upvc/
 ├── app/                       # App Router structure
 │   ├── (public)/              # Core customer pages (Header/Footer layout)
 │   │   ├── page.tsx           # Premium Homepage (Hero, Trust strip, uPVC, Aluminium, Projects, Configurator, Mesh/Glass)

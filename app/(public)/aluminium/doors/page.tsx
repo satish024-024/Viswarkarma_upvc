@@ -5,8 +5,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
 export const metadata = {
-  title: 'Aluminium Balcony Sliding & Fold Doors | Daddy uPVC & Aluminium',
-  description: 'Heavy-duty architectural aluminium balcony sliding doors, folding glass doors, and entrance doors. Custom manufactured at our Bangalore facility.',
+  title: 'Aluminium Doors in Rajahmundry | Sliding & Bi-Fold | Viswakarma uPVC & Aluminium',
+  description: 'Custom aluminium balcony sliding doors, bi-fold doors, and entrance doors fabricated in Rajahmundry.',
 };
 
 export default function AluminiumDoorsPage() {
@@ -33,24 +33,45 @@ export default function AluminiumDoorsPage() {
 
       {/* Grid of Styles */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6">
-        <Card className="border-brand-border bg-white flex flex-col justify-between">
-          <CardContent className="p-6 sm:p-8 space-y-4">
-            <h3 className="font-bold text-lg text-brand-primary">Heavy Sliding Patio Doors</h3>
-            <p className="text-xs text-brand-muted leading-relaxed">
-              Available as classic multi-track sliding panels or advanced lift-and-slide configurations. Lift-and-slide mechanics lift the door panel off the track gasket when turning the handle, allowing extremely heavy 200 kg sashes to slide with zero friction.
-            </p>
-          </CardContent>
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[16/10] bg-slate-100 border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/glass-sliding-door.jpg" alt="Example aluminium sliding patio door" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <CardContent className="p-6 sm:p-8 space-y-3">
+              <h3 className="font-bold text-lg text-brand-primary">Heavy Sliding Patio Doors</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Multi-track sliding panels and lift-and-slide layouts with low thresholds, allowing wide glass sashes to glide smoothly.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2.5 py-0.5 rounded">
+                Est. ₹650–₹900 / sq.ft*
+              </span>
+            </CardContent>
+          </div>
         </Card>
 
-        <Card className="border-brand-border bg-white flex flex-col justify-between">
-          <CardContent className="p-6 sm:p-8 space-y-4">
-            <h3 className="font-bold text-lg text-brand-primary">Folding (Bi-Fold) Glass Doors</h3>
-            <p className="text-xs text-brand-muted leading-relaxed">
-              Multi-panel glass doors that fold and stack against the wall. Perfect for wide balconies or outdoor patios, creating an uninterrupted opening of up to 90% of the structural aperture width.
-            </p>
-          </CardContent>
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[16/10] bg-slate-100 border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/cat-aluminium.jpg" alt="Example aluminium balcony glass door" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <CardContent className="p-6 sm:p-8 space-y-3">
+              <h3 className="font-bold text-lg text-brand-primary">Casement & Bi-Fold Glass Doors</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Swing and folding glass doors that open wide to connect balconies and patios with indoor living areas.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2.5 py-0.5 rounded">
+                Est. ₹850–₹1,050 / sq.ft*
+              </span>
+            </CardContent>
+          </div>
         </Card>
       </div>
+      <p className="text-[11px] text-brand-muted">
+        * Example system photos shown. Rates are estimate-only price guides — final written quotation provided after free site measurement in Rajahmundry.
+      </p>
 
     </div>
   );

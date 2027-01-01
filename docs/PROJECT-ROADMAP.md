@@ -1,4 +1,4 @@
-# Project Roadmap - Daddy uPVC & Aluminium Platform
+# Project Roadmap - Viswakarma uPVC & Aluminium Platform
 
 This document outlines the planned future phases for expanding and polishing the platform.
 
@@ -42,7 +42,7 @@ This document outlines the planned future phases for expanding and polishing the
 
 ## 🔍 Phase 5: City-Level Local SEO Landing Pages
 - Generate dynamic templates at `/locations/[city]/upvc-windows` and `/locations/[city]/aluminium-windows`.
-- Support cities in Karnataka: Bengaluru, Mysuru, Tumakuru, Mangaluru, Hubballi.
+- Serve Rajahmundry and nearby East Godavari areas.
 - Structure landing pages with localized FAQs and project logs to capture search engine leads.
 
 ---

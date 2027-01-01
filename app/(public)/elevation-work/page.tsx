@@ -5,8 +5,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
 export const metadata = {
-  title: 'Structural Elevation Glass & Spider Glazing | Daddy uPVC & Aluminium',
-  description: 'Premium structural glass facades, curtain walls, spider-fitting glass joints, and commercial storefronts. Built to high safety standards.',
+  title: 'Elevation Glass Work in Rajahmundry | Viswakarma uPVC & Aluminium',
+  description: 'Toughened elevation glass, spider-fitting joints, and curtain wall work measured and installed in Rajahmundry.',
 };
 
 export default function ElevationWorkPage() {
@@ -33,24 +33,45 @@ export default function ElevationWorkPage() {
 
       {/* Grid of details */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6">
-        <Card className="border-brand-border bg-white flex flex-col justify-between">
-          <CardContent className="p-6 sm:p-8 space-y-4">
-            <h3 className="font-bold text-lg text-brand-primary">Spider Fitting Joints</h3>
-            <p className="text-xs text-brand-muted leading-relaxed">
-              Utilizes high-strength stainless steel spider brackets to connect glass panels to a supporting steel framework or glass fins. Offers maximum transparency, allowing for beautiful commercial fronts or modern lobby entries.
-            </p>
-          </CardContent>
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[16/10] bg-slate-100 border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/cat-aluminium.jpg" alt="Example architectural aluminium and glass facade" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <CardContent className="p-6 sm:p-8 space-y-3">
+              <h3 className="font-bold text-lg text-brand-primary">Spider Fitting Joints</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Stainless steel spider brackets supporting toughened glass panels for lobbies, storefronts and contemporary home facades.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2.5 py-0.5 rounded">
+                Final written quote on site survey
+              </span>
+            </CardContent>
+          </div>
         </Card>
 
-        <Card className="border-brand-border bg-white flex flex-col justify-between">
-          <CardContent className="p-6 sm:p-8 space-y-4">
-            <h3 className="font-bold text-lg text-brand-primary">Semi-Unitized Curtain Walls</h3>
-            <p className="text-xs text-brand-muted leading-relaxed">
-              A grid system composed of aluminium mullions and sashes, glazed locally at the site. It is designed to drain water cleanly, withstand expansion stresses, and insulate the interior of commercial structures and residential facades.
-            </p>
-          </CardContent>
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[16/10] bg-slate-100 border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/hero-poster.jpg" alt="Example glazed elevation and curtain wall panels" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <CardContent className="p-6 sm:p-8 space-y-3">
+              <h3 className="font-bold text-lg text-brand-primary">Semi-Unitized Curtain Walls</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Aluminium mullion-and-transom glazing grids measured and sealed on site for commercial fronts and modern residential elevations.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2.5 py-0.5 rounded">
+                Final written quote on site survey
+              </span>
+            </CardContent>
+          </div>
         </Card>
       </div>
+      <p className="text-[11px] text-brand-muted">
+        * Example system photos shown. Final written quotation depends on facade dimensions, structural framing and glass specification after free site measurement in Rajahmundry.
+      </p>
 
     </div>
   );
