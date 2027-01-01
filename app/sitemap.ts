@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
+import { catalogueItems } from "@/lib/catalogue";
 
 const siteUrl = "https://viswakarma-upvc.vercel.app";
 
 const routes = [
   "",
+  "/catalogue",
   "/about",
   "/upvc",
   "/upvc/windows",
@@ -22,6 +24,7 @@ const routes = [
   "/service-areas",
   "/quote",
   "/contact",
+  ...catalogueItems.map((item) => `/catalogue/${item.id}`),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

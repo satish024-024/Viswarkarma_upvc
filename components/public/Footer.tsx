@@ -56,6 +56,11 @@ export default function Footer() {
                 Elevation Glass
               </Link>
             </li>
+            <li>
+              <Link href="/catalogue" className="hover:text-white transition-colors font-semibold text-white">
+                Product Catalogue
+              </Link>
+            </li>
             <li className="pt-2 border-t border-slate-800">
               <Link href="/quote" className="text-brand-secondary hover:underline font-bold">
                 Configure Price Estimate
