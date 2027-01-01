@@ -20,14 +20,14 @@ export default function Footer() {
         <div className="lg:col-span-4 space-y-6">
           <Link href="/" className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-light.png" alt="Viswakarma uPVC & Aluminium logo" className="h-11 w-auto" />
+            <img src="/logo-god.png" alt="Viswakarma uPVC & Aluminium logo" className="h-11 w-auto" />
             <div>
               <span className="text-xl font-bold text-white block tracking-tight font-serif">Viswakarma</span>
               <span className="text-[10px] font-bold text-brand-secondary block uppercase tracking-wider -mt-1.5">uPVC & Aluminium</span>
             </div>
           </Link>
           <p className="text-xs text-slate-400 leading-relaxed">
-            Family-run fabrication workshop in Bommuru, Rajahmundry. We specialize in high-performance windows, doors, mosquito meshes, and structural glass installations. Fabricated in our local facility and installed by experts.
+            Family-run fabrication workshop in Bommuru, Rajahmundry. We specialize in windows, doors, mosquito meshes, and structural glass installations. Fabricated in our local facility and installed by experts.
           </p>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1 text-[11px] font-semibold text-white bg-slate-800 px-3 py-1 rounded-md border border-slate-700">
