@@ -86,7 +86,7 @@ export const productTypes: ProductType[] = [
     description: "Angled three- or five-panel projecting window adding daylight and ledge space.",
     basePricePerSqFt: 920,
     priceRangeLabel: "Est. ₹800–₹1,100 / sq.ft*",
-    image: "/images/upvc-corner-window.jpg",
+    image: "/images/upvc-bay-window.jpg",
     supportedSeries: ["80mm_series", "88mm_series"],
   },
   {
@@ -97,7 +97,7 @@ export const productTypes: ProductType[] = [
     description: "Custom heat-bent curved-top uPVC windows for arched villa elevations.",
     basePricePerSqFt: 920,
     priceRangeLabel: "Est. ₹800–₹1,100 / sq.ft*",
-    image: "/images/upvc-georgian-bar.jpg",
+    image: "/images/upvc-arch-window.jpg",
     supportedSeries: ["60mm_series", "80mm_series"],
   },
   {
@@ -119,8 +119,7 @@ export const productTypes: ProductType[] = [
     description: "Non-opening glass panel sealed directly inside a frame for maximum daylight.",
     basePricePerSqFt: 400,
     priceRangeLabel: "Est. ₹350–₹500 / sq.ft*",
-    image: "/images/casement-window.jpg",
-    imageFit: "contain",
+    image: "/images/upvc-fixed-window.jpg",
     supportedSeries: ["60mm_series", "80mm_series"],
   },
   {
@@ -211,7 +210,7 @@ export const productTypes: ProductType[] = [
     description: "Solid moisture-proof panel door for bathrooms, kitchens and utility rooms.",
     basePricePerSqFt: 8200,
     priceRangeLabel: "Est. ₹7,500–₹9,500 / unit*",
-    image: "/images/upvc-modern.jpg",
+    image: "/images/upvc-panel-door.jpg",
     supportedSeries: ["60mm_series", "80mm_series"],
   },
   {
@@ -247,8 +246,7 @@ export const productTypes: ProductType[] = [
     description: "Flush architectural casement window with stainless steel friction hinges.",
     basePricePerSqFt: 680,
     priceRangeLabel: "Est. ₹600–₹820 / sq.ft*",
-    image: "/images/upvc-casement.jpg",
-    imageFit: "contain",
+    image: "/images/aluminium-casement-window.jpg",
     supportedSeries: ["alu_50mm_series", "alu_90mm_series"],
   },
   {
@@ -259,7 +257,7 @@ export const productTypes: ProductType[] = [
     description: "Minimal-sightline slim aluminium window & sliding wall system.",
     basePricePerSqFt: 1180,
     priceRangeLabel: "Est. ₹1,000–₹1,450 / sq.ft*",
-    image: "/images/cat-aluminium.jpg",
+    image: "/images/aluminium-slim-window.jpg",
     supportedSeries: ["alu_90mm_series", "alu_120mm_series"],
   },
   {
@@ -270,7 +268,7 @@ export const productTypes: ProductType[] = [
     description: "Slim-framed glazed cabin walls for offices, clinics and study rooms.",
     basePricePerSqFt: 380,
     priceRangeLabel: "Est. ₹300–₹450 / sq.ft*",
-    image: "/images/hero-poster.jpg",
+    image: "/images/office-partitions.jpg",
     supportedSeries: ["alu_50mm_series", "alu_90mm_series"],
   },
 
@@ -283,7 +281,7 @@ export const productTypes: ProductType[] = [
     description: "Large-pane sliding patio doors with low thresholds and heavy rollers.",
     basePricePerSqFt: 750,
     priceRangeLabel: "Est. ₹650–₹950 / sq.ft*",
-    image: "/images/glass-sliding-door.jpg",
+    image: "/images/aluminium-balcony-door.jpg",
     supportedSeries: ["alu_90mm_series", "alu_120mm_series"],
   },
   {
@@ -294,7 +292,7 @@ export const productTypes: ProductType[] = [
     description: "Heavy-duty folding glass door system for balconies, decks and terraces.",
     basePricePerSqFt: 1020,
     priceRangeLabel: "Est. ₹900–₹1,200 / sq.ft*",
-    image: "/images/upvc-slide-fold.jpg",
+    image: "/images/aluminium-folding-door.jpg",
     supportedSeries: ["alu_90mm_series", "alu_120mm_series"],
   },
 
@@ -320,7 +318,7 @@ export const productTypes: ProductType[] = [
     description: "Washable removable fiberglass or polyester mesh with velcro/magnetic strip.",
     basePricePerSqFt: 95,
     priceRangeLabel: "Est. ₹75–₹120 / sq.ft*",
-    image: "/images/upvc-top-hung.jpg",
+    image: "/images/mesh-velcro-magnetic.jpg",
     supportedSeries: ["60mm_series", "80mm_series", "alu_50mm_series", "alu_90mm_series"],
   },
   {
@@ -332,7 +330,7 @@ export const productTypes: ProductType[] = [
     description: "Smooth roller-mounted mesh shutter on a dedicated sliding window track.",
     basePricePerSqFt: 175,
     priceRangeLabel: "Est. ₹120–₹250 / sq.ft*",
-    image: "/images/upvc-3track-mesh.jpg",
+    image: "/images/mesh-sliding-framed.jpg",
     supportedSeries: ["60mm_series", "80mm_series", "alu_50mm_series", "alu_90mm_series"],
   },
   {
@@ -344,7 +342,7 @@ export const productTypes: ProductType[] = [
     description: "Swinging hinged mesh shutter for main, utility, and balcony doors.",
     basePricePerSqFt: 250,
     priceRangeLabel: "Est. ₹180–₹350 / sq.ft*",
-    image: "/images/upvc-double-door.jpg",
+    image: "/images/mesh-openable-hinged.jpg",
     supportedSeries: ["60mm_series", "80mm_series", "alu_50mm_series", "alu_90mm_series"],
   },
   {
@@ -356,7 +354,7 @@ export const productTypes: ProductType[] = [
     description: "Accordion folding mesh in a slim cassette for wide balcony openings.",
     basePricePerSqFt: 360,
     priceRangeLabel: "Est. ₹280–₹500 / sq.ft*",
-    image: "/images/cat-mesh.jpg",
+    image: "/images/mesh-pleated-retractable.jpg",
     supportedSeries: ["60mm_series", "80mm_series", "alu_50mm_series", "alu_90mm_series"],
   },
   {
@@ -380,8 +378,7 @@ export const productTypes: ProductType[] = [
     description: "Heavy-duty rust-proof SS304 steel wire security screen for doors & windows.",
     basePricePerSqFt: 480,
     priceRangeLabel: "Est. ₹350–₹650 / sq.ft*",
-    image: "/images/ss-mesh.jpg",
-    imageFit: "contain",
+    image: "/images/mesh-ss304-security.jpg",
     supportedSeries: ["60mm_series", "80mm_series", "alu_50mm_series", "alu_90mm_series"],
   },
   {
@@ -393,7 +390,7 @@ export const productTypes: ProductType[] = [
     description: "Rigid, rust-free aluminium wire insect mesh in powder-coated frames.",
     basePricePerSqFt: 215,
     priceRangeLabel: "Est. ₹150–₹300 / sq.ft*",
-    image: "/images/cat-aluminium.jpg",
+    image: "/images/mesh-aluminium.jpg",
     supportedSeries: ["60mm_series", "80mm_series", "alu_50mm_series", "alu_90mm_series"],
   },
   {
@@ -443,7 +440,7 @@ export const productTypes: ProductType[] = [
     description: "Full-height sliding or fixed toughened glass barrier against rain and dust.",
     basePricePerSqFt: 750,
     priceRangeLabel: "Est. ₹650–₹920 / sq.ft*",
-    image: "/images/cat-glass.jpg",
+    image: "/images/balcony-glass-enclosure.jpg",
     supportedSeries: ["alu_90mm_series", "alu_120mm_series"],
   },
   {
@@ -456,7 +453,7 @@ export const productTypes: ProductType[] = [
     description: "Curtain wall glazing and spider-fitted exterior glass facades.",
     basePricePerSqFt: 0,
     priceRangeLabel: "Quote on survey",
-    image: "/images/cat-aluminium.jpg",
+    image: "/images/elevation-glass.jpg",
     supportedSeries: ["alu_90mm_series", "alu_120mm_series"],
   },
 ];
