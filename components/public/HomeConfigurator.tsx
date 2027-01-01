@@ -4,16 +4,16 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   Calculator,
-  ChevronDown,
   Check,
   ArrowRight,
   ArrowUpRight,
   MessageCircle,
-  LayoutGrid,
+  Phone,
   X,
   ChevronLeft,
   ChevronRight,
   AlertCircle,
+  RotateCcw,
 } from 'lucide-react';
 import { businessSettings, projectsList } from '@/lib/data/business';
 import {
@@ -22,7 +22,7 @@ import {
   meshOptions,
 } from '@/features/configurator/config/data';
 import { calculatePrice } from '@/features/configurator/lib/estimator';
-import { cn, formatINR, formatWhatsAppHref } from '@/lib/utils';
+import { cn, formatINR, formatTelHref, formatWhatsAppHref } from '@/lib/utils';
 
 type CategoryKey = 'windows' | 'doors' | 'mesh';
 
@@ -166,6 +166,7 @@ export default function HomeConfigurator() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const lastGalleryTriggerRef = useRef<HTMLButtonElement | null>(null);
   const estimateHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const resultCardRef = useRef<HTMLDivElement | null>(null);
 
   const visibleProducts = useMemo(() => {
     if (!selectedCategory) return PRODUCT_OPTIONS;
@@ -223,8 +224,7 @@ export default function HomeConfigurator() {
     }
   };
 
-  const handleProductChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const key = e.target.value;
+  const handleProductSelect = (key: string) => {
     setSelectedProductKey(key);
     setResult(null);
     setErrors((prev) => ({ ...prev, product: undefined }));
@@ -233,7 +233,31 @@ export default function HomeConfigurator() {
     if (match) {
       setSelectedCategory(match.category);
     }
+
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      requestAnimationFrame(() => {
+        estimateHeadingRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      });
+    }
   };
+
+  const handleReset = () => {
+    setSelectedCategory(null);
+    setSelectedProductKey('');
+    setWidthInput('');
+    setHeightInput('');
+    setErrors({});
+    setResult(null);
+  };
+
+  const activeStep: 1 | 2 | 3 = !selectedCategory
+    ? 1
+    : !selectedProduct
+      ? 2
+      : 3;
 
   const parseStrictPositiveDecimal = (raw: string): number | null => {
     const trimmed = raw.trim();
@@ -323,6 +347,15 @@ export default function HomeConfigurator() {
           installationPrice: 0,
           minTotal: materialTotal,
           maxTotal,
+        });
+      }
+
+      if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+        requestAnimationFrame(() => {
+          resultCardRef.current?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest',
+          });
         });
       }
     } finally {
@@ -463,216 +496,418 @@ export default function HomeConfigurator() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Shared Price Estimator */}
+        {/* RIGHT COLUMN: Step-by-step Price Estimator (no native select) */}
         <div
           id="estimate"
-          className="min-w-0 scroll-mt-[90px] space-y-3.5 lg:space-y-5"
+          className="min-w-0 scroll-mt-[90px] space-y-3.5 lg:space-y-4"
         >
-          <h2
-            ref={estimateHeadingRef}
-            className="font-sans font-extrabold text-brand-primary tracking-[-0.025em] leading-[1.15] text-[25px] sm:text-[29px] lg:text-[38px] scroll-mt-[20px]"
-          >
-            Get a price estimate
-          </h2>
-
-          <form onSubmit={handleSubmit} noValidate className="space-y-3">
-            {/* Shared product dropdown */}
-            <div>
-              <label htmlFor="est-product" className="sr-only">
-                Select product
-              </label>
-              <div className="relative flex items-center">
-                <LayoutGrid
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-4 w-5 h-5 text-brand-primary/80"
-                  strokeWidth={1.7}
-                />
-                <select
-                  id="est-product"
-                  value={selectedProductKey}
-                  onChange={handleProductChange}
-                  aria-invalid={Boolean(errors.product)}
-                  aria-describedby={errors.product ? 'est-product-error' : undefined}
-                  className={cn(
-                    'w-full appearance-none min-h-[50px] lg:min-h-[52px] rounded-[11px] border bg-white pl-12 pr-11 text-[15.5px] lg:text-[16px] font-medium text-brand-primary transition-colors focus:border-brand-primary',
-                    errors.product ? 'border-red-600' : 'border-slate-400/70 hover:border-brand-primary/60'
-                  )}
-                >
-                  <option value="">
-                    {selectedCategory
-                      ? CATEGORIES.find((c) => c.id === selectedCategory)?.selectPlaceholder ?? 'Select product'
-                      : 'Select product'}
-                  </option>
-                  {visibleProducts.map((item) => (
-                    <option key={item.key} value={item.key}>
-                      {item.label} ({item.sublabel})
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-4 w-5 h-5 text-brand-primary/80"
-                  strokeWidth={2}
-                />
-              </div>
-              {errors.product && (
-                <p
-                  id="est-product-error"
-                  className="mt-1.5 flex items-center gap-1.5 text-[13px] font-medium text-red-700"
-                >
-                  <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>{errors.product}</span>
-                </p>
-              )}
-            </div>
-
-            {/* Width (ft) and Height (ft) side by side */}
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label
-                  htmlFor="est-width"
-                  className={cn(
-                    'block rounded-[11px] border bg-white px-3.5 py-2 transition-colors focus-within:border-brand-primary focus-within:ring-1 focus-within:ring-brand-primary',
-                    errors.width ? 'border-red-600' : 'border-slate-400/70 hover:border-brand-primary/60'
-                  )}
-                >
-                  <span className="block text-[13px] font-semibold text-brand-primary leading-tight">
-                    Width (ft)
-                  </span>
-                  <input
-                    id="est-width"
-                    type="text"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    placeholder="e.g. 4"
-                    value={widthInput}
-                    aria-invalid={Boolean(errors.width)}
-                    aria-describedby={errors.width ? 'est-width-error' : 'est-unit-help'}
-                    onChange={(e) => {
-                      setWidthInput(e.target.value);
-                      setResult(null);
-                      if (errors.width) {
-                        setErrors((prev) => ({ ...prev, width: undefined }));
-                      }
-                    }}
-                    className="mt-0.5 w-full bg-transparent text-[17px] font-medium text-brand-primary placeholder:text-slate-500 focus:outline-none min-h-[28px]"
-                  />
-                </label>
-                {errors.width && (
-                  <p id="est-width-error" className="mt-1 text-[12px] font-medium text-red-700">
-                    {errors.width}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="est-height"
-                  className={cn(
-                    'block rounded-[11px] border bg-white px-3.5 py-2 transition-colors focus-within:border-brand-primary focus-within:ring-1 focus-within:ring-brand-primary',
-                    errors.height ? 'border-red-600' : 'border-slate-400/70 hover:border-brand-primary/60'
-                  )}
-                >
-                  <span className="block text-[13px] font-semibold text-brand-primary leading-tight">
-                    Height (ft)
-                  </span>
-                  <input
-                    id="est-height"
-                    type="text"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    placeholder="e.g. 5"
-                    value={heightInput}
-                    aria-invalid={Boolean(errors.height)}
-                    aria-describedby={errors.height ? 'est-height-error' : 'est-unit-help'}
-                    onChange={(e) => {
-                      setHeightInput(e.target.value);
-                      setResult(null);
-                      if (errors.height) {
-                        setErrors((prev) => ({ ...prev, height: undefined }));
-                      }
-                    }}
-                    className="mt-0.5 w-full bg-transparent text-[17px] font-medium text-brand-primary placeholder:text-slate-500 focus:outline-none min-h-[28px]"
-                  />
-                </label>
-                {errors.height && (
-                  <p id="est-height-error" className="mt-1 text-[12px] font-medium text-red-700">
-                    {errors.height}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full min-h-[54px] inline-flex items-center justify-center gap-2.5 rounded-[11px] bg-brand-primary hover:bg-brand-primary-hover active:scale-[0.99] text-white text-[18px] font-bold transition-all duration-150 cursor-pointer disabled:opacity-60"
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2
+              ref={estimateHeadingRef}
+              className="font-sans font-extrabold text-brand-primary tracking-[-0.025em] leading-[1.15] text-[25px] sm:text-[29px] lg:text-[38px] scroll-mt-[20px]"
             >
-              <Calculator className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
-              <span>Calculate price</span>
-            </button>
+              Get a price estimate
+            </h2>
+            {(selectedCategory || selectedProduct || result) && (
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-muted hover:text-brand-primary cursor-pointer min-h-[36px] px-1"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Start over</span>
+              </button>
+            )}
+          </div>
 
-            <p id="est-unit-help" className="text-[13px] text-slate-600 text-center lg:text-left">
-              Final quote after site measurement.
-              <span className="hidden sm:inline text-slate-500"> Tip: 4 ft 6 in = 4.5 ft.</span>
-            </p>
-          </form>
+          {/* Clean 3-step indicator */}
+          <nav aria-label="Estimator steps" className="grid grid-cols-3 gap-2">
+            {[
+              { step: 1 as const, label: 'Category' },
+              { step: 2 as const, label: 'Product' },
+              { step: 3 as const, label: 'Size' },
+            ].map(({ step, label }) => {
+              const isCurrent = activeStep === step && !result;
+              const isDone =
+                step === 1
+                  ? Boolean(selectedCategory)
+                  : step === 2
+                    ? Boolean(selectedProduct)
+                    : Boolean(result);
+              const isClickable =
+                step === 1 ||
+                (step === 2 && Boolean(selectedCategory)) ||
+                (step === 3 && Boolean(selectedProduct));
 
-          {/* Live-announced result region */}
-          <div aria-live="polite" role="status">
-            {result && (
-              <div className="mt-3 rounded-[14px] border border-brand-primary/20 bg-brand-light p-4 sm:p-5 space-y-3">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <div>
-                    <p className="text-[12px] font-bold uppercase tracking-wider text-brand-bronze">
-                      Indicative estimate
-                    </p>
-                    <p className="text-[22px] sm:text-[26px] font-extrabold text-brand-primary leading-tight">
-                      {formatINR(result.minTotal)} – {formatINR(result.maxTotal)}
-                    </p>
-                  </div>
-                  <span className="text-[13px] font-semibold text-slate-600">
-                    {result.width} &times; {result.height} ft ({result.areaSqFt.toFixed(1)} sq.ft)
-                  </span>
-                </div>
-
-                <p className="text-[13px] text-brand-primary/90 leading-relaxed">
-                  <strong>{result.option.label}</strong>
-                  {result.option.kind === 'frame' ? (
-                    <>
-                      {result.seriesName ? ` (${result.seriesName})` : ''} &middot; classic
-                      white frame, 5mm clear glass, standard lock &amp; installation (
-                      {formatINR(result.installationPrice)}, min ₹1,500/unit). Excludes
-                      laminated finishes, toughened/DGU glass &amp; site scaffolding.
-                    </>
-                  ) : (
-                    <>
-                      {' '}
-                      &middot; indicative screen add-on rate only. Final quote depends on
-                      existing window or door frame compatibility.
-                    </>
+              return (
+                <button
+                  key={step}
+                  type="button"
+                  disabled={!isClickable}
+                  onClick={() => {
+                    if (step === 1) {
+                      setSelectedCategory(null);
+                      setSelectedProductKey('');
+                      setResult(null);
+                      setErrors({});
+                    } else if (step === 2 && selectedCategory) {
+                      setSelectedProductKey('');
+                      setResult(null);
+                      setErrors((prev) => ({ ...prev, product: undefined }));
+                    } else if (step === 3 && selectedProduct) {
+                      setResult(null);
+                    }
+                  }}
+                  aria-current={isCurrent ? 'step' : undefined}
+                  className={cn(
+                    'flex items-center justify-center gap-1.5 rounded-full border px-2.5 py-2 text-[12.5px] font-bold transition-colors min-h-[40px]',
+                    isCurrent
+                      ? 'border-brand-primary bg-brand-primary text-white'
+                      : isDone
+                        ? 'border-brand-primary/30 bg-brand-light text-brand-primary hover:border-brand-primary cursor-pointer'
+                        : 'border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed'
                   )}
-                </p>
+                >
+                  <span
+                    className={cn(
+                      'inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-extrabold shrink-0',
+                      isCurrent
+                        ? 'bg-white text-brand-primary'
+                        : isDone
+                          ? 'bg-brand-primary text-white'
+                          : 'bg-slate-200 text-slate-500'
+                    )}
+                  >
+                    {isDone && !isCurrent ? (
+                      <Check className="w-3 h-3" strokeWidth={3} aria-hidden="true" />
+                    ) : (
+                      step
+                    )}
+                  </span>
+                  <span className="truncate">{label}</span>
+                </button>
+              );
+            })}
+          </nav>
 
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <a
-                    href={buildEstimateWhatsAppHref(result)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-[14px] font-bold transition-colors"
-                  >
-                    <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>Request a site visit</span>
-                  </a>
-                  <Link
-                    href="/quote"
-                    className="inline-flex items-center gap-1 min-h-[44px] px-2 text-[14px] font-semibold text-brand-bronze hover:text-brand-primary underline underline-offset-4"
-                  >
-                    Customize glass &amp; finish
-                  </Link>
+          {/* Configurator Card */}
+          <div className="rounded-[16px] border border-brand-border bg-white p-4 sm:p-5 shadow-xs space-y-4">
+            {/* STEP 1: Pick Category */}
+            {activeStep === 1 && (
+              <div className="space-y-3">
+                <p className="text-[14px] font-semibold text-brand-primary">
+                  Step 1 · Choose a category to see options &amp; rates
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  {CATEGORIES.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => handleCategorySelect(cat.id)}
+                      className={cn(
+                        'min-h-[54px] rounded-[12px] border border-brand-border px-4 py-3 text-[15px] font-bold text-brand-primary transition-all cursor-pointer active:scale-[0.985] flex items-center justify-between sm:justify-center gap-2',
+                        cat.tileBg,
+                        'hover:ring-2 hover:ring-brand-primary/40'
+                      )}
+                    >
+                      <span>{cat.label}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0 sm:hidden" aria-hidden="true" />
+                    </button>
+                  ))}
                 </div>
+                <p className="text-[12.5px] text-brand-muted">
+                  Indicative estimate in 3 quick taps. Final quote after free site measurement.
+                </p>
               </div>
             )}
+
+            {/* STEP 2: Pick Product (tappable cards with price, only selected category) */}
+            {activeStep === 2 && selectedCategory && (
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[14px] font-bold text-brand-primary">
+                    Step 2 · Pick a{' '}
+                    {selectedCategory === 'windows'
+                      ? 'window'
+                      : selectedCategory === 'doors'
+                        ? 'door'
+                        : 'mosquito mesh'}{' '}
+                    type
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory(null);
+                      setSelectedProductKey('');
+                      setResult(null);
+                    }}
+                    className="text-[12.5px] font-semibold text-brand-bronze hover:text-brand-primary underline underline-offset-4 min-h-[36px] px-1 cursor-pointer shrink-0"
+                  >
+                    Change
+                  </button>
+                </div>
+
+                <div
+                  role="radiogroup"
+                  aria-label="Product options"
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+                >
+                  {visibleProducts.map((item) => {
+                    const isSelected = selectedProductKey === item.key;
+                    return (
+                      <button
+                        key={item.key}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        onClick={() => handleProductSelect(item.key)}
+                        className={cn(
+                          'group relative flex flex-col justify-between text-left rounded-[12px] border p-3.5 min-h-[76px] transition-all duration-150 cursor-pointer active:scale-[0.985]',
+                          isSelected
+                            ? 'border-brand-primary bg-brand-light ring-1 ring-brand-primary'
+                            : 'border-brand-border bg-white hover:border-brand-primary/50 hover:bg-brand-light/50'
+                        )}
+                      >
+                        <div className="flex items-start justify-between gap-2 w-full">
+                          <span className="text-[14.5px] font-bold text-brand-primary leading-snug">
+                            {item.label}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className={cn(
+                              'mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full shrink-0 border transition-colors',
+                              isSelected
+                                ? 'border-brand-primary bg-brand-primary text-white'
+                                : 'border-slate-300 bg-white group-hover:border-brand-primary/50'
+                            )}
+                          >
+                            {isSelected && <Check className="w-3 h-3" strokeWidth={3} />}
+                          </span>
+                        </div>
+                        <span className="mt-2 inline-flex items-baseline gap-1 text-[13.5px] font-extrabold text-brand-bronze">
+                          <span>₹{item.baseRate} / sq.ft</span>
+                          <span className="text-[11.5px] font-medium text-brand-muted">
+                            {item.kind === 'mesh' ? 'add-on' : 'base'}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {errors.product && (
+                  <p
+                    id="est-product-error"
+                    className="flex items-center gap-1.5 text-[13px] font-medium text-red-700"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>{errors.product}</span>
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* STEP 3: Enter Size & Calculate */}
+            {activeStep === 3 && selectedProduct && (
+              <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                {/* Compact selected product summary bar */}
+                <div className="flex items-center justify-between gap-3 rounded-[12px] border border-brand-primary/15 bg-brand-light px-3.5 py-2.5">
+                  <div className="min-w-0">
+                    <p className="text-[11.5px] font-bold uppercase tracking-wider text-brand-bronze">
+                      {CATEGORIES.find((c) => c.id === selectedProduct.category)?.label}
+                    </p>
+                    <p className="text-[14.5px] font-bold text-brand-primary truncate">
+                      {selectedProduct.label}
+                    </p>
+                    <p className="text-[12.5px] font-semibold text-brand-muted">
+                      ₹{selectedProduct.baseRate} / sq.ft{' '}
+                      {selectedProduct.kind === 'mesh' ? 'add-on' : 'base'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedProductKey('');
+                      setResult(null);
+                      setErrors((prev) => ({ ...prev, product: undefined }));
+                    }}
+                    className="shrink-0 min-h-[40px] px-3 rounded-lg border border-brand-border bg-white text-[13px] font-bold text-brand-primary hover:bg-slate-50 cursor-pointer"
+                  >
+                    Change
+                  </button>
+                </div>
+
+                <div className="space-y-2.5">
+                  <p className="text-[14px] font-bold text-brand-primary">
+                    Step 3 · Enter width &amp; height (in feet)
+                  </p>
+
+                  {/* Width (ft) and Height (ft) side by side */}
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label
+                        htmlFor="est-width"
+                        className={cn(
+                          'block rounded-[12px] border bg-white px-3.5 py-2.5 transition-colors focus-within:border-brand-primary focus-within:ring-1 focus-within:ring-brand-primary',
+                          errors.width
+                            ? 'border-red-600'
+                            : 'border-slate-300 hover:border-brand-primary/60'
+                        )}
+                      >
+                        <span className="block text-[13px] font-semibold text-brand-primary leading-tight">
+                          Width (ft)
+                        </span>
+                        <input
+                          id="est-width"
+                          type="text"
+                          inputMode="decimal"
+                          autoComplete="off"
+                          placeholder="e.g. 4"
+                          value={widthInput}
+                          aria-invalid={Boolean(errors.width)}
+                          aria-describedby={errors.width ? 'est-width-error' : 'est-unit-help'}
+                          onChange={(e) => {
+                            setWidthInput(e.target.value);
+                            setResult(null);
+                            if (errors.width) {
+                              setErrors((prev) => ({ ...prev, width: undefined }));
+                            }
+                          }}
+                          className="mt-0.5 w-full bg-transparent text-[18px] font-semibold text-brand-primary placeholder:text-slate-400 focus:outline-none min-h-[30px]"
+                        />
+                      </label>
+                      {errors.width && (
+                        <p id="est-width-error" className="mt-1 text-[12px] font-medium text-red-700">
+                          {errors.width}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="est-height"
+                        className={cn(
+                          'block rounded-[12px] border bg-white px-3.5 py-2.5 transition-colors focus-within:border-brand-primary focus-within:ring-1 focus-within:ring-brand-primary',
+                          errors.height
+                            ? 'border-red-600'
+                            : 'border-slate-300 hover:border-brand-primary/60'
+                        )}
+                      >
+                        <span className="block text-[13px] font-semibold text-brand-primary leading-tight">
+                          Height (ft)
+                        </span>
+                        <input
+                          id="est-height"
+                          type="text"
+                          inputMode="decimal"
+                          autoComplete="off"
+                          placeholder="e.g. 5"
+                          value={heightInput}
+                          aria-invalid={Boolean(errors.height)}
+                          aria-describedby={errors.height ? 'est-height-error' : 'est-unit-help'}
+                          onChange={(e) => {
+                            setHeightInput(e.target.value);
+                            setResult(null);
+                            if (errors.height) {
+                              setErrors((prev) => ({ ...prev, height: undefined }));
+                            }
+                          }}
+                          className="mt-0.5 w-full bg-transparent text-[18px] font-semibold text-brand-primary placeholder:text-slate-400 focus:outline-none min-h-[30px]"
+                        />
+                      </label>
+                      {errors.height && (
+                        <p id="est-height-error" className="mt-1 text-[12px] font-medium text-red-700">
+                          {errors.height}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <p id="est-unit-help" className="text-[12.5px] text-slate-600">
+                    Tip: 4 ft 6 in = 4.5 ft. Final quote after free site measurement.
+                  </p>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full min-h-[54px] inline-flex items-center justify-center gap-2.5 rounded-[12px] bg-brand-primary hover:bg-brand-primary-hover active:scale-[0.99] text-white text-[17.5px] font-bold transition-all duration-150 cursor-pointer disabled:opacity-60"
+                >
+                  <Calculator className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                  <span>Calculate price</span>
+                </button>
+              </form>
+            )}
+
+            {/* Live-announced result region */}
+            <div ref={resultCardRef} aria-live="polite" role="status" className="scroll-mt-[20px]">
+              {result && (
+                <div className="rounded-[14px] border border-brand-primary/20 bg-brand-light p-4 sm:p-5 space-y-3.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div>
+                      <p className="text-[12px] font-bold uppercase tracking-wider text-brand-bronze">
+                        Indicative estimate
+                      </p>
+                      <p className="text-[24px] sm:text-[28px] font-extrabold text-brand-primary leading-tight tracking-tight">
+                        {formatINR(result.minTotal)} – {formatINR(result.maxTotal)}
+                      </p>
+                    </div>
+                    <span className="text-[13px] font-semibold text-slate-700">
+                      {result.width} &times; {result.height} ft ({result.areaSqFt.toFixed(1)} sq.ft)
+                    </span>
+                  </div>
+
+                  <p className="text-[13px] text-brand-primary/90 leading-relaxed">
+                    <strong>{result.option.label}</strong>
+                    {result.option.kind === 'frame' ? (
+                      <>
+                        {result.seriesName ? ` (${result.seriesName})` : ''} &middot; classic
+                        white frame, 5mm clear glass, standard lock &amp; installation (
+                        {formatINR(result.installationPrice)}, min ₹1,500/unit). Excludes
+                        laminated finishes, toughened/DGU glass &amp; site scaffolding.
+                      </>
+                    ) : (
+                      <>
+                        {' '}
+                        &middot; indicative screen add-on rate only. Final quote depends on
+                        existing window or door frame compatibility.
+                      </>
+                    )}
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    <a
+                      href={buildEstimateWhatsAppHref(result)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 min-h-[50px] px-4 rounded-[11px] bg-emerald-600 hover:bg-emerald-700 text-white text-[14.5px] font-bold transition-colors whitespace-nowrap"
+                    >
+                      <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>WhatsApp site visit</span>
+                    </a>
+                    <a
+                      href={formatTelHref(businessSettings.phone)}
+                      className="inline-flex items-center justify-center gap-2 min-h-[50px] px-4 rounded-[11px] border border-brand-primary/25 bg-white hover:bg-slate-50 text-brand-primary text-[14.5px] font-bold transition-colors whitespace-nowrap"
+                    >
+                      <Phone className="w-4 h-4 shrink-0 text-brand-bronze" aria-hidden="true" />
+                      <span>Call now</span>
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[13px]">
+                    <Link
+                      href="/quote"
+                      className="font-semibold text-brand-bronze hover:text-brand-primary underline underline-offset-4"
+                    >
+                      Customize glass &amp; finish
+                    </Link>
+                    <span className="text-slate-500">
+                      Since 1996 · Rajahmundry
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
