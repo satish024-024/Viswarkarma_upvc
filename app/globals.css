@@ -67,14 +67,36 @@ html {
   .window-sash {
     transition-duration: 0.01ms !important;
   }
+  .window-arrow-pulse {
+    animation: none !important;
+  }
 }
 
 .window-sash {
   transition-property: transform, box-shadow;
-  transition-duration: 750ms;
-  transition-timing-function: cubic-bezier(0.45, 0.05, 0.25, 1);
+  transition-duration: 1800ms;
+  transition-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
   will-change: transform;
   backface-visibility: visible;
+}
+
+.window-sash-scrub {
+  transition: none !important;
+  will-change: transform;
+  backface-visibility: visible;
+}
+
+@keyframes windowArrowPulse {
+  0%, 100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.window-arrow-pulse {
+  animation: windowArrowPulse 2.2s ease-in-out infinite;
 }
 
 body {
