@@ -12,18 +12,17 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-slate-900 text-slate-300 border-t border-slate-800 pb-20 lg:pb-0">
+    <footer className="bg-[#0a2a4a] text-slate-300 border-t border-slate-800 pb-20 lg:pb-0">
       {/* Top Footer Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-12">
         
         {/* Column 1: Brand Info */}
         <div className="lg:col-span-4 space-y-6">
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-lg bg-brand-secondary flex items-center justify-center text-white font-bold">
-              V
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-light.png" alt="Viswakarma uPVC & Aluminium logo" className="h-11 w-auto" />
             <div>
-              <span className="text-base font-bold text-white block tracking-tight">Viswakarma</span>
+              <span className="text-xl font-bold text-white block tracking-tight font-serif">Viswakarma</span>
               <span className="text-[10px] font-bold text-brand-secondary block uppercase tracking-wider -mt-1.5">uPVC & Aluminium</span>
             </div>
           </Link>

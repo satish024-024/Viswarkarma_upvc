@@ -65,11 +65,10 @@ export default function Header() {
         <div className="flex items-center justify-between h-20">
           {/* Logo / Title */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-lg bg-brand-primary flex items-center justify-center text-white font-bold transition-transform duration-300 group-hover:scale-105">
-              V
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="Viswakarma uPVC & Aluminium logo" className="h-11 w-auto transition-transform duration-300 group-hover:scale-105" />
             <div>
-              <span className="text-base font-bold text-brand-primary block tracking-tight">Viswakarma</span>
+              <span className="text-xl font-bold text-brand-primary block tracking-tight font-serif">Viswakarma</span>
               <span className="text-[10px] font-bold text-brand-secondary block uppercase tracking-wider -mt-1.5">uPVC & Aluminium</span>
             </div>
           </Link>
