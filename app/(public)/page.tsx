@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { businessSettings, projectsList, testimonialsList } from '@/lib/data/business';
+import { businessSettings, projectsList, serviceVerticals, testimonialsList } from '@/lib/data/business';
 import { formatTelHref, formatWhatsAppHref } from '@/lib/utils';
 
 const DEFAULT_WA_MESSAGE = "Hello Viswakarma uPVC & Aluminium, I would like a free site measurement and quote in Rajahmundry.";
@@ -189,6 +189,22 @@ export default function Homepage() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      {/* Hero video + categories (minimal additions) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="overflow-hidden rounded-2xl border border-brand-border">
+          <video src="/hero-video.mp4" poster="/images/hero-poster.jpg" autoPlay loop muted playsInline className="aspect-video w-full object-cover" />
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {serviceVerticals.map((cat) => (
+            <Link key={cat.id} href={cat.id === 'mesh' ? '/mesh/mosquito-mesh' : '/' + cat.slug} className="group overflow-hidden rounded-xl border border-brand-border bg-white">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={cat.image} alt={cat.title} loading="lazy" className="aspect-[4/3] w-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span className="block p-3 text-xs sm:text-sm font-bold text-brand-primary">{cat.title}</span>
+            </Link>
+          ))}
         </div>
       </section>
 
