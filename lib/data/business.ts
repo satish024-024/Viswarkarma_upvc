@@ -605,27 +605,212 @@ export const categoryGuides: CategoryGuideItem[] = [
     maintenance: "Clean glass panels with standard glass spray and wipe frames with a damp cloth. Check door closer/hinge alignment annually in busy offices."
   },
   {
-    id: "pleated-sliding-mesh",
-    title: "Pleated & Sliding Mesh",
+    id: "fixed-fiberglass-mesh",
+    title: "Fixed Fiberglass Frame Mesh",
     group: "Mesh",
-    image: "/images/cat-mesh.jpg",
-    href: "/mesh/mosquito-mesh#pleated-sliding-mesh",
-    whatItIs: "Custom-fitted insect screens mounted on your window or balcony door frame. Available as folding pleated mesh (accordions away neatly), sliding mesh shutters, or stainless steel SS304 mesh.",
-    whereItSuits: "Balcony sliding doors, bedroom windows, kitchen windows, and homes near greenery or water bodies where mosquitoes are heavy at dusk.",
+    image: "/images/mesh-fixed-fiberglass.jpg",
+    href: "/catalogue/fixed-fiberglass-mesh",
+    whatItIs: "Custom-cut charcoal fiberglass insect screen stretched taut inside a slim fixed aluminium or uPVC frame and mounted flush to your window opening. Simple, budget-friendly, and barely noticeable from indoors.",
+    whereItSuits: "Bedrooms, kitchens, bathrooms, ventilators, and windows that stay open for airflow without needing a sliding or folding track.",
     benefits: [
-      "Keeps mosquitoes, flies, and insects out while letting fresh evening air flow in.",
-      "Pleated screens fold away neatly into a slim side cassette when not in use.",
-      "SS304 stainless steel mesh resists tearing from pets and rodents and will not rust.",
-      "Fiberglass sliding mesh offers an affordable, clear-view option for regular windows."
+      "Most affordable permanent insect screen option for full-house installations.",
+      "Fine dark fiberglass weave keeps out mosquitoes and flies while keeping outside views clear.",
+      "Will not rust, dent, or corrode in Rajahmundry humidity and monsoons.",
+      "Slim fixed frame pops out easily with clips for periodic washing."
     ],
     options: {
-      glass: "Mesh media options: fiberglass (₹40–₹90/sq.ft*), SS304 stainless steel (₹150–₹250/sq.ft*), or pleated folding mesh (₹180–₹280/sq.ft*).",
-      hardware: "Aluminium/uPVC outer frame, magnetic catch strips, low bottom guide cord (pleated), or track rollers (sliding).",
-      colour: "Dark grey/black mesh (easiest to see through) with white, grey, brown, or black frame."
+      glass: "Fiberglass insect mesh (18×16 weave standard) in dark charcoal grey or black for clear visibility.",
+      hardware: "Slim extruded aluminium or uPVC outer frame, rubber spline cord, and corner turn-clips or screw mounts.",
+      colour: "White, ivory, brown, charcoal grey, or matte black frame options."
     },
-    priceGuide: "Est. ₹40–₹250 / sq.ft* (fiberglass ₹40–₹90 · SS304 ₹150–₹250 · pleated ₹180–₹280)",
-    priceDisclaimer: "Estimate add-on rates only (typical mesh add-on ₹100–₹250/sq.ft*); depends on opening size and frame compatibility. Final written quote after free site measurement.",
-    maintenance: "Brush off loose dust with a soft paintbrush or handheld vacuum. Wipe SS304 mesh with a damp cloth; do not push or lean hard on pleated screens."
+    priceGuide: "Est. ₹60–₹120 / sq.ft*",
+    priceDisclaimer: "Estimate installed range only (India 2026 guide). Final written quote depends on frame finish, opening count, and site measurement.",
+    maintenance: "Brush off loose dust with a soft paintbrush or wipe gently with mild soap and water every few months."
+  },
+  {
+    id: "velcro-magnetic-mesh",
+    title: "Velcro / Magnetic Mosquito Mesh",
+    group: "Mesh",
+    image: "/images/upvc-top-hung.jpg",
+    href: "/catalogue/velcro-magnetic-mesh",
+    whatItIs: "Lightweight, removable fiberglass or polyester mesh bordered with hook-and-loop velcro or flexible magnetic strips that snap cleanly onto existing wooden, steel, aluminium, or uPVC window frames with zero heavy drilling.",
+    whereItSuits: "Rented flats, existing steel-grill windows, compact bedroom windows, and homeowners wanting quick wash-and-refit screens.",
+    benefits: [
+      "Quick non-invasive installation without altering your existing window shutters.",
+      "Peels off cleanly in seconds for washing in plain water and snaps right back on.",
+      "Budget-friendly way to cover every window opening in a 2BHK or 3BHK flat.",
+      "Sealed perimeter edge prevents small insects from slipping through gaps."
+    ],
+    options: {
+      glass: "Standard fiberglass or stronger polyester insect mesh stitched with reinforced perimeter border tape.",
+      hardware: "Adhesive/riveted magnetic strip or heavy-duty nylon velcro perimeter kit.",
+      colour: "Dark grey/black mesh with white, ivory, brown, or grey border strips."
+    },
+    priceGuide: "Est. ₹75–₹120 / sq.ft*",
+    priceDisclaimer: "Estimate installed range only (India 2026 guide). Final written quote after free site measurement in Rajahmundry.",
+    maintenance: "Detach and rinse under gentle running water every 2–3 months; air dry flat before re-attaching."
+  },
+  {
+    id: "sliding-framed-mesh",
+    title: "Sliding Framed Mesh",
+    group: "Mesh",
+    image: "/images/upvc-3track-mesh.jpg",
+    href: "/catalogue/sliding-framed-mesh",
+    whatItIs: "Rigid aluminium or uPVC mesh shutter mounted on bottom rollers that glides smoothly sideways along a dedicated track. Ideal for pairing with 2-track or 3-track sliding windows and balcony doors.",
+    whereItSuits: "Sliding bedroom windows, hall-to-balcony doors, kitchens, and high-use openings where you need effortless daily access.",
+    benefits: [
+      "Glides smoothly on rollers without taking up indoor or outdoor swing space.",
+      "Choice of fiberglass, aluminium, or heavy-duty SS304 mesh inside the shutter.",
+      "Interlocking brush seals along edges block mosquitoes, dust, and crawling insects.",
+      "Strong framed construction withstands frequent family opening and closing."
+    ],
+    options: {
+      glass: "Fiberglass, aluminium, or SS304 stainless steel mesh mounted with rubber spline.",
+      hardware: "Bottom track rollers, slimline pull handle, brush weather seals, and optional corner latch.",
+      colour: "White, anthracite grey, matte black, bronze, or wood-grain laminated frames."
+    },
+    priceGuide: "Est. ₹120–₹250 / sq.ft*",
+    priceDisclaimer: "Estimate installed range only (India 2026 guide); varies by mesh media (fiberglass/aluminium/SS304) and track addition. Final quote on site survey.",
+    maintenance: "Vacuum dust from the sliding track every 2 months and wipe the mesh softly with a damp cloth."
+  },
+  {
+    id: "openable-hinged-mesh",
+    title: "Openable / Hinged Mesh",
+    group: "Mesh",
+    image: "/images/upvc-double-door.jpg",
+    href: "/catalogue/openable-hinged-mesh",
+    whatItIs: "Swinging insect screen door or window shutter hung on heavy-duty hinges with a magnetic latch. Opens smoothly inward or outward like a regular door for clear walkthrough access.",
+    whereItSuits: "Main doors, kitchen utility doors, balcony swing doors, and casement windows where sliding tracks will not fit.",
+    benefits: [
+      "Full 100% clear opening width when swung open for moving items and foot traffic.",
+      "Works smoothly with fiberglass, aluminium, or pet-safe SS304 steel mesh.",
+      "Optional self-closing spring hinges keep mosquitoes out automatically.",
+      "Bottom kick-plate option protects lower mesh from footwear and pets."
+    ],
+    options: {
+      glass: "Fiberglass, aluminium wire, or heavy-duty SS304 stainless steel mesh.",
+      hardware: "Heavy-duty SS/aluminium hinges, magnetic door catch, optional hydraulic/spring closer, and D-pull handle.",
+      colour: "Powder-coated white, matte black, charcoal grey, brown, or anodized finishes."
+    },
+    priceGuide: "Est. ₹180–₹350 / sq.ft*",
+    priceDisclaimer: "Estimate installed range only (India 2026 guide) depending on frame thickness and chosen mesh material. Final written quote after free site measurement.",
+    maintenance: "Wipe mesh gently with a damp cloth and oil hinges lightly once a year."
+  },
+  {
+    id: "pleated-retractable-mesh",
+    title: "Pleated Retractable Mesh",
+    group: "Mesh",
+    image: "/images/cat-mesh.jpg",
+    href: "/catalogue/pleated-retractable-mesh",
+    whatItIs: "Architectural accordion-style insect screen that slides sideways and folds neatly into a slim vertical cassette when not in use. Ultra-low bottom guide strip keeps balcony doorways comfortable and trip-free.",
+    whereItSuits: "Wide balcony sliding doors, French doors, villa sit-outs, and large living-room windows needing a clean, invisible look.",
+    benefits: [
+      "Folds completely away into a slim side cassette to preserve your full view.",
+      "Smooth feather-light glide with ultra-slim bottom guide ideal for senior citizens and kids.",
+      "Waterproof pleated fabric resists sagging, dust accumulation, and monsoon humidity.",
+      "Custom built for wide multi-panel openings up to balcony door heights."
+    ],
+    options: {
+      glass: "Water-repellent dark grey/black pleated mesh fabric with reinforced tension cords.",
+      hardware: "Powder-coated aluminium cassette housing, low-profile bottom guide, magnetic seal strip, and slim pull bar.",
+      colour: "White, matte black, charcoal grey, champagne, or custom wood-finish frames."
+    },
+    priceGuide: "Est. ₹280–₹500 / sq.ft*",
+    priceDisclaimer: "Estimate installed range only (India 2026 guide) depending on opening width/height and hardware grade. Final written quote after free site measurement.",
+    maintenance: "Vacuum lightly along pleats with a soft brush attachment; avoid pushing or leaning hard on the folded mesh."
+  },
+  {
+    id: "roller-retractable-mesh",
+    title: "Roller Retractable Mesh",
+    group: "Mesh",
+    image: "/images/mesh-roller-retractable.jpg",
+    href: "/catalogue/roller-retractable-mesh",
+    whatItIs: "Spring-loaded pull-down mosquito mesh housed inside a compact slim cassette box at the top of your window. Pull it down when you open the glass and roll it back up completely out of sight during the day.",
+    whereItSuits: "Casement bedrooms, study windows, kitchen windows, and modern apartment windows where fixed screens block daylight or cleaning.",
+    benefits: [
+      "Disappears completely into the top roller box for unobstructed views and window cleaning.",
+      "Smooth spring-assisted rollback with soft magnetic bottom lock.",
+      "Side brush channels seal edges tightly against mosquitoes and flying insects.",
+      "Compact slim cassette blends neatly with uPVC and aluminium frames."
+    ],
+    options: {
+      glass: "High-visibility coated fiberglass insect mesh designed for smooth vertical rolling.",
+      hardware: "Slim aluminium top cassette box, spring recoil shaft, side guide tracks with wind-brush seals, and pull cord.",
+      colour: "Classic white, ivory, matte black, anthracite grey, or dark brown powder coat."
+    },
+    priceGuide: "Est. ₹250–₹450 / sq.ft*",
+    priceDisclaimer: "Estimate installed range only (India 2026 guide). Final written quote confirmed after free site measurement in Rajahmundry.",
+    maintenance: "Keep side channels clear of dust and wipe the pull bar gently; let the screen retract smoothly without snapping."
+  },
+  {
+    id: "ss304-security-mesh-door",
+    title: "SS304 Security Mesh Door",
+    group: "Mesh",
+    image: "/images/ss-mesh.jpg",
+    imageFit: "contain",
+    href: "/catalogue/ss304-security-mesh-door",
+    whatItIs: "Heavy-duty architectural security screen door woven from thick rust-proof SS304 stainless steel wire inside a reinforced frame with multi-point locking. Combines mosquito protection, ventilation, and extra physical security.",
+    whereItSuits: "Main front doors, ground-floor balcony doors, independent houses, and homes with pets or children needing tamper-resistant airflow.",
+    benefits: [
+      "Cut-, tear-, pet- and rodent-resistant SS304 stainless steel wire mesh.",
+      "Allows you to keep your main wooden door open for breeze while staying protected.",
+      "Rust-free marine-grade finish stands up to Rajahmundry heat, dust, and monsoons.",
+      "Available with heavy-duty hinges, key lock, and optional multi-point security latch."
+    ],
+    options: {
+      glass: "Heavy-gauge SS304 stainless steel woven security wire mesh (black powder-coated or natural steel finish).",
+      hardware: "Reinforced aluminium/steel door frame, heavy SS hinges, multi-point or mortise lockset, and pull handle.",
+      colour: "Matte black, dark grey, bronze, white, or wood-grain laminated frames."
+    },
+    priceGuide: "Est. ₹350–₹650 / sq.ft*",
+    priceDisclaimer: "Estimate installed range only (India 2026 guide) depending on wire gauge, frame strength, and lockset. Final written quote after free site measurement.",
+    maintenance: "Wipe SS304 mesh periodically with mild soapy water and a soft cloth to remove road dust."
+  },
+  {
+    id: "aluminium-mesh",
+    title: "Aluminium Mesh Window & Door",
+    group: "Mesh",
+    image: "/images/cat-aluminium.jpg",
+    href: "/catalogue/aluminium-mesh",
+    whatItIs: "Durable fine-woven aluminium wire insect mesh fitted inside a rigid powder-coated or anodized aluminium frame. Offers noticeably more rigidity and lifespan than soft fiberglass mesh at a mid-range price.",
+    whereItSuits: "Coastal-climate homes, kitchens, utility openings, sliding tracks, and hinged windows needing sturdy rust-free protection.",
+    benefits: [
+      "Stiffer and longer-lasting than fiberglass while costing less than SS304 steel mesh.",
+      "Naturally rust-proof aluminium wire handles humid kitchens and monsoon rain well.",
+      "Pairs seamlessly with existing aluminium window and balcony door frames.",
+      "Resists mild accidental bumps and everyday wear."
+    ],
+    options: {
+      glass: "Anodized or powder-coated fine aluminium wire mesh (silver grey or charcoal black).",
+      hardware: "Rigid extruded aluminium outer frame suitable for fixed, sliding, or hinged mounting.",
+      colour: "Silver anodized, matte black, charcoal grey, champagne, or powder-coated white."
+    },
+    priceGuide: "Est. ₹150–₹300 / sq.ft*",
+    priceDisclaimer: "Estimate installed range only (India 2026 guide) based on fixed vs. sliding/hinged frame style. Final written quote after free site measurement.",
+    maintenance: "Clean with a soft brush or mild detergent wipe; avoid harsh acidic cleaners on powder coating."
+  },
+  {
+    id: "polyester-pleated-mesh",
+    title: "Polyester Pleated Mesh",
+    group: "Mesh",
+    image: "/images/mesh-polyester-pleated.jpg",
+    href: "/catalogue/polyester-pleated-mesh",
+    whatItIs: "Value-friendly retractable pleated mosquito screen crafted from UV-stabilized, tear-resistant polyester fabric. Folds smoothly into a slim side cassette while giving the sleek accordion look at a lower cost than heavy cassette systems.",
+    whereItSuits: "Apartment balcony doors, bedrooms, French doors, and full-house 2BHK/3BHK installations balancing look and budget.",
+    benefits: [
+      "Sleek folding pleated look at a more accessible installed cost.",
+      "UV-resistant polyester fabric resists fading in strong afternoon sun.",
+      "Repels moisture and dries quickly during humid monsoon weather.",
+      "Compact folded stack maximises daylight and clear passage."
+    ],
+    options: {
+      glass: "UV-treated waterproof pleated polyester mesh in dark grey or charcoal black.",
+      hardware: "Slim aluminium frame with guide strings, magnetic edge closure, and low bottom threshold.",
+      colour: "White, matte black, dark grey, bronze, or brown powder-coated frames."
+    },
+    priceGuide: "Est. ₹250–₹400 / sq.ft*",
+    priceDisclaimer: "Estimate installed range only (India 2026 guide). Final written quote after free site measurement in Rajahmundry.",
+    maintenance: "Gently vacuum pleats with a soft brush; avoid sharp objects or heavy pressure on the fabric."
   },
   {
     id: "glass-railing",
@@ -809,12 +994,12 @@ export const categoryShowcase: CategoryShowcaseItem[] = [
   },
   {
     id: "cat-mosquito-mesh",
-    title: "Pleated & Sliding Mesh",
+    title: "Mosquito Mesh Systems (9 Styles)",
     group: "Mesh",
-    benefit: "Folding pleated, sliding and SS304 insect screens for windows and balconies.",
-    priceGuide: "Est. ₹40–₹250 / sq.ft* add-on",
+    benefit: "Full-house fiberglass, aluminium, polyester & SS304 screens for all doors and windows.",
+    priceGuide: "Est. ₹60–₹650 / sq.ft*",
     image: "/images/cat-mesh.jpg",
-    href: "/mesh/mosquito-mesh#pleated-sliding-mesh"
+    href: "/mesh/mosquito-mesh"
   },
   {
     id: "cat-glass-railing",

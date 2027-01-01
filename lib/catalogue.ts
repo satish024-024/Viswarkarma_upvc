@@ -67,8 +67,6 @@ export function getItemPricingMeta(item: CategoryGuideItem): {
   let shortPrice = raw;
   if (item.id === 'aluminium-balcony-door') {
     shortPrice = 'Est. ₹650–₹950 / sq.ft*';
-  } else if (item.id === 'pleated-sliding-mesh') {
-    shortPrice = 'Est. ₹40–₹250 / sq.ft*';
   }
 
   return {
