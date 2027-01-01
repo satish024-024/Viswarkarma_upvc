@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { 
   Phone, 
@@ -21,17 +21,37 @@ import { formatTelHref, formatWhatsAppHref } from '@/lib/utils';
 const DEFAULT_WA_MESSAGE = "Hello Viswakarma uPVC & Aluminium, I would like a free site measurement and quote in Rajahmundry.";
 
 export default function Homepage() {
+  const heroRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Scrolling scrubs the hero video: scroll down, the slide opens.
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const hero = heroRef.current, video = videoRef.current;
+        if (!hero || !video || !video.duration) return;
+        const total = hero.offsetHeight - window.innerHeight;
+        const progress = Math.min(1, Math.max(0, window.scrollY / total));
+        video.currentTime = progress * video.duration;
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+  }, []);
   
   return (
     <div className="w-full space-y-16 sm:space-y-24 pb-20">
       
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-blue-50/30 to-transparent pt-12 sm:pt-20 border-b border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            {/* Left: Text & Key Actions */}
-            <div className="lg:col-span-7 space-y-6 sm:space-y-8">
+      {/* 1. HERO: scroll plays the door-opening video */}
+      <section ref={heroRef} className="relative h-[220vh]">
+        <div className="sticky top-0 h-screen overflow-hidden">
+          <video ref={videoRef} src="/hero-video.mp4" poster="/images/hero-poster.jpg" muted playsInline preload="auto" aria-label="Sliding door opening" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/55 to-transparent" />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+            <div className="max-w-2xl space-y-6">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-brand-accent text-brand-accent-text">
                 <Award className="w-3.5 h-3.5" /> 25+ Years (Since 1996) Fabrication in Bommuru
               </span>
@@ -41,8 +61,6 @@ export default function Homepage() {
               <p className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-xl">
                 We custom-fabricate window and door systems at our Bommuru workshop and install them across Rajahmundry. Free site measurement, written quotation, WhatsApp quote in minutes.
               </p>
-              
-              {/* Primary Actions - Highly visible, no scroll needed */}
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link href="/quote" className="w-full sm:w-auto">
                   <Button size="lg" className="w-full font-bold flex items-center justify-center gap-2">
@@ -54,41 +72,12 @@ export default function Homepage() {
                     <Phone className="w-4 h-4 text-brand-secondary" /> Call {businessSettings.phone}
                   </Button>
                 </a>
-                <a 
-                  href={formatWhatsAppHref(businessSettings.whatsapp, DEFAULT_WA_MESSAGE)}
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 rounded-lg transition-all duration-300 shadow-xs"
-                >
+                <a href={formatWhatsAppHref(businessSettings.whatsapp, DEFAULT_WA_MESSAGE)} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 rounded-lg transition-all duration-300 shadow-xs">
                   <MessageSquare className="w-4.5 h-4.5" /> WhatsApp
                 </a>
               </div>
-
-              {/* Quick trust bullet checklist */}
-              <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs font-semibold text-brand-primary pt-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-brand-secondary">✓</span> Profile Warranty Support
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-brand-secondary">✓</span> Multi-Point Locks
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-brand-secondary">✓</span> Demolition of Old Frames
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-brand-secondary">✓</span> Silicone Waterproofing
-                </div>
-              </div>
+              <p className="text-xs font-semibold text-brand-muted">Scroll — the slide opens ↓</p>
             </div>
-
-            {/* Right: hero video, slides in on load */}
-            <div className="lg:col-span-5 relative flex flex-col items-center">
-              <div className="hero-video-slide-in w-full max-w-xl overflow-hidden rounded-2xl border border-brand-border shadow-xl">
-                <video src="/hero-video.mp4" poster="/images/hero-poster.jpg" autoPlay loop muted playsInline aria-label="Viswakarma uPVC and aluminium windows and doors" className="aspect-video w-full object-cover" />
-              </div>
-              <p className="mt-3 text-xs font-semibold text-brand-muted">Custom fabrication in Bommuru · Free site measurement in Rajahmundry</p>
-            </div>
-
           </div>
         </div>
       </section>
