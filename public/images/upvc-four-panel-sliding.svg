@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6f8fb"/>
+      <stop offset="100%" stop-color="#e8eef5"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b9dcfa"/>
+      <stop offset="48%" stop-color="#e6f3ff"/>
+      <stop offset="100%" stop-color="#9bc7ef"/>
+    </linearGradient>
+    <linearGradient id="glassDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8bbce8"/>
+      <stop offset="100%" stop-color="#c9e4fb"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="sill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0b2541" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#wall)"/>
+  <rect y="510" width="800" height="90" fill="#dfe6ee"/>
+  <line x1="0" y1="510" x2="800" y2="510" stroke="#cbd5e1" stroke-width="2"/>
+  <g filter="url(#shadow)">
+    <rect x="85" y="125" width="630" height="350" rx="6" fill="url(#frame)" stroke="#94a3b8" stroke-width="2.5"/>
+    <rect x="109.0" y="149" width="136.5" height="302" fill="url(#glass)" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="119.9,426.8 160.9,173.2 177.2,173.2 136.3,426.8" fill="#ffffff" opacity="0.32"/>
+    <polygon points="185.4,426.8 218.2,173.2 226.4,173.2 193.6,426.8" fill="#ffffff" opacity="0.18"/>
+    <rect x="257.5" y="149" width="136.5" height="302" fill="url(#glassDark)" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="268.4,426.8 309.4,173.2 325.8,173.2 284.8,426.8" fill="#ffffff" opacity="0.32"/>
+    <polygon points="333.9,426.8 366.7,173.2 374.9,173.2 342.1,426.8" fill="#ffffff" opacity="0.18"/>
+    <rect x="247.5" y="143" width="8" height="314" fill="url(#frame)" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="347.75" y1="300.0" x2="303.75" y2="300.0" stroke="#0b2541" stroke-width="3.5" stroke-linecap="round"/><polyline points="315.8,293.0 303.75,300.0 315.8,307.0" fill="none" stroke="#0b2541" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="406.0" y="149" width="136.5" height="302" fill="url(#glass)" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="416.9,426.8 457.9,173.2 474.2,173.2 433.3,426.8" fill="#ffffff" opacity="0.32"/>
+    <polygon points="482.4,426.8 515.2,173.2 523.4,173.2 490.6,426.8" fill="#ffffff" opacity="0.18"/>
+    <rect x="396.0" y="143" width="8" height="314" fill="url(#frame)" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="456.25" y1="300.0" x2="492.25" y2="300.0" stroke="#0b2541" stroke-width="3.5" stroke-linecap="round"/><polyline points="480.2,307.0 492.25,300.0 480.2,293.0" fill="none" stroke="#0b2541" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="554.5" y="149" width="136.5" height="302" fill="url(#glassDark)" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="565.4,426.8 606.4,173.2 622.8,173.2 581.8,426.8" fill="#ffffff" opacity="0.32"/>
+    <polygon points="630.9,426.8 663.7,173.2 671.9,173.2 639.1,426.8" fill="#ffffff" opacity="0.18"/>
+    <rect x="544.5" y="143" width="8" height="314" fill="url(#frame)" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="644.75" y1="300.0" x2="600.75" y2="300.0" stroke="#0b2541" stroke-width="3.5" stroke-linecap="round"/><polyline points="612.8,293.0 600.75,300.0 612.8,307.0" fill="none" stroke="#0b2541" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="71" y="473" width="658" height="18" rx="4" fill="url(#sill)" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+</svg>

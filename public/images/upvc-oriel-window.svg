@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6f8fb"/>
+      <stop offset="100%" stop-color="#e8eef5"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b9dcfa"/>
+      <stop offset="48%" stop-color="#e6f3ff"/>
+      <stop offset="100%" stop-color="#9bc7ef"/>
+    </linearGradient>
+    <linearGradient id="glassDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8bbce8"/>
+      <stop offset="100%" stop-color="#c9e4fb"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="sill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0b2541" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#wall)"/>
+  <rect y="510" width="800" height="90" fill="#dfe6ee"/>
+  <line x1="0" y1="510" x2="800" y2="510" stroke="#cbd5e1" stroke-width="2"/>
+  <g filter="url(#shadow)">
+    <polygon points="210,415 265,415 210,505" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="590,415 535,415 590,505" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="375,415 425,415 400,485" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="155,115 255,95 255,415 155,395" fill="url(#frame)" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="645,115 545,95 545,415 645,395" fill="url(#frame)" stroke="#94a3b8" stroke-width="2.5"/>
+    <rect x="255" y="95" width="290" height="320" fill="url(#frame)" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="172,128 240,114 240,394 172,380" fill="url(#glassDark)" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="275" y="117" width="250" height="276" fill="url(#glass)" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="295.0,370.9 370.0,139.1 400.0,139.1 325.0,370.9" fill="#ffffff" opacity="0.32"/>
+    <polygon points="415.0,370.9 475.0,139.1 490.0,139.1 430.0,370.9" fill="#ffffff" opacity="0.18"/>
+    <polygon points="560,114 628,128 628,380 560,394" fill="url(#glassDark)" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="141" y="405" width="518" height="18" rx="4" fill="url(#sill)" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+</svg>

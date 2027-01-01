@@ -30,6 +30,7 @@ export function getCatalogueCategory(
   item: CategoryGuideItem
 ): Exclude<CatalogueCategory, 'All'> {
   if (item.group === 'uPVC') {
+    if (item.id === 'upvc-french-door-window') return 'uPVC Windows';
     if (item.id.includes('door') || item.id.includes('main-entrance')) return 'uPVC Doors';
     return 'uPVC Windows';
   }

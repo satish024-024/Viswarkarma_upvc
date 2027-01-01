@@ -32,6 +32,12 @@ import { calculatePrice } from '../lib/estimator';
 import { generateWhatsAppLink } from '../lib/whatsapp';
 import { businessSettings } from '@/lib/data/business';
 import { cn, formatINR, formatTelHref } from '@/lib/utils';
+import ProfileColoursSection, { type ProfileColourSwatch } from '@/components/public/ProfileColoursSection';
+import {
+  WindowSashDiagram,
+  getWindowAnimationKind,
+  getAnimationLabel,
+} from '@/components/public/WindowSashDiagram';
 
 export interface ConfiguratorProps {
   initialFamily?: ProductFamily;
@@ -154,6 +160,9 @@ export default function Configurator({
 
   const [currentStep, setCurrentStep] = useState(1);
   const [error, setError] = useState('');
+  const [hoveredTypeId, setHoveredTypeId] = useState<string | null>(null);
+  const [previewOpen, setPreviewOpen] = useState(true);
+  const [selectedSwatch, setSelectedSwatch] = useState<ProfileColourSwatch | null>(null);
 
   const filteredTypes = getDesignsForSelection(state.family, state.category);
   const selectedTypeObj =
@@ -236,6 +245,8 @@ export default function Configurator({
 
   const handleDesignChange = (type: ProductType) => {
     setError('');
+    setPreviewOpen(false);
+    window.setTimeout(() => setPreviewOpen(true), 60);
     setState((prev) => {
       const wasPerUnit = selectedTypeObj.pricingMode === 'per_unit';
       const willBePerUnit = type.pricingMode === 'per_unit';
@@ -330,155 +341,46 @@ export default function Configurator({
     priceBreakdown
   );
 
-  // Helper to render representative SVG schematic for selected opening style
+  // Helper to render representative animated sash diagram for selected opening style
   const renderSVGBlueprint = () => {
-    const isDoor = state.typeId.includes('door');
-    const isSliding =
-      state.typeId.includes('sliding') || state.typeId.includes('slider');
     const showMeshOverlay =
       state.meshId !== 'none' ||
       isMeshDesign ||
       state.typeId === 'upvc-3track-mesh-slider';
-
-    const canvasW = isDoor ? 156 : 210;
-    const canvasH = isDoor ? 220 : 176;
-
-    const frameColorHex = selectedColorObj.hex;
-    const frameBorderColor = state.colorId === 'white' ? '#94a3b8' : '#1e293b';
+    const activeFrameColor = selectedSwatch?.hex || selectedColorObj.hex;
+    const animKind = getWindowAnimationKind(selectedTypeObj.id);
+    const animLabel = getAnimationLabel(animKind);
+    const canAnimate = animKind !== 'fixed' && animKind !== 'closed';
 
     return (
-      <svg
-        width={canvasW}
-        height={canvasH}
-        viewBox="0 0 100 100"
-        className="transition-all duration-300 drop-shadow-md max-w-full"
-        aria-label={`Illustrative schematic preview of ${selectedTypeObj?.name || 'window'}`}
-      >
-        {/* Outer Brick/Aperture bounds */}
-        <rect
-          x="0"
-          y="0"
-          width="100"
-          height="100"
-          fill="#f8fafc"
-          stroke="#d9e1ea"
-          strokeWidth="2"
-          strokeDasharray="3,3"
-          rx="4"
-        />
-
-        {/* Silicon weather seal gap */}
-        <rect x="2" y="2" width="96" height="96" fill="none" stroke="#cbd5e1" strokeWidth="1" />
-
-        {/* Window/Door Outer Frame */}
-        <rect
-          x="4"
-          y="4"
-          width="92"
-          height="92"
-          fill="none"
-          stroke={frameColorHex}
-          strokeWidth="6"
-          className="transition-colors duration-300"
-        />
-        <rect
-          x="7"
-          y="7"
-          width="86"
-          height="86"
-          fill="none"
-          stroke={frameBorderColor}
-          strokeWidth="0.5"
-        />
-
-        {/* Inner layout panels */}
-        {isDoor ? (
-          isSliding ? (
-            <>
-              <line x1="50" y1="4" x2="50" y2="96" stroke={frameColorHex} strokeWidth="4" />
-              <line x1="50" y1="4" x2="50" y2="96" stroke={frameBorderColor} strokeWidth="0.5" />
-              <rect x="8" y="8" width="40" height="84" fill="#eaf6ff" opacity="0.7" />
-              <rect x="52" y="8" width="40" height="84" fill="#eaf6ff" opacity="0.7" />
-              <path
-                d="M18 50 L28 50 M24 46 L28 50 L24 54"
-                stroke="#0b2541"
-                strokeWidth="1.5"
-                fill="none"
-              />
-              <rect x="44" y="46" width="2" height="8" fill="#64748b" rx="0.5" />
-            </>
-          ) : (
-            <>
-              <rect x="8" y="8" width="84" height="84" fill="#eaf6ff" opacity="0.7" />
-              <circle cx="8" cy="20" r="1.5" fill="#475569" />
-              <circle cx="8" cy="50" r="1.5" fill="#475569" />
-              <circle cx="8" cy="80" r="1.5" fill="#475569" />
-              <path
-                d="M8 8 L92 50 L8 92"
-                stroke="#94a3b8"
-                strokeWidth="0.75"
-                strokeDasharray="2,2"
-                fill="none"
-              />
-              <rect x="86" y="46" width="3" height="8" fill="#64748b" rx="0.5" />
-            </>
-          )
-        ) : isSliding ? (
-          <>
-            <line x1="50" y1="4" x2="50" y2="96" stroke={frameColorHex} strokeWidth="4" />
-            <line x1="50" y1="4" x2="50" y2="96" stroke={frameBorderColor} strokeWidth="0.5" />
-            <rect x="8" y="8" width="40" height="84" fill="#eaf6ff" opacity="0.7" />
-            <rect x="52" y="8" width="40" height="84" fill="#eaf6ff" opacity="0.7" />
-            <path
-              d="M18 50 L28 50 M24 46 L28 50 L24 54"
-              stroke="#0b2541"
-              strokeWidth="1.5"
-              fill="none"
-            />
-            <path
-              d="M82 50 L72 50 M76 46 L72 50 L76 54"
-              stroke="#0b2541"
-              strokeWidth="1.5"
-              fill="none"
-            />
-            <rect x="45" y="46" width="2" height="8" fill="#64748b" rx="0.5" />
-          </>
-        ) : state.typeId.includes('fixed') ? (
-          <>
-            <rect x="8" y="8" width="84" height="84" fill="#eaf6ff" opacity="0.7" />
-            <line x1="8" y1="8" x2="92" y2="92" stroke="#cbd5e1" strokeWidth="0.25" />
-            <line x1="92" y1="8" x2="8" y2="92" stroke="#cbd5e1" strokeWidth="0.25" />
-          </>
-        ) : (
-          <>
-            <rect x="8" y="8" width="84" height="84" fill="#eaf6ff" opacity="0.7" />
-            <path
-              d="M8 8 L50 92 L92 8"
-              stroke="#94a3b8"
-              strokeWidth="0.75"
-              strokeDasharray="2,2"
-              fill="none"
-            />
-            <rect x="88" y="47" width="2" height="6" fill="#64748b" rx="0.5" />
-          </>
-        )}
-
-        {/* Mosquito mesh pattern overlay if selected or mesh design */}
-        {showMeshOverlay && (
-          <pattern id="meshGrid" width="4" height="4" patternUnits="userSpaceOnUse">
-            <path
-              d="M 4 0 L 0 0 0 4"
-              fill="none"
-              stroke="#475569"
-              strokeWidth="0.15"
-              opacity="0.35"
-            />
-          </pattern>
-        )}
-        {showMeshOverlay && (
-          <rect x="8" y="8" width="84" height="84" fill="url(#meshGrid)" pointerEvents="none" />
-        )}
-      </svg>
+      <div className="flex flex-col items-center gap-3.5">
+        <div
+          className="flex items-center justify-center min-h-[180px]"
+          onMouseEnter={() => canAnimate && setPreviewOpen(true)}
+          onMouseLeave={() => canAnimate && setPreviewOpen(false)}
+        >
+          <WindowSashDiagram
+            typeId={selectedTypeObj.id}
+            open={canAnimate ? previewOpen : false}
+            frameColor={activeFrameColor}
+            showMeshOverlay={showMeshOverlay}
+          />
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center rounded-full bg-brand-light border border-brand-border px-2.5 py-1 text-[10.5px] font-bold text-brand-primary uppercase tracking-wide">
+            {animLabel}
+          </span>
+          {canAnimate && (
+            <button
+              type="button"
+              onClick={() => setPreviewOpen((v) => !v)}
+              className="inline-flex items-center rounded-full bg-brand-primary text-white hover:bg-brand-primary-hover px-3 py-1 text-[10.5px] font-bold transition-colors cursor-pointer"
+            >
+              {previewOpen ? 'Close Sash' : 'Animate Open'}
+            </button>
+          )}
+        </div>
+      </div>
     );
   };
 
@@ -795,14 +697,22 @@ export default function Configurator({
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-3.5">
                           {filteredTypes.map((type) => {
                             const isSelected = state.typeId === type.id;
+                            const isHovered = hoveredTypeId === type.id;
                             const imgSrc = type.image || '/images/cat-upvc.jpg';
                             const isContain = type.imageFit === 'contain';
+                            const isSvg = imgSrc.endsWith('.svg');
+                            const animKind = getWindowAnimationKind(type.id);
+                            const isWindowCategory = type.category === 'windows';
                             return (
                               <button
                                 key={type.id}
                                 type="button"
                                 aria-pressed={isSelected}
                                 onClick={() => handleDesignChange(type)}
+                                onMouseEnter={() => setHoveredTypeId(type.id)}
+                                onMouseLeave={() => setHoveredTypeId((c) => (c === type.id ? null : c))}
+                                onFocus={() => setHoveredTypeId(type.id)}
+                                onBlur={() => setHoveredTypeId((c) => (c === type.id ? null : c))}
                                 className={cn(
                                   'group relative overflow-hidden rounded-2xl border-2 text-left transition-all duration-150 cursor-pointer flex flex-col active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary',
                                   isSelected
@@ -813,7 +723,7 @@ export default function Configurator({
                                 <div
                                   className={cn(
                                     'relative w-full aspect-[4/3] overflow-hidden',
-                                    isContain ? 'bg-white' : 'bg-brand-light'
+                                    isContain || isSvg ? 'bg-slate-50' : 'bg-brand-light'
                                   )}
                                 >
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -826,6 +736,28 @@ export default function Configurator({
                                       isContain ? 'object-contain p-2' : 'object-cover'
                                     )}
                                   />
+                                  {isWindowCategory && (
+                                    <div
+                                      className="absolute top-1.5 left-1.5 z-10 flex flex-col items-start gap-1 pointer-events-none"
+                                      aria-hidden="true"
+                                    >
+                                      <div className={cn(
+                                        'rounded-lg bg-white/92 backdrop-blur-xs p-1 border shadow-xs transition-colors',
+                                        isSelected ? 'border-brand-primary' : 'border-brand-border/80'
+                                      )}>
+                                        <WindowSashDiagram
+                                          typeId={type.id}
+                                          open={isSelected || isHovered}
+                                          compact
+                                        />
+                                      </div>
+                                      {(isSelected || isHovered) && (
+                                        <span className="rounded bg-brand-primary/92 text-white px-1.5 py-0.5 text-[9px] font-bold tracking-wide">
+                                          {getAnimationLabel(animKind)}
+                                        </span>
+                                      )}
+                                    </div>
+                                  )}
                                   {isSelected && (
                                     <span
                                       aria-hidden="true"
@@ -851,7 +783,7 @@ export default function Configurator({
                           })}
                         </div>
                         <p className="mt-3 text-[11px] text-brand-muted">
-                          *All 37 catalogue designs (incl. 9 mosquito mesh types) shown with lower-mid India 2026 estimate rates. Final written quote after free site measurement.
+                          *All 56 catalogue designs (incl. 19 quote-only uPVC window styles &amp; 9 mosquito mesh types). New uPVC window styles are quote-only after free site measurement.
                         </p>
                       </div>
                     </div>
@@ -1020,12 +952,13 @@ export default function Configurator({
                                 key={color.id}
                                 type="button"
                                 aria-pressed={isSelected}
-                                onClick={() =>
+                                onClick={() => {
+                                  setSelectedSwatch(null);
                                   setState((prev) => ({
                                     ...prev,
                                     colorId: color.id,
-                                  }))
-                                }
+                                  }));
+                                }}
                                 className={cn(
                                   'relative min-h-[104px] p-3 rounded-2xl border-2 text-center transition-all duration-150 cursor-pointer flex flex-col items-center justify-center active:scale-[0.985]',
                                   isSelected
@@ -1049,16 +982,24 @@ export default function Configurator({
                                   {color.name}
                                 </span>
                                 <span className="text-[11px] font-bold text-brand-bronze mt-1 tabular-nums">
-                                  {color.priceMultiplier === 1.0
-                                    ? 'Base Rate'
-                                    : `+${Math.round(
-                                        (color.priceMultiplier - 1) * 100
-                                      )}%`}
+                                  {isQuoteOnly
+                                    ? 'On survey'
+                                    : color.priceMultiplier === 1.0
+                                      ? 'Base Rate'
+                                      : `+${Math.round(
+                                          (color.priceMultiplier - 1) * 100
+                                        )}%`}
                                 </span>
                               </button>
                             );
                           })}
                         </div>
+                        <ProfileColoursSection
+                          compact
+                          selectedId={selectedSwatch?.id}
+                          onSelect={(swatch) => setSelectedSwatch(swatch)}
+                          className="mt-4"
+                        />
                       </div>
 
                       {/* Glass Selection */}
@@ -1600,17 +1541,21 @@ export default function Configurator({
                     </span>
                   </div>
                 )}
-                <div className="border-t border-brand-border pt-2.5 flex justify-between font-extrabold text-sm text-brand-primary">
-                  <span>Material Subtotal</span>
-                  <span>{formatINR(priceBreakdown.subtotal)}</span>
-                </div>
-                {state.installationRequired && (
-                  <div className="flex justify-between text-brand-muted">
-                    <span>Professional Installation Service</span>
-                    <span className="font-bold">
-                      {formatINR(priceBreakdown.installationPrice)}
-                    </span>
-                  </div>
+                {!isQuoteOnly && (
+                  <>
+                    <div className="border-t border-brand-border pt-2.5 flex justify-between font-extrabold text-sm text-brand-primary">
+                      <span>Material Subtotal</span>
+                      <span>{formatINR(priceBreakdown.subtotal)}</span>
+                    </div>
+                    {state.installationRequired && (
+                      <div className="flex justify-between text-brand-muted">
+                        <span>Professional Installation Service</span>
+                        <span className="font-bold">
+                          {formatINR(priceBreakdown.installationPrice)}
+                        </span>
+                      </div>
+                    )}
+                  </>
                 )}
                 <div className="border-t border-brand-border pt-3 space-y-1.5">
                   <div className="flex flex-wrap justify-between items-baseline gap-2 text-sm font-extrabold text-brand-primary">

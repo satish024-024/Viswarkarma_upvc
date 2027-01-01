@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6f8fb"/>
+      <stop offset="100%" stop-color="#e8eef5"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b9dcfa"/>
+      <stop offset="48%" stop-color="#e6f3ff"/>
+      <stop offset="100%" stop-color="#9bc7ef"/>
+    </linearGradient>
+    <linearGradient id="glassDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8bbce8"/>
+      <stop offset="100%" stop-color="#c9e4fb"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="sill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0b2541" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#wall)"/>
+  <rect y="510" width="800" height="90" fill="#dfe6ee"/>
+  <line x1="0" y1="510" x2="800" y2="510" stroke="#cbd5e1" stroke-width="2"/>
+  <g filter="url(#shadow)">
+    <rect x="85" y="125" width="630" height="350" rx="6" fill="url(#frame)" stroke="#94a3b8" stroke-width="2.5"/>
+    <rect x="109.0" y="149" width="87.0" height="302" fill="url(#glass)" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="116.0,426.8 142.1,173.2 152.5,173.2 126.4,426.8" fill="#ffffff" opacity="0.32"/>
+    <polygon points="157.7,426.8 178.6,173.2 183.8,173.2 162.9,426.8" fill="#ffffff" opacity="0.18"/>
+    <rect x="208.0" y="149" width="87.0" height="302" fill="url(#glassDark)" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="215.0,426.8 241.1,173.2 251.5,173.2 225.4,426.8" fill="#ffffff" opacity="0.32"/>
+    <polygon points="256.7,426.8 277.6,173.2 282.8,173.2 261.9,426.8" fill="#ffffff" opacity="0.18"/>
+    <rect x="198.0" y="143" width="8" height="314" fill="url(#frame)" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="273.5" y1="300.0" x2="229.5" y2="300.0" stroke="#0b2541" stroke-width="3.5" stroke-linecap="round"/><polyline points="241.5,293.0 229.5,300.0 241.5,307.0" fill="none" stroke="#0b2541" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="307.0" y="149" width="87.0" height="302" fill="url(#glass)" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="314.0,426.8 340.1,173.2 350.5,173.2 324.4,426.8" fill="#ffffff" opacity="0.32"/>
+    <polygon points="355.7,426.8 376.6,173.2 381.8,173.2 360.9,426.8" fill="#ffffff" opacity="0.18"/>
+    <rect x="297.0" y="143" width="8" height="314" fill="url(#frame)" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="406.0" y="149" width="87.0" height="302" fill="url(#glassDark)" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="413.0,426.8 439.1,173.2 449.5,173.2 423.4,426.8" fill="#ffffff" opacity="0.32"/>
+    <polygon points="454.7,426.8 475.6,173.2 480.8,173.2 459.9,426.8" fill="#ffffff" opacity="0.18"/>
+    <rect x="396.0" y="143" width="8" height="314" fill="url(#frame)" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="471.5" y1="300.0" x2="427.5" y2="300.0" stroke="#0b2541" stroke-width="3.5" stroke-linecap="round"/><polyline points="439.5,293.0 427.5,300.0 439.5,307.0" fill="none" stroke="#0b2541" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="505.0" y="149" width="87.0" height="302" fill="url(#glass)" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="512.0,426.8 538.1,173.2 548.5,173.2 522.4,426.8" fill="#ffffff" opacity="0.32"/>
+    <polygon points="553.7,426.8 574.6,173.2 579.8,173.2 558.9,426.8" fill="#ffffff" opacity="0.18"/>
+    <rect x="495.0" y="143" width="8" height="314" fill="url(#frame)" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="604.0" y="149" width="87.0" height="302" fill="url(#glassDark)" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="611.0,426.8 637.1,173.2 647.5,173.2 621.4,426.8" fill="#ffffff" opacity="0.32"/>
+    <polygon points="652.7,426.8 673.6,173.2 678.8,173.2 657.9,426.8" fill="#ffffff" opacity="0.18"/>
+    <rect x="594.0" y="143" width="8" height="314" fill="url(#frame)" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="669.5" y1="300.0" x2="625.5" y2="300.0" stroke="#0b2541" stroke-width="3.5" stroke-linecap="round"/><polyline points="637.5,293.0 625.5,300.0 637.5,307.0" fill="none" stroke="#0b2541" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="71" y="473" width="658" height="18" rx="4" fill="url(#sill)" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+</svg>
