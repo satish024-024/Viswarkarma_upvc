@@ -36,12 +36,11 @@ export function generateWhatsAppLink(state: ConfiguratorState, price: PriceBreak
 - System: ${familyName} Systems
 - Type: ${typeName}
 - Series: ${seriesName}
-- Dimensions: ${state.width} ft (W) x ${state.height} ft (H) (${price.areaSqFt.toFixed(1)} sq.ft)
+- Total Area: ${price.areaSqFt % 1 === 0 ? price.areaSqFt.toFixed(0) : price.areaSqFt.toFixed(1)} sq.ft
 - Color Option: ${colorName}
 - Glass Option: ${glassName}
 - Mesh Option: ${meshName}
 - Hardware Option: ${hardwareName}
-- Quantity: ${state.unitsCount} unit(s)
 - Installation Needed: ${state.installationRequired ? 'Yes' : 'No'}
 
 *Estimated Price Guide:*

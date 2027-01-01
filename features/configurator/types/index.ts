@@ -53,15 +53,13 @@ export interface ConfiguratorState {
   family: ProductFamily;
   typeId: string;
   seriesId: string;
-  width: number; // feet
-  height: number; // feet
+  totalAreaSqFt: number; // combined area across all windows/doors
   colorId: string;
   glassId: string;
   meshId: string;
   hardwareId: string;
-  
+
   // Handoff details
-  unitsCount: number;
   installationRequired: boolean;
   customerName: string;
   customerPhone: string;
@@ -70,8 +68,6 @@ export interface ConfiguratorState {
 }
 
 export interface PriceBreakdown {
-  width: number;
-  height: number;
   areaSqFt: number;
   basePricePerSqFt: number;
   seriesModifierPerSqFt: number;
@@ -79,7 +75,7 @@ export interface PriceBreakdown {
   meshModifierPerSqFt: number;
   colorMultiplier: number;
   hardwareModifierPerUnit: number;
-  
+
   // Totals
   unitPrice: number;
   subtotal: number;
