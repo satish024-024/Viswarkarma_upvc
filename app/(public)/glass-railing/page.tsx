@@ -5,8 +5,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
 export const metadata = {
-  title: 'Frameless Glass Railings & Balustrades | Viswakarma uPVC & Aluminium',
-  description: 'Premium structural glass railings for balconies, terrace parapets, and indoor stairs. Using 12mm laminated toughened safety glass and SS316 spigots.',
+  title: 'Glass Railings in Rajahmundry | Frameless Balcony Glass | Viswakarma uPVC & Aluminium',
+  description: 'Frameless glass railings for balconies, terraces and stairs using toughened safety glass and stainless steel fittings in Rajahmundry.',
 };
 
 export default function GlassRailingPage() {

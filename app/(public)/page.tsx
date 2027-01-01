@@ -12,14 +12,17 @@ import {
   Thermometer, 
   Droplets,
   Sparkles,
-  Play
+  MapPin
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { businessSettings, projectsList, testimonialsList } from '@/lib/data/business';
+import { formatTelHref, formatWhatsAppHref } from '@/lib/utils';
+
+const DEFAULT_WA_MESSAGE = "Hello Viswakarma uPVC & Aluminium, I would like a free site measurement and quote in Rajahmundry.";
 
 export default function Homepage() {
-  const [activeHeroTab, setActiveHeroTab] = useState<'blueprint' | 'video'>('blueprint');
+  const [activeHeroTab, setActiveHeroTab] = useState<'blueprint' | 'workshop'>('blueprint');
   
   return (
     <div className="w-full space-y-16 sm:space-y-24 pb-20">
@@ -48,13 +51,13 @@ export default function Homepage() {
                     Configure Price Estimate <ArrowRight className="w-4 h-4" />
                   </Button>
                 </Link>
-                <a href={`tel:${businessSettings.phone}`} className="w-full sm:w-auto">
+                <a href={formatTelHref(businessSettings.phone)} className="w-full sm:w-auto">
                   <Button variant="secondary" size="lg" className="w-full font-bold flex items-center justify-center gap-2">
-                    <Phone className="w-4 h-4 text-brand-secondary" /> Call Specialist
+                    <Phone className="w-4 h-4 text-brand-secondary" /> Call {businessSettings.phone}
                   </Button>
                 </a>
                 <a 
-                  href={`https://wa.me/${businessSettings.whatsapp.replace(/\D/g, '')}`}
+                  href={formatWhatsAppHref(businessSettings.whatsapp, DEFAULT_WA_MESSAGE)}
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 rounded-lg transition-all duration-300 shadow-xs"
@@ -88,8 +91,9 @@ export default function Homepage() {
                 <div className="flex justify-between items-center border-b border-brand-border pb-3">
                   <div className="flex gap-1.5 bg-slate-100 p-0.5 rounded-lg">
                     <button
+                      type="button"
                       onClick={() => setActiveHeroTab('blueprint')}
-                      className={`px-3 py-1 rounded-md text-[10px] font-bold transition-all ${
+                      className={`px-3 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
                         activeHeroTab === 'blueprint'
                           ? 'bg-white text-brand-primary shadow-xs'
                           : 'text-brand-muted hover:text-brand-primary'
@@ -98,18 +102,19 @@ export default function Homepage() {
                       SCHEMATIC
                     </button>
                     <button
-                      onClick={() => setActiveHeroTab('video')}
-                      className={`px-3 py-1 rounded-md text-[10px] font-bold transition-all ${
-                        activeHeroTab === 'video'
+                      type="button"
+                      onClick={() => setActiveHeroTab('workshop')}
+                      className={`px-3 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
+                        activeHeroTab === 'workshop'
                           ? 'bg-white text-brand-primary shadow-xs'
                           : 'text-brand-muted hover:text-brand-primary'
                       }`}
                     >
-                      FACTORY TOUR
+                      WORKSHOP
                     </button>
                   </div>
                   <span className="text-[9px] font-extrabold uppercase tracking-wider text-brand-secondary bg-brand-accent px-2 py-0.5 rounded">
-                    {activeHeroTab === 'blueprint' ? 'System Profile' : 'In Production'}
+                    {activeHeroTab === 'blueprint' ? 'System Profile' : 'Bommuru'}
                   </span>
                 </div>
 
@@ -150,33 +155,33 @@ export default function Homepage() {
                 ) : (
                   <>
                     <div className="space-y-1 mt-3">
-                      <h3 className="text-base font-extrabold text-brand-primary">Precision Manufacturing</h3>
-                      <p className="text-xs text-brand-muted">Watch how our sliding tracks and steel reinforcement are put together.</p>
+                      <h3 className="text-base font-extrabold text-brand-primary">Visit Our Bommuru Workshop</h3>
+                      <p className="text-xs text-brand-muted">Inspect uPVC and aluminium profiles, glass samples and hardware in person.</p>
                     </div>
 
-                    {/* Premium Video Placeholder Slot */}
-                    <div className="my-4 bg-slate-900 rounded-xl relative overflow-hidden aspect-video flex flex-col items-center justify-center border border-slate-800 group cursor-pointer shadow-inner">
-                      {/* Grid overlay for texture */}
-                      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:1rem_1rem] opacity-30" />
-                      
-                      {/* Dark gradient filter */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent" />
-                      
-                      {/* Play Button Action */}
-                      <div className="relative z-10 w-12 h-12 rounded-full bg-white/95 text-brand-primary flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                        <Play className="w-5 h-5 fill-brand-primary ml-0.5" />
+                    <div className="my-4 bg-slate-50 rounded-xl p-4 border border-brand-border space-y-3 text-xs">
+                      <div className="flex items-start gap-2.5 text-brand-primary">
+                        <MapPin className="w-4 h-4 text-brand-secondary flex-shrink-0 mt-0.5" />
+                        <span className="leading-relaxed">{businessSettings.address}</span>
                       </div>
-                      
-                      {/* Video Caption info */}
-                      <div className="absolute bottom-3 left-3 right-3 text-left z-10">
-                        <span className="text-[9px] font-bold text-brand-secondary block uppercase tracking-wider">Video Guide</span>
-                        <span className="text-xs font-semibold text-white block mt-0.5">Bommuru Workshop</span>
+                      <p className="text-[11px] text-brand-muted pl-6">
+                        {businessSettings.hours}
+                      </p>
+                      <div className="flex gap-2 pl-6">
+                        <a
+                          href={businessSettings.googleMapUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[11px] font-bold text-brand-secondary hover:underline"
+                        >
+                          Open Google Maps &rarr;
+                        </a>
                       </div>
                     </div>
 
                     <div className="flex justify-between items-center text-[10px] font-semibold text-brand-muted border-t border-brand-light pt-3">
-                      <span>Corner Fusion Welding</span>
-                      <span>CNC Profile Cutting</span>
+                      <span>Free Site Measurement</span>
+                      <span>Custom Fabrication</span>
                     </div>
                   </>
                 )}
@@ -254,7 +259,7 @@ export default function Homepage() {
               </div>
             </div>
 
-            <div className="pt-2 flex gap-4">
+            <div className="pt-2 flex flex-wrap gap-3">
               <Link href="/upvc/windows">
                 <Button variant="secondary" size="sm" className="font-bold">uPVC Windows</Button>
               </Link>
@@ -280,8 +285,8 @@ export default function Homepage() {
                   1
                 </div>
                 <div>
-                  <span className="font-bold text-sm text-brand-primary block">Laser-Accurate Site Measurement</span>
-                  <span className="text-xs text-brand-muted block mt-0.5">Our experienced surveyor visits your home to record opening sizes in three dimensions, ensuring perfect sash fitting.</span>
+                  <span className="font-bold text-sm text-brand-primary block">Free Site Measurement</span>
+                  <span className="text-xs text-brand-muted block mt-0.5">Our team visits your home in Rajahmundry to record opening sizes and confirm frame and glass requirements.</span>
                 </div>
               </div>
               <div className="flex gap-4">
@@ -359,7 +364,7 @@ export default function Homepage() {
                 </li>
               </ul>
 
-              <div className="pt-2 flex gap-4">
+              <div className="pt-2 flex flex-wrap gap-3">
                 <Link href="/aluminium/windows">
                   <Button variant="secondary" size="sm" className="font-bold">Aluminium Windows</Button>
                 </Link>
@@ -429,7 +434,7 @@ export default function Homepage() {
         </div>
 
         {/* Testimonials snippet */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
+        <div className={`grid grid-cols-1 ${testimonialsList.length === 1 ? 'max-w-xl mx-auto' : 'md:grid-cols-3'} gap-6 pt-6`}>
           {testimonialsList.map((t) => (
             <Card key={t.id} className="border-brand-border bg-white p-6 space-y-4">
               <div className="flex items-center gap-1 text-brand-secondary">
@@ -445,7 +450,7 @@ export default function Homepage() {
                   <span className="font-bold text-brand-primary block">{t.name}</span>
                   <span className="text-brand-muted block">{t.role}</span>
                 </div>
-                <span className="text-slate-400 font-medium">{t.location}</span>
+                <span className="text-brand-muted font-medium">{t.location}</span>
               </div>
             </Card>
           ))}
@@ -465,7 +470,7 @@ export default function Homepage() {
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
               Get an Instant Estimated Price Guide Over WhatsApp
             </h2>
-            <p className="text-sm text-slate-400 leading-relaxed max-w-xl">
+            <p className="text-sm text-slate-300 leading-relaxed max-w-xl">
               Choose your window style, series dimensions, frame colours, and hardware locks. Our configurator calculates a pricing guide range and compiles everything into a WhatsApp message ready to send to our surveyors.
             </p>
             
@@ -475,7 +480,7 @@ export default function Homepage() {
                   Launch Configurator <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
-              <a href={`tel:${businessSettings.phone}`}>
+              <a href={formatTelHref(businessSettings.phone)}>
                 <Button variant="ghost" size="lg" className="w-full font-bold text-white hover:bg-slate-800 border border-slate-700">
                   Book Site Measurement
                 </Button>
@@ -504,7 +509,7 @@ export default function Homepage() {
                   <span>₹19,500 - ₹22,400</span>
                 </div>
               </div>
-              <div className="text-[10px] text-slate-500 leading-relaxed text-center">
+              <div className="text-[10px] text-slate-400 leading-relaxed text-center">
                 Includes custom local fabrication, weather sealing & installation setup.
               </div>
             </div>

@@ -2,8 +2,8 @@ import React from 'react';
 import Configurator from '@/features/configurator/components/Configurator';
 
 export const metadata = {
-  title: 'Configure Aluminium Windows & Doors | Viswakarma uPVC & Aluminium',
-  description: 'Custom design and calculate an estimated price guide for your architectural aluminium windows and doors. Send configuration directly to WhatsApp.',
+  title: 'Aluminium Window & Door Price Estimator, Rajahmundry | Viswakarma uPVC & Aluminium',
+  description: 'Configure sizes and estimate aluminium windows and doors in Rajahmundry. Send your configuration directly to WhatsApp.',
 };
 
 export default function AluminiumConfiguratorPage() {

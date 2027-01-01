@@ -4,8 +4,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { businessSettings } from '@/lib/data/business';
 
 export const metadata = {
-  title: 'About Us | Viswakarma uPVC & Aluminium',
-  description: 'Family-run fabrication in Bommuru: Viswakarma uPVC manufactures and installs premium architectural windows and doors in Rajahmundry, Andhra Pradesh.',
+  title: 'About Us | Viswakarma uPVC & Aluminium, Rajahmundry',
+  description: 'Family-run fabrication in Bommuru: Viswakarma uPVC & Aluminium manufactures and installs custom windows and doors in Rajahmundry, Andhra Pradesh.',
 };
 
 export default function AboutPage() {
@@ -54,7 +54,7 @@ export default function AboutPage() {
             <div className="w-10 h-10 rounded-lg bg-brand-light flex items-center justify-center text-brand-secondary">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-base text-brand-primary">Lifetime Service Philosophy</h3>
+            <h3 className="font-bold text-base text-brand-primary">After-Installation Service</h3>
             <p className="text-xs text-brand-muted leading-relaxed">
               We confirm warranty terms in writing with your quotation and stay reachable for roller, gasket and mesh service after installation.
             </p>

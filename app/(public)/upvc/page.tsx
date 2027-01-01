@@ -5,8 +5,8 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
 export const metadata = {
-  title: 'High-Performance uPVC Window & Door Systems | Direct Factory Pricing',
-  description: 'Premium uPVC profiles manufactured locally in Rajahmundry. Offering soundproofing (up to 40dB), thermal efficiency, waterproofing, and multi-point locks.',
+  title: 'uPVC Windows & Doors in Rajahmundry | Viswakarma uPVC & Aluminium',
+  description: 'Custom uPVC profiles fabricated in Bommuru, Rajahmundry. Offering sound reduction, thermal insulation, waterproofing, and multi-point locks.',
 };
 
 export default function UpvcOverviewPage() {
@@ -21,7 +21,7 @@ export default function UpvcOverviewPage() {
             High-Performance uPVC Framing Profiles
           </h1>
           <p className="text-brand-muted text-sm sm:text-base leading-relaxed">
-            Our uPVC window and door systems are fabricated using special UV-stabilized impact-resistant compound extrusions. Unlike cheap vinyl that yellows or warps under direct sun, our profiles are steel-reinforced and custom corner-welded to remain airtight for over 30 years.
+            Our uPVC window and door systems are fabricated using UV-stabilized impact-resistant compound extrusions. Unlike cheap vinyl that yellows or warps under direct sun, our profiles are steel-reinforced and corner-welded for durable, weather-tight performance.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/upvc/configurator">

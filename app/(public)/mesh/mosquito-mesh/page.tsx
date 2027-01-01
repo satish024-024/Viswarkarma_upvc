@@ -5,8 +5,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
 export const metadata = {
-  title: 'Mosquito Mesh Screens & Systems | Viswakarma uPVC & Aluminium',
-  description: 'Premium insect screening systems: Pleated mesh, sliding mesh, rolling screens, and high-strength SS304 rodent-proof grids. Custom sizes.',
+  title: 'Mosquito Mesh Systems in Rajahmundry | Viswakarma uPVC & Aluminium',
+  description: 'Pleated, sliding, roll-up, SS304 and fiberglass mosquito mesh fitted for windows and balcony doors in Rajahmundry.',
 };
 
 export default function MosquitoMeshPage() {

@@ -5,8 +5,8 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
 export const metadata = {
-  title: 'Architectural Aluminium Systems | Direct Factory Pricing | Viswakarma uPVC & Aluminium',
-  description: 'Premium structural aluminium windows and doors with slim frames. Durable, powder-coated finishes, wind-load resistant, and thermally broken.',
+  title: 'Aluminium Windows & Doors in Rajahmundry | Viswakarma uPVC & Aluminium',
+  description: 'Slim architectural aluminium windows and doors fabricated in Bommuru, Rajahmundry. Powder-coated and anodized finishes.',
 };
 
 export default function AluminiumOverviewPage() {

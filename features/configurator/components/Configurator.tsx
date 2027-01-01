@@ -119,14 +119,11 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
     setCurrentStep(prev => prev - 1);
   };
 
-  const handleWhatsAppSubmit = () => {
-    const link = generateWhatsAppLink({
-      ...state,
-      typeId: state.typeId || selectedTypeObj?.id || '',
-      seriesId: state.seriesId || selectedSeriesObj?.id || ''
-    }, priceBreakdown);
-    window.open(link, '_blank');
-  };
+  const whatsappHref = generateWhatsAppLink({
+    ...state,
+    typeId: state.typeId || selectedTypeObj?.id || '',
+    seriesId: state.seriesId || selectedSeriesObj?.id || ''
+  }, priceBreakdown);
 
   // Helper to render SVG blueprint based on width/height proportions and type
   const renderSVGBlueprint = () => {
@@ -458,6 +455,7 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
                             </div>
                             <input
                               type="range"
+                              aria-label="Width in feet"
                               min="1.5"
                               max="12"
                               step="0.5"
@@ -475,6 +473,7 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
                             </div>
                             <input
                               type="range"
+                              aria-label="Height in feet"
                               min="1.5"
                               max="10"
                               step="0.5"
@@ -609,10 +608,11 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
 
                       <div className="space-y-4">
                         <div>
-                          <label className="text-xs font-semibold text-brand-primary block mb-1">
+                          <label htmlFor="cfg-name" className="text-xs font-semibold text-brand-primary block mb-1">
                             Your Name *
                           </label>
                           <Input
+                            id="cfg-name"
                             placeholder="Rajesh Kumar"
                             value={state.customerName}
                             onChange={(e) => setState(prev => ({ ...prev, customerName: e.target.value }))}
@@ -620,10 +620,11 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
                         </div>
 
                         <div>
-                          <label className="text-xs font-semibold text-brand-primary block mb-1">
+                          <label htmlFor="cfg-phone" className="text-xs font-semibold text-brand-primary block mb-1">
                             Your WhatsApp Phone *
                           </label>
                           <Input
+                            id="cfg-phone"
                             type="tel"
                             placeholder="9505683584"
                             value={state.customerPhone}
@@ -631,22 +632,24 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
                           />
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <label className="text-xs font-semibold text-brand-primary block mb-1">
+                            <label htmlFor="cfg-city" className="text-xs font-semibold text-brand-primary block mb-1">
                               City / Area (Rajahmundry) *
                             </label>
                             <Input
+                              id="cfg-city"
                               placeholder="Bommuru, Rajahmundry"
                               value={state.customerCity}
                               onChange={(e) => setState(prev => ({ ...prev, customerCity: e.target.value }))}
                             />
                           </div>
                           <div>
-                            <label className="text-xs font-semibold text-brand-primary block mb-1">
+                            <label htmlFor="cfg-time" className="text-xs font-semibold text-brand-primary block mb-1">
                               Preferred Callback Time *
                             </label>
                             <Select
+                              id="cfg-time"
                               value={state.preferredCallbackTime}
                               onChange={(e) => setState(prev => ({ ...prev, preferredCallbackTime: e.target.value }))}
                             >
@@ -741,7 +744,7 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
                       <div className="p-4 rounded-lg bg-blue-50/50 border border-blue-100 flex items-start gap-2.5">
                         <Shield className="w-5 h-5 text-brand-secondary flex-shrink-0 mt-0.5" />
                         <p className="text-[11px] text-brand-primary font-medium leading-relaxed">
-                          Your quote includes our factory-direct fabrication warranty, genuine weather-grade silicon sealing, and professional structural anchoring.
+                          Warranty terms depend on the profile and hardware grade you choose and are confirmed in writing with your final quotation after free site measurement in Rajahmundry.
                         </p>
                       </div>
                     </div>
@@ -769,9 +772,14 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
                       <Button variant="secondary" onClick={() => setCurrentStep(1)} className="w-full sm:w-auto">
                         Start Over
                       </Button>
-                      <Button onClick={handleWhatsAppSubmit} className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center gap-2">
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 text-sm font-semibold transition-colors shadow-xs"
+                      >
                         <Send className="w-4 h-4" /> Send Enquiry on WhatsApp
-                      </Button>
+                      </a>
                     </div>
                     <p className="text-[10px] text-brand-muted text-center leading-relaxed font-semibold">
                       * Final quote depends on site measurement, hardware, glass, and installation requirements.

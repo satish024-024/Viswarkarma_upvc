@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { businessSettings } from '@/lib/data/business';
+import { formatTelHref, formatWhatsAppHref } from '@/lib/utils';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -14,14 +15,16 @@ export default function ContactPage() {
     city: '',
     message: ''
   });
+  const [formError, setFormError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone || !formData.city) {
-      alert("Please fill in all required fields.");
+    if (!formData.name.trim() || !formData.phone.trim() || !formData.city.trim()) {
+      setFormError("Please fill in your name, phone number, and area.");
       return;
     }
+    setFormError('');
 
     const whatsappMessage = `Hello Viswakarma uPVC & Aluminium! I have a general enquiry:
 - Name: ${formData.name}
@@ -29,8 +32,8 @@ export default function ContactPage() {
 - Location: ${formData.city}
 - Message: ${formData.message}`;
 
-    const link = `https://wa.me/${businessSettings.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(whatsappMessage)}`;
-    window.open(link, '_blank');
+    const link = formatWhatsAppHref(businessSettings.whatsapp, whatsappMessage);
+    window.open(link, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
   };
 
@@ -80,11 +83,17 @@ export default function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {formError && (
+                    <p role="alert" className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                      {formError}
+                    </p>
+                  )}
                   <div>
-                    <label className="text-xs font-semibold text-brand-primary block mb-1">
+                    <label htmlFor="contact-name" className="text-xs font-semibold text-brand-primary block mb-1">
                       Your Name *
                     </label>
-                    <Input 
+                    <Input
+                      id="contact-name"
                       placeholder="Rajesh Kumar"
                       value={formData.name}
                       onChange={(e) => setFormData({...formData, name: e.target.value})}
@@ -94,10 +103,11 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold text-brand-primary block mb-1">
+                    <label htmlFor="contact-phone" className="text-xs font-semibold text-brand-primary block mb-1">
                       WhatsApp Phone Number *
                     </label>
-                    <Input 
+                    <Input
+                      id="contact-phone"
                       type="tel"
                       placeholder="9505683584"
                       value={formData.phone}
@@ -108,10 +118,11 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold text-brand-primary block mb-1">
+                    <label htmlFor="contact-city" className="text-xs font-semibold text-brand-primary block mb-1">
                       City / Area *
                     </label>
-                    <Input 
+                    <Input
+                      id="contact-city"
                       placeholder="Bommuru, Rajahmundry"
                       value={formData.city}
                       onChange={(e) => setFormData({...formData, city: e.target.value})}
@@ -121,10 +132,11 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold text-brand-primary block mb-1">
+                    <label htmlFor="contact-message" className="text-xs font-semibold text-brand-primary block mb-1">
                       Enquiry details or window specs (Optional)
                     </label>
                     <textarea
+                      id="contact-message"
                       rows={4}
                       placeholder="I need 3 sliding windows in my bedroom, and a wide sliding balcony door. Looking for Golden Oak wood finish..."
                       value={formData.message}
@@ -157,6 +169,14 @@ export default function ContactPage() {
                 <div>
                   <span className="font-bold text-brand-primary block">Bommuru Fabrication Workshop</span>
                   <span className="text-brand-muted mt-0.5 block leading-relaxed">{businessSettings.address}</span>
+                  <a
+                    href={businessSettings.googleMapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block mt-1 font-semibold text-brand-secondary hover:underline"
+                  >
+                    Open in Google Maps &rarr;
+                  </a>
                 </div>
               </li>
 
@@ -164,7 +184,7 @@ export default function ContactPage() {
                 <Phone className="w-4 h-4 text-brand-secondary flex-shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold text-brand-primary block">Call Office Direct</span>
-                  <a href={`tel:${businessSettings.phone}`} className="text-brand-secondary font-bold block mt-0.5 hover:underline">
+                  <a href={formatTelHref(businessSettings.phone)} className="text-brand-secondary font-bold block mt-0.5 hover:underline">
                     {businessSettings.phone}
                   </a>
                 </div>
@@ -174,7 +194,12 @@ export default function ContactPage() {
                 <MessageSquare className="w-4 h-4 text-brand-secondary flex-shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold text-brand-primary block">WhatsApp for Quote</span>
-                  <a href={`https://wa.me/${businessSettings.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="text-brand-muted block mt-0.5 hover:underline">
+                  <a
+                    href={formatWhatsAppHref(businessSettings.whatsapp, "Hello Viswakarma uPVC & Aluminium, I would like a free site measurement in Rajahmundry.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brand-muted block mt-0.5 hover:underline"
+                  >
                     +91 95056 83584
                   </a>
                 </div>

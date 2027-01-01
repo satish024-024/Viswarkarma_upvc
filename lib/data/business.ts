@@ -145,6 +145,18 @@ export const faqsList: FAQ[] = [
     question: "How do I get a price quote?",
     answer: "Call +91 73370 13989 or WhatsApp +91 95056 83584 with your area and approximate window sizes or photos. Site measurement in Rajahmundry is free, and the final quotation is given in writing after measurement.",
     category: "general"
+  },
+  {
+    id: "faq-7",
+    question: "Which areas around Rajahmundry do you cover for free site measurement?",
+    answer: "We provide free site measurement in Rajahmundry including Bommuru, Dowleswaram, Katheru, Morampudi, Danavaipeta, Aryapuram, Lalacheruvu and Hukumpeta, and also serve nearby areas such as Rajanagaram, Diwancheruvu, Vemagiri, Kadiyam and Korukonda.",
+    category: "general"
+  },
+  {
+    id: "faq-8",
+    question: "Can mosquito mesh be added to sliding windows and balcony doors?",
+    answer: "Yes. We fit pleated, sliding and roll-up mosquito mesh options into uPVC and aluminium window and door profiles, including wide balcony openings. Share photos of your existing frame on WhatsApp to confirm compatibility.",
+    category: "general"
   }
 ];
 

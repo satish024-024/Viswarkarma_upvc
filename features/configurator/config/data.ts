@@ -192,8 +192,8 @@ export const glassOptions: GlassOption[] = [
   {
     id: "single_6mm_toughened",
     name: "6mm Toughened Safety Glass",
-    description: "Tempered safety glass. Combined with sliding doors, yields ₹600/sq.ft, matching Dhatri Enterprises toughened door rates.",
-    priceModifierPerSqFt: 100 // Yields exactly 500 base + 100 = 600/sq ft Dhatri toughened glass doors
+    description: "Heat-treated safety glass for stronger doors and large window panes.",
+    priceModifierPerSqFt: 100
   },
   {
     id: "dgu_20mm_clear",

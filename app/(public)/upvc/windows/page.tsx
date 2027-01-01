@@ -5,8 +5,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
 export const metadata = {
-  title: 'Custom uPVC Windows | sliding, Casement, & Tilt-Turn | Viswakarma uPVC & Aluminium',
-  description: 'Custom fabricated uPVC windows including 2/3 track sliding systems, openable casements, and fixed frames. Engineered in Rajahmundry.',
+  title: 'uPVC Windows in Rajahmundry | Sliding, Casement & Tilt-Turn | Viswakarma uPVC & Aluminium',
+  description: 'Custom fabricated uPVC windows including 2/3 track sliding systems, openable casements, and fixed frames in Rajahmundry.',
 };
 
 export default function UpvcWindowsPage() {

@@ -18,12 +18,12 @@ export default function ProjectsPage() {
       
       {/* Page Header */}
       <div className="space-y-3 max-w-2xl">
-        <span className="text-xs font-bold text-brand-secondary uppercase tracking-wider block">COMPLETED INSTALLATIONS</span>
+        <span className="text-xs font-bold text-brand-secondary uppercase tracking-wider block">WHAT WE FABRICATE</span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-primary tracking-tight">
-          Our Structural Showcase
+          Window, Door & Glass Systems
         </h1>
         <p className="text-sm text-brand-muted leading-relaxed">
-          Explore actual customer sites where our specialized in-house team engineered and installed uPVC windows, panoramic aluminium sliding doors, and frameless glass balustrades.
+          Example uPVC window, aluminium sliding, mosquito mesh and glass railing systems we custom-fabricate to size at our Bommuru workshop in Rajahmundry.
         </p>
       </div>
 

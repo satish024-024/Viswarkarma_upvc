@@ -5,8 +5,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
 export const metadata = {
-  title: 'Structural Elevation Glass & Spider Glazing | Viswakarma uPVC & Aluminium',
-  description: 'Premium structural glass facades, curtain walls, spider-fitting glass joints, and commercial storefronts. Built to high safety standards.',
+  title: 'Elevation Glass Work in Rajahmundry | Viswakarma uPVC & Aluminium',
+  description: 'Toughened elevation glass, spider-fitting joints, and curtain wall work measured and installed in Rajahmundry.',
 };
 
 export default function ElevationWorkPage() {

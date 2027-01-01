@@ -6,6 +6,9 @@ import { usePathname } from 'next/navigation';
 import { Phone, MessageSquare, Menu, X, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { businessSettings } from '@/lib/data/business';
+import { formatTelHref, formatWhatsAppHref } from '@/lib/utils';
+
+const DEFAULT_WA_MESSAGE = "Hello Viswakarma uPVC & Aluminium, I would like a quote / free site measurement in Rajahmundry.";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -51,6 +54,7 @@ export default function Header() {
   const toggleMenu = () => setIsOpen(!isOpen);
 
   const isActive = (href: string) => {
+    if (href === '#') return false;
     if (href === '/' && pathname !== '/') return false;
     return pathname.startsWith(href);
   };
@@ -83,6 +87,9 @@ export default function Header() {
                   >
                     <button
                       type="button"
+                      aria-expanded={activeDropdown === item.name}
+                      aria-haspopup="true"
+                      onClick={() => setActiveDropdown(prev => prev === item.name ? null : item.name)}
                       className={`inline-flex items-center gap-1 text-sm font-medium transition-colors hover:text-brand-primary cursor-pointer py-2 ${
                         item.submenu.some(sub => isActive(sub.href)) ? 'text-brand-primary font-semibold' : 'text-brand-muted'
                       }`}
@@ -113,6 +120,7 @@ export default function Header() {
                 <Link
                   key={item.name}
                   href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
                   className={`text-sm font-medium transition-colors hover:text-brand-primary ${
                     isActive(item.href) ? 'text-brand-primary font-semibold' : 'text-brand-muted'
                   }`}
@@ -126,7 +134,8 @@ export default function Header() {
           {/* Key Actions Block (Always visible on desktop) */}
           <div className="hidden sm:flex items-center gap-3">
             <a
-              href={`tel:${businessSettings.phone}`}
+              href={formatTelHref(businessSettings.phone)}
+              aria-label={`Call ${businessSettings.phone}`}
               className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary hover:text-brand-secondary transition-colors"
             >
               <Phone className="w-4 h-4 text-brand-secondary" />
@@ -134,10 +143,11 @@ export default function Header() {
             </a>
             
             <a
-              href={`https://wa.me/${businessSettings.whatsapp.replace(/\D/g, '')}`}
+              href={formatWhatsAppHref(businessSettings.whatsapp, DEFAULT_WA_MESSAGE)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors"
+              aria-label="Chat on WhatsApp"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 transition-colors"
             >
               <MessageSquare className="w-4 h-4" />
               <span>WhatsApp</span>
@@ -154,13 +164,17 @@ export default function Header() {
           <div className="lg:hidden flex items-center gap-3">
             {/* Quick call button for mobile */}
             <a
-              href={`tel:${businessSettings.phone}`}
+              href={formatTelHref(businessSettings.phone)}
+              aria-label={`Call ${businessSettings.phone}`}
               className="p-2 rounded-full border border-brand-border bg-white text-brand-primary shadow-xs hover:bg-slate-50"
             >
               <Phone className="w-4 h-4" />
             </a>
             <button
+              type="button"
               onClick={toggleMenu}
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
               className="p-2 rounded-full border border-brand-border bg-white text-brand-primary shadow-xs"
             >
               {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -171,8 +185,8 @@ export default function Header() {
 
       {/* Mobile drawer menu */}
       {isOpen && (
-        <div className="lg:hidden fixed inset-0 z-40 bg-white border-t border-brand-border pt-20 animate-in fade-in duration-200">
-          <div className="max-w-7xl mx-auto px-4 py-6 space-y-4 h-full overflow-y-auto">
+        <div className="lg:hidden absolute top-full left-0 right-0 h-[calc(100dvh-5rem)] z-40 bg-white border-t border-brand-border animate-in fade-in duration-200">
+          <div className="max-w-7xl mx-auto px-4 py-6 space-y-4 h-full overflow-y-auto pb-24">
             {navigation.map((item) => {
               if (item.submenu) {
                 return (
@@ -215,18 +229,18 @@ export default function Header() {
             {/* Mobile CTAs */}
             <div className="pt-6 border-t border-brand-border space-y-3">
               <a
-                href={`tel:${businessSettings.phone}`}
+                href={formatTelHref(businessSettings.phone)}
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-lg border border-brand-border text-brand-primary font-bold bg-white text-sm"
               >
-                <Phone className="w-4 h-4 text-brand-secondary" /> Call Specialist
+                <Phone className="w-4 h-4 text-brand-secondary" /> Call {businessSettings.phone}
               </a>
               <a
-                href={`https://wa.me/${businessSettings.whatsapp.replace(/\D/g, '')}`}
+                href={formatWhatsAppHref(businessSettings.whatsapp, DEFAULT_WA_MESSAGE)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-lg border border-emerald-200 text-emerald-700 font-bold bg-emerald-50 text-sm"
               >
-                <MessageSquare className="w-4 h-4" /> Message on WhatsApp
+                <MessageSquare className="w-4 h-4" /> WhatsApp Quote
               </a>
               <Link href="/quote" onClick={toggleMenu} className="block">
                 <Button className="w-full py-3 text-sm font-bold bg-brand-primary hover:bg-brand-primary-hover">

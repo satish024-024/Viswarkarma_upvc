@@ -5,8 +5,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
 export const metadata = {
-  title: 'Aluminium Balcony Sliding & Fold Doors | Viswakarma uPVC & Aluminium',
-  description: 'Heavy-duty architectural aluminium balcony sliding doors, folding glass doors, and entrance doors. Custom manufactured at our Rajahmundry workshop.',
+  title: 'Aluminium Doors in Rajahmundry | Sliding & Bi-Fold | Viswakarma uPVC & Aluminium',
+  description: 'Custom aluminium balcony sliding doors, bi-fold doors, and entrance doors fabricated in Rajahmundry.',
 };
 
 export default function AluminiumDoorsPage() {
