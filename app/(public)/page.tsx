@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { 
   Phone, 
@@ -11,8 +11,7 @@ import {
   VolumeX, 
   Thermometer, 
   Droplets,
-  Sparkles,
-  MapPin
+  Sparkles
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -22,7 +21,6 @@ import { formatTelHref, formatWhatsAppHref } from '@/lib/utils';
 const DEFAULT_WA_MESSAGE = "Hello Viswakarma uPVC & Aluminium, I would like a free site measurement and quote in Rajahmundry.";
 
 export default function Homepage() {
-  const [activeHeroTab, setActiveHeroTab] = useState<'blueprint' | 'workshop'>('blueprint');
   
   return (
     <div className="w-full space-y-16 sm:space-y-24 pb-20">
@@ -83,120 +81,20 @@ export default function Homepage() {
               </div>
             </div>
 
-            {/* Right: Technical Blueprint & Video Visualizer */}
+            {/* Right: hero video, slides in on load */}
             <div className="lg:col-span-5 relative flex flex-col items-center">
-              <div className="w-full max-w-md bg-white border border-brand-border rounded-2xl p-6 shadow-xl aspect-square flex flex-col justify-between overflow-hidden relative">
-                
-                {/* Header Tabs */}
-                <div className="flex justify-between items-center border-b border-brand-border pb-3">
-                  <div className="flex gap-1.5 bg-slate-100 p-0.5 rounded-lg">
-                    <button
-                      type="button"
-                      onClick={() => setActiveHeroTab('blueprint')}
-                      className={`px-3 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
-                        activeHeroTab === 'blueprint'
-                          ? 'bg-white text-brand-primary shadow-xs'
-                          : 'text-brand-muted hover:text-brand-primary'
-                      }`}
-                    >
-                      SCHEMATIC
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveHeroTab('workshop')}
-                      className={`px-3 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
-                        activeHeroTab === 'workshop'
-                          ? 'bg-white text-brand-primary shadow-xs'
-                          : 'text-brand-muted hover:text-brand-primary'
-                      }`}
-                    >
-                      WORKSHOP
-                    </button>
-                  </div>
-                  <span className="text-[9px] font-extrabold uppercase tracking-wider text-brand-secondary bg-brand-accent px-2 py-0.5 rounded">
-                    {activeHeroTab === 'blueprint' ? 'System Profile' : 'Bommuru'}
-                  </span>
-                </div>
-
-                {activeHeroTab === 'blueprint' ? (
-                  <>
-                    <div className="space-y-1 mt-3">
-                      <h3 className="text-base font-extrabold text-brand-primary">Multi-Chamber uPVC Profile</h3>
-                      <p className="text-xs text-brand-muted">Precision corner welding with galvanized steel core reinforcement.</p>
-                    </div>
-                    
-                    {/* SVG Blueprint */}
-                    <div className="my-6 flex justify-center">
-                      <svg width="180" height="130" viewBox="0 0 100 80">
-                        <rect x="2" y="2" width="96" height="76" fill="none" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="2,2" />
-                        {/* Outer frame */}
-                        <rect x="8" y="8" width="84" height="64" fill="none" stroke="#1e3d59" strokeWidth="4" />
-                        {/* Inner vertical slider mullion */}
-                        <line x1="50" y1="8" x2="50" y2="72" stroke="#1e3d59" strokeWidth="3" />
-                        {/* Glass reflections */}
-                        <path d="M22 25 L34 25" stroke="#cbd5e1" strokeWidth="0.75" />
-                        <path d="M25 21 L31 21" stroke="#cbd5e1" strokeWidth="0.75" />
-                        <path d="M64 45 L76 45" stroke="#cbd5e1" strokeWidth="0.75" />
-                        <path d="M67 41 L73 41" stroke="#cbd5e1" strokeWidth="0.75" />
-                        {/* Hardware latch */}
-                        <circle cx="48" cy="40" r="1.5" fill="#64748b" />
-                        <line x1="48" y1="40" x2="48" y2="46" stroke="#64748b" strokeWidth="1" />
-                        {/* Double-glazing spacer icon in corner */}
-                        <rect x="12" y="12" width="8" height="8" fill="#f1f5f9" stroke="#94a3b8" strokeWidth="0.5" />
-                        <line x1="16" y1="12" x2="16" y2="20" stroke="#94a3b8" strokeWidth="0.5" />
-                      </svg>
-                    </div>
-
-                    <div className="flex justify-between items-center text-[10px] font-semibold text-brand-muted border-t border-brand-light pt-3">
-                      <span>Acoustic Isolation: 38dB</span>
-                      <span>Wind Load: 1500 Pascal</span>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="space-y-1 mt-3">
-                      <h3 className="text-base font-extrabold text-brand-primary">Visit Our Bommuru Workshop</h3>
-                      <p className="text-xs text-brand-muted">Inspect uPVC and aluminium profiles, glass samples and hardware in person.</p>
-                    </div>
-
-                    <div className="my-4 bg-slate-50 rounded-xl p-4 border border-brand-border space-y-3 text-xs">
-                      <div className="flex items-start gap-2.5 text-brand-primary">
-                        <MapPin className="w-4 h-4 text-brand-secondary flex-shrink-0 mt-0.5" />
-                        <span className="leading-relaxed">{businessSettings.address}</span>
-                      </div>
-                      <p className="text-[11px] text-brand-muted pl-6">
-                        {businessSettings.hours}
-                      </p>
-                      <div className="flex gap-2 pl-6">
-                        <a
-                          href={businessSettings.googleMapUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[11px] font-bold text-brand-secondary hover:underline"
-                        >
-                          Open Google Maps &rarr;
-                        </a>
-                      </div>
-                    </div>
-
-                    <div className="flex justify-between items-center text-[10px] font-semibold text-brand-muted border-t border-brand-light pt-3">
-                      <span>Free Site Measurement</span>
-                      <span>Custom Fabrication</span>
-                    </div>
-                  </>
-                )}
+              <div className="hero-video-slide-in w-full max-w-xl overflow-hidden rounded-2xl border border-brand-border shadow-xl">
+                <video src="/hero-video.mp4" poster="/images/hero-poster.jpg" autoPlay loop muted playsInline aria-label="Viswakarma uPVC and aluminium windows and doors" className="aspect-video w-full object-cover" />
               </div>
+              <p className="mt-3 text-xs font-semibold text-brand-muted">Custom fabrication in Bommuru · Free site measurement in Rajahmundry</p>
             </div>
 
           </div>
         </div>
       </section>
 
-      {/* Hero video + categories (minimal additions) */}
+      {/* Categories */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="overflow-hidden rounded-2xl border border-brand-border">
-          <video src="/hero-video.mp4" poster="/images/hero-poster.jpg" autoPlay loop muted playsInline className="aspect-video w-full object-cover" />
-        </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {serviceVerticals.map((cat) => (
             <Link key={cat.id} href={cat.id === 'mesh' ? '/mesh/mosquito-mesh' : '/' + cat.slug} className="group overflow-hidden rounded-xl border border-brand-border bg-white">
