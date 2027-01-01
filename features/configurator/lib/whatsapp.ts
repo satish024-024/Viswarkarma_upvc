@@ -23,13 +23,20 @@ export function generateWhatsAppLink(state: ConfiguratorState, price: PriceBreak
   const minPriceFormatted = formatINR(price.estimatedMinTotal);
   const maxPriceFormatted = formatINR(price.estimatedMaxTotal);
 
-  const messageText = `Hello! I would like to get a quote for a custom window/door:
+  const callbackLabels: Record<string, string> = {
+    morning: 'Morning (9:30 AM - 12:00 PM)',
+    afternoon: 'Afternoon (12:00 PM - 4:00 PM)',
+    evening: 'Evening (4:00 PM - 7:00 PM)',
+  };
+  const callbackLabel = callbackLabels[state.preferredCallbackTime] || state.preferredCallbackTime;
+
+  const messageText = `Hello Viswakarma uPVC & Aluminium! I would like a quote for a custom window/door:
 
 *System Configuration:*
 - System: ${familyName} Systems
 - Type: ${typeName}
 - Series: ${seriesName}
-- Dimensions: ${state.width} ft (W) x ${state.height} ft (H)
+- Dimensions: ${state.width} ft (W) x ${state.height} ft (H) (${price.areaSqFt.toFixed(1)} sq.ft)
 - Color Option: ${colorName}
 - Glass Option: ${glassName}
 - Mesh Option: ${meshName}
@@ -39,12 +46,12 @@ export function generateWhatsAppLink(state: ConfiguratorState, price: PriceBreak
 
 *Estimated Price Guide:*
 - Range: ${minPriceFormatted} to ${maxPriceFormatted}
-- Note: Final quote depends on site measurement, hardware, glass, and installation requirements.
+- Note: Estimate only. Final written quotation after free site measurement in Rajahmundry.
 
 *Client Details:*
 - Client Name: ${state.customerName}
 - Location: ${state.customerCity}
-- Preferred Callback: ${state.preferredCallbackTime}
+- Preferred Callback: ${callbackLabel}
 - Contact Phone: ${state.customerPhone}
 
 Looking forward to hearing from you. Thanks!`;

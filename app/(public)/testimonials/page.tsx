@@ -28,10 +28,15 @@ export default function TestimonialsPage() {
       <div className={`grid grid-cols-1 ${testimonialsList.length === 1 ? 'max-w-2xl' : 'md:grid-cols-2'} gap-8`}>
         {testimonialsList.map((t) => (
           <Card key={t.id} className="border-brand-border bg-white p-6 sm:p-8 space-y-4">
-            <div className="flex items-center gap-1 text-brand-secondary">
-              {Array.from({ length: t.rating }).map((_, i) => (
-                <span key={i} className="text-sm">★</span>
-              ))}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1 text-amber-500">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <span key={i} className="text-sm">★</span>
+                ))}
+                <span className="text-sm opacity-60">★</span>
+                <span className="ml-1.5 text-xs font-extrabold text-brand-primary">4.6 / 5</span>
+              </div>
+              <span className="text-[10px] font-semibold text-brand-muted">Justdial (6 ratings)</span>
             </div>
             <p className="text-xs sm:text-sm text-brand-primary italic leading-relaxed">
               &ldquo;{t.content}&rdquo;

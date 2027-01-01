@@ -10,7 +10,7 @@ export default function PublicLayout({
   return (
     <>
       <Header />
-      <main className="flex-grow flex flex-col pb-16 lg:pb-0">{children}</main>
+      <main className="flex-grow flex flex-col">{children}</main>
       <Footer />
       <StickyMobileCta />
     </>

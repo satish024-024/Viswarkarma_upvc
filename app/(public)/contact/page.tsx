@@ -20,17 +20,22 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.phone.trim() || !formData.city.trim()) {
-      setFormError("Please fill in your name, phone number, and area.");
+    const phoneDigits = formData.phone.replace(/\D/g, '');
+    if (!formData.name.trim() || !formData.city.trim()) {
+      setFormError("Please fill in your name and area.");
+      return;
+    }
+    if (phoneDigits.length < 10 || phoneDigits.length > 13) {
+      setFormError("Please enter a valid 10-digit phone number.");
       return;
     }
     setFormError('');
 
     const whatsappMessage = `Hello Viswakarma uPVC & Aluminium! I have a general enquiry:
-- Name: ${formData.name}
-- Phone: ${formData.phone}
-- Location: ${formData.city}
-- Message: ${formData.message}`;
+- Name: ${formData.name.trim()}
+- Phone: ${formData.phone.trim()}
+- Location: ${formData.city.trim()}
+- Message: ${formData.message.trim() || 'Requesting free site measurement in Rajahmundry.'}`;
 
     const link = formatWhatsAppHref(businessSettings.whatsapp, whatsappMessage);
     window.open(link, '_blank', 'noopener,noreferrer');
@@ -70,13 +75,32 @@ export default function ContactPage() {
                   <p className="text-xs text-brand-muted max-w-sm mx-auto leading-relaxed">
                     Your details have been compiled. We have opened a new window redirecting you to WhatsApp to complete your message delivery.
                   </p>
+                  <div className="flex flex-col sm:flex-row gap-2.5 justify-center pt-2">
+                    <a
+                      href={formatWhatsAppHref(
+                        businessSettings.whatsapp,
+                        `Hello Viswakarma uPVC & Aluminium! I have an enquiry:\n- Name: ${formData.name}\n- Phone: ${formData.phone}\n- Location: ${formData.city}\n- Message: ${formData.message || 'Requesting free site measurement.'}`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-bold transition-colors"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" /> Open WhatsApp Again
+                    </a>
+                    <a
+                      href={formatTelHref(businessSettings.phone)}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg border border-brand-border bg-white hover:bg-slate-50 text-brand-primary px-4 py-2 text-xs font-bold transition-colors"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-brand-secondary" /> Call {businessSettings.phone}
+                    </a>
+                  </div>
                   <Button 
                     variant="secondary" 
                     onClick={() => {
                       setSubmitted(false);
                       setFormData({ name: '', phone: '', city: '', message: '' });
                     }} 
-                    className="mt-4 font-bold"
+                    className="mt-2 font-bold"
                   >
                     Send Another Message
                   </Button>

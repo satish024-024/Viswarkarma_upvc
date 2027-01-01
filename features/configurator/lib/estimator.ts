@@ -15,11 +15,14 @@ export function calculatePrice(state: ConfiguratorState): PriceBreakdown {
     installationRequired
   } = state;
 
-  const areaSqFt = width * height;
+  const safeUnits = Math.max(1, Math.min(100, Number.isFinite(unitsCount) ? Math.round(unitsCount) : 1));
+  const areaSqFt = Math.max(0, width * height);
 
   // Find options
   const typeObj = productTypes.find(t => t.id === typeId) || productTypes[0];
-  const seriesObj = productSeries.find(s => s.id === seriesId) || productSeries[0];
+  const seriesObj = productSeries.find(s => s.id === seriesId && typeObj.supportedSeries.includes(s.id))
+    || productSeries.find(s => typeObj.supportedSeries.includes(s.id))
+    || productSeries[0];
   const colorObj = colorOptions.find(c => c.id === colorId) || colorOptions[0];
   const glassObj = glassOptions.find(g => g.id === glassId) || glassOptions[0];
   const meshObj = meshOptions.find(m => m.id === meshId) || meshOptions[0];
@@ -44,11 +47,11 @@ export function calculatePrice(state: ConfiguratorState): PriceBreakdown {
     (profileCostPerSqFt + glassCostPerSqFt + meshCostPerSqFt) * areaSqFt + hardwareModifierPerUnit
   );
 
-  const subtotal = unitPrice * unitsCount;
+  const subtotal = unitPrice * safeUnits;
 
-  // Installation charges (realistic: ₹60 per sq ft, minimum ₹1,500 flat per configuration)
+  // Installation charges (realistic: ₹60 per sq ft, minimum ₹1,500 flat per unit)
   const installationPrice = installationRequired
-    ? Math.round(Math.max(1500, areaSqFt * 60) * unitsCount)
+    ? Math.round(Math.max(1500, areaSqFt * 60) * safeUnits)
     : 0;
 
   // 15% range for uncertainty in site alignment, locks, weather-stripping or custom scaffolding

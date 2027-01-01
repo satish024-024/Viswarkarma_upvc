@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight, ChevronLeft, Send, Sparkles, AlertCircle, Shield, Scale } from 'lucide-react';
+import { ChevronRight, ChevronLeft, Send, Sparkles, AlertCircle, Shield, Scale, Phone } from 'lucide-react';
 import { ConfiguratorState, ProductFamily } from '../types';
 import { productTypes, productSeries, colorOptions, glassOptions, meshOptions, hardwareOptions } from '../config/data';
 import { calculatePrice } from '../lib/estimator';
@@ -11,7 +11,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
-import { formatINR } from '@/lib/utils';
+import { businessSettings } from '@/lib/data/business';
+import { formatINR, formatTelHref } from '@/lib/utils';
 
 interface ConfiguratorProps {
   initialFamily?: ProductFamily;
@@ -62,7 +63,7 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
   const filteredSeries = productSeries.filter(s => s.family === state.family && (selectedTypeObj?.supportedSeries.includes(s.id)));
   
   const selectedColorObj = colorOptions.find(c => c.id === state.colorId) || colorOptions[0];
-  const selectedSeriesObj = productSeries.find(s => s.id === state.seriesId) || filteredSeries[0];
+  const selectedSeriesObj = filteredSeries.find(s => s.id === state.seriesId) || filteredSeries[0];
   const selectedGlassObj = glassOptions.find(g => g.id === state.glassId) || glassOptions[0];
   const selectedMeshObj = meshOptions.find(m => m.id === state.meshId) || meshOptions[0];
   const selectedHardwareObj = hardwareOptions.find(h => h.id === state.hardwareId) || hardwareOptions[0];
@@ -79,30 +80,31 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
       setError('Please select a product style.');
       return;
     }
-    if (currentStep === 2 && !state.seriesId) {
-      setError('Please select a profile series.');
+    if (currentStep === 2 && (!state.seriesId || !selectedTypeObj?.supportedSeries.includes(state.seriesId))) {
+      setError('Please select a compatible profile series.');
       return;
     }
     if (currentStep === 3) {
-      if (state.width < 1.5 || state.width > 12) {
+      if (!Number.isFinite(state.width) || state.width < 1.5 || state.width > 12) {
         setError('Width must be between 1.5 and 12 feet.');
         return;
       }
-      if (state.height < 1.5 || state.height > 10) {
+      if (!Number.isFinite(state.height) || state.height < 1.5 || state.height > 10) {
         setError('Height must be between 1.5 and 10 feet.');
         return;
       }
-      if (state.unitsCount < 1 || state.unitsCount > 100) {
-        setError('Please enter a valid number of units (1-100).');
+      if (!Number.isInteger(state.unitsCount) || state.unitsCount < 1 || state.unitsCount > 100) {
+        setError('Please enter a valid whole number of units (1–100).');
         return;
       }
     }
     if (currentStep === 5) {
+      const phoneDigits = state.customerPhone.replace(/\D/g, '');
       if (!state.customerName.trim()) {
         setError('Please enter your name.');
         return;
       }
-      if (!state.customerPhone.trim() || state.customerPhone.length < 10) {
+      if (phoneDigits.length < 10 || phoneDigits.length > 13) {
         setError('Please enter a valid 10-digit phone number.');
         return;
       }
@@ -383,7 +385,13 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
                             <button
                               key={type.id}
                               type="button"
-                              onClick={() => setState(prev => ({ ...prev, typeId: type.id }))}
+                              onClick={() => setState(prev => ({
+                                ...prev,
+                                typeId: type.id,
+                                seriesId: type.supportedSeries.includes(prev.seriesId)
+                                  ? prev.seriesId
+                                  : (type.supportedSeries[0] || '')
+                              }))}
                               className={`p-4 rounded-lg border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between ${
                                 state.typeId === type.id
                                   ? 'border-brand-secondary bg-brand-accent/30 ring-1 ring-brand-secondary'
@@ -487,21 +495,33 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
 
                       <div className="border-t border-brand-border pt-6 grid grid-cols-2 gap-4">
                         <div>
-                          <label className="text-sm font-semibold text-brand-primary block mb-2">
+                          <label htmlFor="cfg-units" className="text-sm font-semibold text-brand-primary block mb-2">
                             Number of Units
                           </label>
                           <Input
+                            id="cfg-units"
                             type="number"
                             min="1"
                             max="100"
-                            value={state.unitsCount}
-                            onChange={(e) => setState(prev => ({ ...prev, unitsCount: parseInt(e.target.value) || 1 }))}
+                            step="1"
+                            value={state.unitsCount === 0 ? '' : state.unitsCount}
+                            onChange={(e) => {
+                              const raw = e.target.value;
+                              if (raw === '') {
+                                setState(prev => ({ ...prev, unitsCount: 0 }));
+                                return;
+                              }
+                              const parsed = Number(raw);
+                              if (Number.isFinite(parsed)) {
+                                setState(prev => ({ ...prev, unitsCount: Math.trunc(parsed) }));
+                              }
+                            }}
                           />
                         </div>
                         <div>
-                          <label className="text-sm font-semibold text-brand-primary block mb-2">
+                          <span className="text-sm font-semibold text-brand-primary block mb-2">
                             Aperture Area
-                          </label>
+                          </span>
                           <div className="h-11 flex items-center px-4 rounded-lg bg-slate-50 border border-brand-border text-sm font-semibold text-brand-primary">
                             {(state.width * state.height).toFixed(2)} sq. ft.
                           </div>
@@ -545,10 +565,11 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
 
                       {/* Glass Selection */}
                       <div>
-                        <label className="text-sm font-semibold text-brand-primary uppercase tracking-wider block mb-2">
+                        <label htmlFor="cfg-glass" className="text-sm font-semibold text-brand-primary uppercase tracking-wider block mb-2">
                           2. Glazing / Glass Option
                         </label>
                         <Select
+                          id="cfg-glass"
                           value={state.glassId}
                           onChange={(e) => setState(prev => ({ ...prev, glassId: e.target.value }))}
                         >
@@ -562,10 +583,11 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
 
                       {/* Mesh Selection */}
                       <div>
-                        <label className="text-sm font-semibold text-brand-primary uppercase tracking-wider block mb-2">
+                        <label htmlFor="cfg-mesh" className="text-sm font-semibold text-brand-primary uppercase tracking-wider block mb-2">
                           3. Integrated Mosquito Mesh Screen
                         </label>
                         <Select
+                          id="cfg-mesh"
                           value={state.meshId}
                           onChange={(e) => setState(prev => ({ ...prev, meshId: e.target.value }))}
                         >
@@ -579,10 +601,11 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
 
                       {/* Hardware Level */}
                       <div>
-                        <label className="text-sm font-semibold text-brand-primary uppercase tracking-wider block mb-2">
+                        <label htmlFor="cfg-hardware" className="text-sm font-semibold text-brand-primary uppercase tracking-wider block mb-2">
                           4. Locking Hardware Accessories
                         </label>
                         <Select
+                          id="cfg-hardware"
                           value={state.hardwareId}
                           onChange={(e) => setState(prev => ({ ...prev, hardwareId: e.target.value }))}
                         >
@@ -653,9 +676,9 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
                               value={state.preferredCallbackTime}
                               onChange={(e) => setState(prev => ({ ...prev, preferredCallbackTime: e.target.value }))}
                             >
-                              <option value="morning">Morning (9 AM - 12 PM)</option>
-                              <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
-                              <option value="evening">Evening (4 PM - 7 PM)</option>
+                              <option value="morning">Morning (9:30 AM - 12:00 PM)</option>
+                              <option value="afternoon">Afternoon (12:00 PM - 4:00 PM)</option>
+                              <option value="evening">Evening (4:00 PM - 7:00 PM)</option>
                             </Select>
                           </div>
                         </div>
@@ -688,8 +711,8 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
                         <div className="text-3xl font-extrabold text-brand-primary tracking-tight">
                           {formatINR(priceBreakdown.estimatedMinTotal)} - {formatINR(priceBreakdown.estimatedMaxTotal)}
                         </div>
-                        <p className="text-[10px] text-brand-muted font-semibold max-w-sm mx-auto leading-relaxed">
-                          * Final quote depends on site measurement, hardware, glass, and installation requirements.
+                        <p className="text-[11px] text-brand-muted font-semibold max-w-md mx-auto leading-relaxed">
+                          Estimate only — final written quotation after free site measurement in Rajahmundry.
                         </p>
                       </div>
 
@@ -753,7 +776,7 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
               </AnimatePresence>
 
               {/* Action Buttons */}
-              <div className="mt-8 pt-6 border-t border-brand-border flex items-center justify-between">
+              <div className="mt-8 pt-6 border-t border-brand-border flex items-center justify-between gap-3">
                 {currentStep > 1 && currentStep < 6 ? (
                   <Button variant="secondary" onClick={handleBack} className="flex items-center gap-1.5">
                     <ChevronLeft className="w-4 h-4" /> Back
@@ -768,21 +791,32 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
                   </Button>
                 ) : (
                   <div className="w-full space-y-3">
-                    <div className="flex flex-col sm:flex-row gap-3 w-full justify-between items-center">
-                      <Button variant="secondary" onClick={() => setCurrentStep(1)} className="w-full sm:w-auto">
-                        Start Over
-                      </Button>
+                    <div className="flex flex-col sm:flex-row gap-2.5 w-full">
                       <a
                         href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 text-sm font-semibold transition-colors shadow-xs"
+                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 text-sm font-semibold transition-colors shadow-xs whitespace-nowrap"
                       >
-                        <Send className="w-4 h-4" /> Send Enquiry on WhatsApp
+                        <Send className="w-4 h-4 shrink-0" /> Send Enquiry on WhatsApp
+                      </a>
+                      <a
+                        href={formatTelHref(businessSettings.phone)}
+                        className="sm:flex-none inline-flex items-center justify-center gap-2 rounded-lg border border-brand-border bg-white hover:bg-slate-50 text-brand-primary px-4 py-2.5 text-sm font-semibold transition-colors shadow-xs whitespace-nowrap"
+                      >
+                        <Phone className="w-4 h-4 text-brand-secondary shrink-0" /> Call {businessSettings.phone}
                       </a>
                     </div>
-                    <p className="text-[10px] text-brand-muted text-center leading-relaxed font-semibold">
-                      * Final quote depends on site measurement, hardware, glass, and installation requirements.
+                    <div className="flex items-center justify-between gap-2 pt-1">
+                      <Button variant="secondary" onClick={handleBack} className="flex items-center justify-center gap-1">
+                        <ChevronLeft className="w-4 h-4" /> Back
+                      </Button>
+                      <Button variant="ghost" onClick={() => setCurrentStep(1)} className="border border-brand-border">
+                        Start Over
+                      </Button>
+                    </div>
+                    <p className="text-[11px] text-brand-muted text-center leading-relaxed font-semibold">
+                      Estimate only — final written quotation after free site measurement in Rajahmundry.
                     </p>
                   </div>
                 )}
@@ -812,37 +846,41 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
               <h4 className="text-xs font-bold text-brand-primary uppercase tracking-wider block">Live Estimate Breakdown</h4>
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between">
+                  <span className="text-brand-muted">Opening Area</span>
+                  <span className="font-bold text-brand-primary">{priceBreakdown.areaSqFt.toFixed(1)} sq.ft</span>
+                </div>
+                <div className="flex justify-between">
                   <span className="text-brand-muted">Base Frame Rate ({state.family === 'upvc' ? 'uPVC' : 'Aluminium'})</span>
                   <span className="font-bold text-brand-primary">{formatINR(priceBreakdown.basePricePerSqFt)}/sq.ft</span>
                 </div>
                 {priceBreakdown.seriesModifierPerSqFt > 0 && (
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-3">
                     <span className="text-brand-muted">Profile Series Addon ({selectedSeriesObj?.thickness})</span>
-                    <span className="font-bold text-brand-primary">+ {formatINR(priceBreakdown.seriesModifierPerSqFt)}/sq.ft</span>
+                    <span className="font-bold text-brand-primary whitespace-nowrap shrink-0">+ {formatINR(priceBreakdown.seriesModifierPerSqFt)}/sq.ft</span>
                   </div>
                 )}
                 {priceBreakdown.colorMultiplier > 1 && (
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-3">
                     <span className="text-brand-muted">Color foil modifier ({selectedColorObj?.name})</span>
-                    <span className="font-bold text-brand-primary">× {priceBreakdown.colorMultiplier}</span>
+                    <span className="font-bold text-brand-primary whitespace-nowrap shrink-0">× {priceBreakdown.colorMultiplier}</span>
                   </div>
                 )}
                 {priceBreakdown.glassModifierPerSqFt > 0 && (
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-3">
                     <span className="text-brand-muted">Glass Selection Addon ({selectedGlassObj?.name})</span>
-                    <span className="font-bold text-brand-primary">+ {formatINR(priceBreakdown.glassModifierPerSqFt)}/sq.ft</span>
+                    <span className="font-bold text-brand-primary whitespace-nowrap shrink-0">+ {formatINR(priceBreakdown.glassModifierPerSqFt)}/sq.ft</span>
                   </div>
                 )}
                 {priceBreakdown.meshModifierPerSqFt > 0 && (
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-3">
                     <span className="text-brand-muted">Mosquito Screen Addon ({selectedMeshObj?.name})</span>
-                    <span className="font-bold text-brand-primary">+ {formatINR(priceBreakdown.meshModifierPerSqFt)}/sq.ft</span>
+                    <span className="font-bold text-brand-primary whitespace-nowrap shrink-0">+ {formatINR(priceBreakdown.meshModifierPerSqFt)}/sq.ft</span>
                   </div>
                 )}
                 {priceBreakdown.hardwareModifierPerUnit > 0 && (
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-3">
                     <span className="text-brand-muted">Security Lock Accessories ({selectedHardwareObj?.name})</span>
-                    <span className="font-bold text-brand-primary">+{formatINR(priceBreakdown.hardwareModifierPerUnit)}/unit</span>
+                    <span className="font-bold text-brand-primary whitespace-nowrap shrink-0">+{formatINR(priceBreakdown.hardwareModifierPerUnit)}/unit</span>
                   </div>
                 )}
                 <div className="border-t border-brand-border my-2 pt-2 flex justify-between font-bold text-sm text-brand-primary">
@@ -861,6 +899,15 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
                     <span className="font-semibold">{formatINR(priceBreakdown.installationPrice)}</span>
                   </div>
                 )}
+                <div className="border-t border-brand-border mt-2 pt-3 space-y-1">
+                  <div className="flex justify-between items-baseline text-sm font-extrabold text-brand-primary">
+                    <span>Estimated Range</span>
+                    <span className="text-brand-secondary">{formatINR(priceBreakdown.estimatedMinTotal)} – {formatINR(priceBreakdown.estimatedMaxTotal)}</span>
+                  </div>
+                  <p className="text-[10px] text-brand-muted leading-snug">
+                    Estimate only — final written quotation after free site measurement.
+                  </p>
+                </div>
               </div>
             </div>
           </Card>

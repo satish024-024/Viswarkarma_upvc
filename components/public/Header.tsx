@@ -19,7 +19,7 @@ export default function Header() {
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     {
-      name: 'uPVC Systems',
+      name: 'uPVC',
       href: '/upvc',
       submenu: [
         { name: 'Overview', href: '/upvc' },
@@ -29,7 +29,7 @@ export default function Header() {
       ]
     },
     {
-      name: 'Aluminium Systems',
+      name: 'Aluminium',
       href: '/aluminium',
       submenu: [
         { name: 'Overview', href: '/aluminium' },
@@ -38,16 +38,16 @@ export default function Header() {
         { name: 'Configurator', href: '/aluminium/configurator' },
       ]
     },
-    { name: 'Mosquito Mesh', href: '/mesh/mosquito-mesh' },
+    { name: 'Mesh', href: '/mesh/mosquito-mesh' },
     {
-      name: 'Architectural Glass',
+      name: 'Glass',
       href: '#',
       submenu: [
         { name: 'Glass Railing', href: '/glass-railing' },
         { name: 'Elevation Glass', href: '/elevation-work' },
       ]
     },
-    { name: 'Projects', href: '/projects' },
+    { name: 'Systems', href: '/projects' },
     { name: 'Contact', href: '/contact' },
   ];
 
@@ -75,7 +75,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-5">
             {navigation.map((item) => {
               if (item.submenu) {
                 return (

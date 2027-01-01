@@ -32,25 +32,64 @@ export default function UpvcDoorsPage() {
       </div>
 
       {/* Grid of Styles */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6">
-        <Card className="border-brand-border bg-white flex flex-col justify-between">
-          <CardContent className="p-6 sm:p-8 space-y-4">
-            <h3 className="font-bold text-lg text-brand-primary">Sliding Balcony Doors</h3>
-            <p className="text-xs text-brand-muted leading-relaxed">
-              Perfect for balconies, terrace entries, and partition openings. Running on heavy-duty steel tracks with specialized tandem rollers, even sashes weighing 120 kg slide open smoothly with one hand. Low-threshold tracks are available to prevent tripping.
-            </p>
-          </CardContent>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[4/3] bg-slate-100 border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/hero-poster.jpg" alt="Example uPVC sliding balcony door" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <CardContent className="p-6 space-y-3">
+              <h3 className="font-bold text-lg text-brand-primary">Sliding Balcony Doors</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Wide patio and balcony sliders on reinforced tracks with smooth tandem rollers and toughened glass options.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2.5 py-0.5 rounded">
+                Est. ₹400–₹600 / sq.ft*
+              </span>
+            </CardContent>
+          </div>
         </Card>
 
-        <Card className="border-brand-border bg-white flex flex-col justify-between">
-          <CardContent className="p-6 sm:p-8 space-y-4">
-            <h3 className="font-bold text-lg text-brand-primary">Swing & Utility Doors</h3>
-            <p className="text-xs text-brand-muted leading-relaxed">
-              Classic inward or outward swinging doors, ideal for terrace entries, kitchens, and utilities. Equipped with full perimeter gaskets and secure key-locking cylinders that drive multi-point locking rods directly into the frame.
-            </p>
-          </CardContent>
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[4/3] bg-slate-100 border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/upvc-double-door.jpg" alt="Example uPVC French double door" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <CardContent className="p-6 space-y-3">
+              <h3 className="font-bold text-lg text-brand-primary">French & Casement Doors</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Double-leaf swing doors for terraces and sit-outs with full perimeter gaskets and key-locking multi-point cylinders.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2.5 py-0.5 rounded">
+                Est. ₹500–₹800 / sq.ft*
+              </span>
+            </CardContent>
+          </div>
+        </Card>
+
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[4/3] bg-slate-100 border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/upvc-modern.jpg" alt="Example uPVC panel door" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <CardContent className="p-6 space-y-3">
+              <h3 className="font-bold text-lg text-brand-primary">Panel & Utility Doors</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Moisture-resistant solid panel and glass utility doors ideal for bathrooms, kitchens and wash areas.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2.5 py-0.5 rounded">
+                Est. ₹7,500–₹9,500 / unit*
+              </span>
+            </CardContent>
+          </div>
         </Card>
       </div>
+      <p className="text-[11px] text-brand-muted">
+        * Example system photos shown. Rates are estimate-only price guides — final written quotation provided after free site measurement in Rajahmundry.
+      </p>
 
     </div>
   );

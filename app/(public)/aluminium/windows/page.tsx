@@ -33,33 +33,63 @@ export default function AluminiumWindowsPage() {
 
       {/* Grid of Styles */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
-        <Card className="border-brand-border bg-white flex flex-col justify-between">
-          <CardContent className="p-6 space-y-4">
-            <h3 className="font-bold text-base text-brand-primary">Slim Sliding Windows</h3>
-            <p className="text-xs text-brand-muted leading-relaxed">
-              Premium minimal sightlines. Double-brushed wool seals and weather stripping block dust and heavy monsoon drafts. Supported by bottom-rolling tracks for effortless sliding action.
-            </p>
-          </CardContent>
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[4/3] bg-slate-100 border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/cat-aluminium.jpg" alt="Example slim aluminium sliding window" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <CardContent className="p-6 space-y-3">
+              <h3 className="font-bold text-base text-brand-primary">Slim Sliding Windows</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Minimal sightlines with double brush seals and smooth bottom-rolling tracks for panoramic views and effortless sliding.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2.5 py-0.5 rounded">
+                Est. ₹550–₹700 / sq.ft*
+              </span>
+            </CardContent>
+          </div>
         </Card>
 
-        <Card className="border-brand-border bg-white flex flex-col justify-between">
-          <CardContent className="p-6 space-y-4">
-            <h3 className="font-bold text-base text-brand-primary">Architectural Casement</h3>
-            <p className="text-xs text-brand-muted leading-relaxed">
-              Classic openable windows with heavy-duty hidden friction hinges. Closes airtight with continuous compression seals, providing high soundproofing and structural seal performance.
-            </p>
-          </CardContent>
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[4/3] bg-white border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/upvc-casement.jpg" alt="Example architectural casement window" loading="lazy" className="h-full w-full object-contain p-3" />
+            </div>
+            <CardContent className="p-6 space-y-3">
+              <h3 className="font-bold text-base text-brand-primary">Architectural Casement</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Openable windows with friction hinges and compression seals for strong acoustic and weather sealing.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2.5 py-0.5 rounded">
+                Est. ₹600–₹750 / sq.ft*
+              </span>
+            </CardContent>
+          </div>
         </Card>
 
-        <Card className="border-brand-border bg-white flex flex-col justify-between">
-          <CardContent className="p-6 space-y-4">
-            <h3 className="font-bold text-base text-brand-primary">Fixed Picture Panels</h3>
-            <p className="text-xs text-brand-muted leading-relaxed">
-              Designed for structural openings that only require natural light and views. Fits large laminated or double glazed safety glass units securely without sagging.
-            </p>
-          </CardContent>
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[4/3] bg-slate-100 border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/hero-poster.jpg" alt="Example fixed picture glass panel" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <CardContent className="p-6 space-y-3">
+              <h3 className="font-bold text-base text-brand-primary">Fixed Picture & Partitions</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Slim aluminium frames holding toughened or double-glazed glass for daylight-filled rooms and office partitions.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2.5 py-0.5 rounded">
+                Est. ₹350–₹500 / sq.ft*
+              </span>
+            </CardContent>
+          </div>
         </Card>
       </div>
+      <p className="text-[11px] text-brand-muted">
+        * Example system photos shown. Rates are estimate-only price guides — final written quotation provided after free site measurement in Rajahmundry.
+      </p>
 
     </div>
   );

@@ -16,10 +16,10 @@ export default function AboutPage() {
       <div className="space-y-4 max-w-3xl">
         <span className="text-xs font-bold text-brand-secondary uppercase tracking-wider block">OUR HERITAGE</span>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-primary tracking-tight">
-          25+ Years of Family-Run Fabrication, Built on Trust
+          25+ Years (Since 1996) of Family-Run Fabrication
         </h1>
         <p className="text-brand-muted text-sm sm:text-base leading-relaxed">
-          Established as a small family-run fabrication facility, {businessSettings.name} has grown to become one of Rajahmundry&apos;s local fabricators of custom uPVC and aluminium architectural systems. We don&apos;t act as middleman distributors; we own our factory, oversee our extrusions, and deploy our in-house installers to ensure total quality control.
+          Operating in Rajahmundry since 1996, {businessSettings.name} is a family-run fabrication workshop in Bommuru building custom uPVC and aluminium window, door, mosquito mesh and glass railing systems. We don&apos;t act as middleman distributors; we fabricate to your opening sizes at our workshop and deploy our in-house installers to ensure consistent quality control.
         </p>
       </div>
 

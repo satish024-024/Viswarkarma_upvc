@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { businessSettings, projectsList, serviceVerticals, testimonialsList } from '@/lib/data/business';
+import { businessSettings, categoryShowcase, serviceVerticals, testimonialsList } from '@/lib/data/business';
 import { formatTelHref, formatWhatsAppHref } from '@/lib/utils';
 
 const DEFAULT_WA_MESSAGE = "Hello Viswakarma uPVC & Aluminium, I would like a free site measurement and quote in Rajahmundry.";
@@ -35,7 +35,7 @@ export default function Homepage() {
             {/* Left: Text & Key Actions */}
             <div className="lg:col-span-7 space-y-6 sm:space-y-8">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-brand-accent text-brand-accent-text">
-                <Award className="w-3.5 h-3.5" /> 25+ Years Family-Run Fabrication in Bommuru
+                <Award className="w-3.5 h-3.5" /> 25+ Years (Since 1996) Fabrication in Bommuru
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-primary leading-tight">
                 uPVC & Aluminium <span className="text-brand-secondary font-medium">Windows and Doors</span> in Rajahmundry
@@ -213,18 +213,18 @@ export default function Homepage() {
         <div className="bg-brand-primary text-white rounded-2xl py-8 px-6 sm:px-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <div className="space-y-1">
             <span className="block text-3xl font-extrabold text-brand-secondary">25+</span>
-            <span className="block text-xs uppercase tracking-wider text-slate-300">Years in Rajahmundry</span>
+            <span className="block text-xs uppercase tracking-wider text-slate-300">Years Since 1996</span>
           </div>
-          <div className="space-y-1 border-l border-slate-700/60 pl-4">
+          <div className="space-y-1 sm:border-l sm:border-slate-700/60 sm:pl-4">
             <span className="block text-3xl font-extrabold text-brand-secondary">Custom</span>
             <span className="block text-xs uppercase tracking-wider text-slate-300">Sizes, Made To Order</span>
           </div>
-          <div className="space-y-1 border-l border-slate-700/60 pl-4">
+          <div className="space-y-1 md:border-l md:border-slate-700/60 md:pl-4">
             <span className="block text-3xl font-extrabold text-brand-secondary">100%</span>
             <span className="block text-xs uppercase tracking-wider text-slate-300">In-house Installation</span>
           </div>
-          <div className="space-y-1 border-l border-slate-700/60 pl-4">
-            <span className="block text-3xl font-extrabold text-brand-secondary">Rajahmundry</span>
+          <div className="space-y-1 sm:border-l sm:border-slate-700/60 sm:pl-4">
+            <span className="block text-2xl sm:text-3xl font-extrabold text-brand-secondary">Rajahmundry</span>
             <span className="block text-xs uppercase tracking-wider text-slate-300">Local Workshop</span>
           </div>
         </div>
@@ -399,65 +399,79 @@ export default function Homepage() {
         </div>
       </section>
 
-      {/* 5. PROJECTS / TRUST SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-bold text-brand-secondary uppercase tracking-wider block">WHAT WE MAKE</span>
-          <h2 className="text-3xl font-extrabold tracking-tight text-brand-primary">
-            Systems We Fabricate
-          </h2>
-          <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
-            Examples of the window, door, mesh and glass systems we fabricate to custom sizes in Rajahmundry. Send your opening sizes on WhatsApp for a quote.
-          </p>
+      {/* 5. COMPLETE CATEGORY CATALOGUE */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="max-w-2xl space-y-2">
+            <span className="text-xs font-bold text-brand-secondary uppercase tracking-wider block">COMPLETE RANGE</span>
+            <h2 className="text-3xl font-extrabold tracking-tight text-brand-primary">
+              Windows, Doors, Mesh & Glass Systems
+            </h2>
+            <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
+              Custom fabricated to your opening sizes at our Bommuru workshop in Rajahmundry. Example system photos shown.
+            </p>
+          </div>
+          <Link href="/projects" className="text-xs font-bold text-brand-secondary hover:underline whitespace-nowrap">
+            View Full Systems Gallery &rarr;
+          </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {projectsList.map((project) => (
-            <Card key={project.id} className="group overflow-hidden border-brand-border flex flex-col justify-between">
-              <div>
-                {/* Image Placeholder with high-end architectural naming */}
-                <div className="bg-slate-100 border-b border-brand-border aspect-video w-full relative overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={project.image} alt={project.title + " example system"} loading="lazy" className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                  <div className="absolute top-2 left-2 bg-slate-900/80 text-white text-[9px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
-                    {project.category}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {categoryShowcase.map((item) => (
+            <Link key={item.id} href={item.href} className="group">
+              <Card className="h-full overflow-hidden border-brand-border bg-white flex flex-col justify-between transition-shadow hover:shadow-md">
+                <div>
+                  <div className={`${item.imageFit === 'contain' ? 'bg-white' : 'bg-slate-100'} border-b border-brand-border aspect-[4/3] w-full relative overflow-hidden`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.image}
+                      alt={`${item.title} — example system photo`}
+                      loading="lazy"
+                      className={`h-full w-full ${item.imageFit === 'contain' ? 'object-contain p-3' : 'object-cover'} group-hover:scale-105 transition-transform duration-300`}
+                    />
+                    <span className="absolute top-2 left-2 bg-slate-900/80 text-white text-[9px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
+                      {item.group}
+                    </span>
+                  </div>
+                  <div className="p-4 space-y-1.5">
+                    <h3 className="font-bold text-sm text-brand-primary group-hover:text-brand-secondary transition-colors leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-[11px] text-brand-muted leading-relaxed">
+                      {item.benefit}
+                    </p>
                   </div>
                 </div>
-                <div className="p-4 space-y-2">
-                  <h3 className="font-bold text-sm text-brand-primary group-hover:text-brand-secondary transition-colors leading-snug">
-                    {project.title}
-                  </h3>
-                  <p className="text-xs text-brand-muted leading-relaxed line-clamp-2">
-                    {project.description}
-                  </p>
+                <div className="px-4 pb-4 pt-1 flex items-center justify-between gap-2 text-[10px]">
+                  <span className="font-bold text-brand-secondary bg-brand-accent px-2 py-0.5 rounded">
+                    {item.priceGuide}
+                  </span>
+                  <span className="text-brand-primary font-semibold group-hover:translate-x-0.5 transition-transform">
+                    Explore &rarr;
+                  </span>
                 </div>
-              </div>
-              <div className="p-4 pt-0 text-[10px] text-brand-muted border-t border-brand-light mt-2 space-y-1.5 bg-slate-50/50">
-                <div className="flex justify-between font-semibold text-brand-primary">
-                  <span>Location:</span>
-                  <span>{project.location}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Profile:</span>
-                  <span>{project.specs.series}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Glass:</span>
-                  <span className="truncate max-w-[120px]">{project.specs.glass}</span>
-                </div>
-              </div>
-            </Card>
+              </Card>
+            </Link>
           ))}
         </div>
 
+        <p className="text-[11px] text-brand-muted text-center">
+          * Estimate-only price guides based on reference rates. Final written quotation provided after free site measurement in Rajahmundry.
+        </p>
+
         {/* Testimonials snippet */}
-        <div className={`grid grid-cols-1 ${testimonialsList.length === 1 ? 'max-w-xl mx-auto' : 'md:grid-cols-3'} gap-6 pt-6`}>
+        <div className={`grid grid-cols-1 ${testimonialsList.length === 1 ? 'max-w-xl mx-auto' : 'md:grid-cols-3'} gap-6 pt-4`}>
           {testimonialsList.map((t) => (
             <Card key={t.id} className="border-brand-border bg-white p-6 space-y-4">
-              <div className="flex items-center gap-1 text-brand-secondary">
-                {Array.from({ length: t.rating }).map((_, i) => (
-                  <span key={i} className="text-sm">★</span>
-                ))}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1 text-amber-500">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <span key={i} className="text-sm">★</span>
+                  ))}
+                  <span className="text-sm opacity-60">★</span>
+                  <span className="ml-1.5 text-xs font-extrabold text-brand-primary">4.6 / 5</span>
+                </div>
+                <span className="text-[10px] font-semibold text-brand-muted">Justdial (6 ratings)</span>
               </div>
               <p className="text-xs text-brand-primary italic leading-relaxed">
                 &ldquo;{t.content}&rdquo;

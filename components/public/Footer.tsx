@@ -12,7 +12,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <footer className="bg-slate-900 text-slate-300 border-t border-slate-800 pb-20 lg:pb-0">
       {/* Top Footer Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-12">
         
@@ -52,6 +52,11 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/elevation-work" className="hover:text-white transition-colors">
+                Elevation Glass
+              </Link>
+            </li>
             <li className="pt-2 border-t border-slate-800">
               <Link href="/quote" className="text-brand-secondary hover:underline font-bold">
                 Configure Price Estimate

@@ -32,34 +32,82 @@ export default function UpvcWindowsPage() {
       </div>
 
       {/* Grid of Styles */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
-        <Card className="border-brand-border bg-white flex flex-col justify-between">
-          <CardContent className="p-6 space-y-4">
-            <h3 className="font-bold text-base text-brand-primary">Sliding Windows</h3>
-            <p className="text-xs text-brand-muted leading-relaxed">
-              Equipped with smooth brass or nylon roller bearings and integrated mosquito track slots. Ideal for bedrooms, kitchens, and patios where swing clearance is limited. Available in 2, 3, or 4-panel configurations.
-            </p>
-          </CardContent>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-6">
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[4/3] bg-slate-100 border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/cat-upvc.jpg" alt="Example uPVC sliding window" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <CardContent className="p-5 space-y-2.5">
+              <h3 className="font-bold text-base text-brand-primary">Sliding Windows</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Smooth roller bearings with integrated mosquito mesh track slots. Ideal for bedrooms, kitchens and balconies.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2 py-0.5 rounded">
+                Est. ₹450–₹600 / sq.ft*
+              </span>
+            </CardContent>
+          </div>
         </Card>
 
-        <Card className="border-brand-border bg-white flex flex-col justify-between">
-          <CardContent className="p-6 space-y-4">
-            <h3 className="font-bold text-base text-brand-primary">Casement (Openable) Windows</h3>
-            <p className="text-xs text-brand-muted leading-relaxed">
-              Provides 100% opening area for high ventilation. Equipped with heavy-duty friction stay hinges that keep sashes steady against high winds without rattling. Double sealing gaskets ensure excellent sound proofing.
-            </p>
-          </CardContent>
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[4/3] bg-white border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/upvc-casement.jpg" alt="Example uPVC casement openable window" loading="lazy" className="h-full w-full object-contain p-3" />
+            </div>
+            <CardContent className="p-5 space-y-2.5">
+              <h3 className="font-bold text-base text-brand-primary">Casement Windows</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                100% openable outward sashes with stainless steel friction stays and compression gaskets for quiet rooms.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2 py-0.5 rounded">
+                Est. ₹450–₹600 / sq.ft*
+              </span>
+            </CardContent>
+          </div>
         </Card>
 
-        <Card className="border-brand-border bg-white flex flex-col justify-between">
-          <CardContent className="p-6 space-y-4">
-            <h3 className="font-bold text-base text-brand-primary">Tilt & Turn / Fixed Windows</h3>
-            <p className="text-xs text-brand-muted leading-relaxed">
-              Tilt & Turn window sashes tilt inwards at the top for ventilation or swing open like a door for cleaning. Fixed windows are perfect for maximizing light and architectural partitions.
-            </p>
-          </CardContent>
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[4/3] bg-white border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/casement-window.jpg" alt="Example uPVC fixed picture window" loading="lazy" className="h-full w-full object-contain p-3" />
+            </div>
+            <CardContent className="p-5 space-y-2.5">
+              <h3 className="font-bold text-base text-brand-primary">Fixed Windows</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Non-opening picture frames sealed against rain and dust, designed to bring maximum daylight into stairwells and elevations.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2 py-0.5 rounded">
+                Est. ₹300–₹450 / sq.ft*
+              </span>
+            </CardContent>
+          </div>
+        </Card>
+
+        <Card className="border-brand-border bg-white overflow-hidden flex flex-col justify-between">
+          <div>
+            <div className="aspect-[4/3] bg-slate-100 border-b border-brand-border overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/hero-poster.jpg" alt="Example glazed office partition system" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <CardContent className="p-5 space-y-2.5">
+              <h3 className="font-bold text-base text-brand-primary">Office Partitions</h3>
+              <p className="text-xs text-brand-muted leading-relaxed">
+                Fixed and glazed uPVC partitions for clean, acoustic separation in offices, clinics and home study rooms.
+              </p>
+              <span className="inline-block text-[11px] font-bold text-brand-secondary bg-brand-accent px-2 py-0.5 rounded">
+                Est. ₹300–₹500 / sq.ft*
+              </span>
+            </CardContent>
+          </div>
         </Card>
       </div>
+      <p className="text-[11px] text-brand-muted">
+        * Example system photos shown. Rates are estimate-only price guides — final written quotation provided after free site measurement in Rajahmundry.
+      </p>
 
     </div>
   );
