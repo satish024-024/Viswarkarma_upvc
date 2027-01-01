@@ -30,7 +30,7 @@ export function getCatalogueCategory(
   item: CategoryGuideItem
 ): Exclude<CatalogueCategory, 'All'> {
   if (item.group === 'uPVC') {
-    if (item.id.includes('door')) return 'uPVC Doors';
+    if (item.id.includes('door') || item.id.includes('main-entrance')) return 'uPVC Doors';
     return 'uPVC Windows';
   }
   return item.group;
@@ -66,9 +66,9 @@ export function getItemPricingMeta(item: CategoryGuideItem): {
   // Compact price line for cards
   let shortPrice = raw;
   if (item.id === 'aluminium-balcony-door') {
-    shortPrice = 'Est. ₹650–₹1,050 / sq.ft*';
+    shortPrice = 'Est. ₹650–₹950 / sq.ft*';
   } else if (item.id === 'pleated-sliding-mesh') {
-    shortPrice = 'Est. ₹40–₹220 / sq.ft*';
+    shortPrice = 'Est. ₹40–₹250 / sq.ft*';
   }
 
   return {

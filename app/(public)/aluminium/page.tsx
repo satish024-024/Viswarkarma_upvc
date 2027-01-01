@@ -102,7 +102,7 @@ export default function AluminiumOverviewPage() {
             <div className="p-6 sm:p-8 pb-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-2xl font-bold text-brand-primary">Aluminium Windows</h2>
-                <span className="text-[11px] font-bold text-brand-accent-text bg-brand-accent px-2.5 py-0.5 rounded">Est. ₹550–₹750/sq.ft*</span>
+                <span className="text-[11px] font-bold text-brand-accent-text bg-brand-accent px-2.5 py-0.5 rounded">Est. ₹450–₹1,450/sq.ft*</span>
               </div>
               <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
                 Plain-English guide to Aluminium Sliding Windows, Casement Windows, and slim-frame Office Partitions — with options, price guide, and maintenance tips.
@@ -130,7 +130,7 @@ export default function AluminiumOverviewPage() {
             <div className="p-6 sm:p-8 pb-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-2xl font-bold text-brand-primary">Aluminium Balcony Doors</h2>
-                <span className="text-[11px] font-bold text-brand-accent-text bg-brand-accent px-2.5 py-0.5 rounded">Est. ₹650–₹900/sq.ft*</span>
+                <span className="text-[11px] font-bold text-brand-accent-text bg-brand-accent px-2.5 py-0.5 rounded">Est. ₹650–₹1,200/sq.ft*</span>
               </div>
               <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
                 Plain-English guide to wide sliding, lift-and-slide, and bi-fold aluminium doors for balconies, decks, and patios.

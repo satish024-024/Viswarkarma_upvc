@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import Configurator from '@/features/configurator/components/Configurator';
 import { ProductFamily } from '@/features/configurator/types';
-import { projectsList } from '@/lib/data/business';
+import { catalogueItems, type CatalogueCategory } from '@/lib/catalogue';
 import { cn } from '@/lib/utils';
 
 type CategoryKey = 'windows' | 'doors' | 'mesh';
@@ -52,30 +52,37 @@ const CATEGORIES: {
   },
 ];
 
-// Representative gallery visuals (labelled "Design ideas" honestly until real job photos exist).
-const GALLERY_ITEMS = [
-  {
-    id: projectsList[0].id,
-    title: 'uPVC Sliding Windows',
-    subtitle: 'Illustrative design · Custom sizes in Rajahmundry',
-    image: '/images/cat-upvc.jpg',
-    href: '/catalogue/upvc-sliding-window',
-  },
-  {
-    id: projectsList[3].id,
-    title: 'Aluminium Sliding Doors',
-    subtitle: 'Illustrative design · Slim bronze & dark frames',
-    image: '/images/cat-aluminium.jpg',
-    href: '/catalogue/aluminium-balcony-door',
-  },
-  {
-    id: projectsList[5].id,
-    title: 'Pleated Mosquito Mesh',
-    subtitle: 'Illustrative design · Folding insect screens',
-    image: '/images/cat-mesh.jpg',
-    href: '/catalogue/pleated-sliding-mesh',
-  },
+const GALLERY_FILTER_CHIPS: CatalogueCategory[] = [
+  'All',
+  'uPVC Windows',
+  'uPVC Doors',
+  'Aluminium',
+  'Mesh',
+  'Glass',
 ];
+
+// Curated 12+ illustrative design ideas across every category with lower-mid Rajahmundry estimates.
+const GALLERY_FEATURED_IDS = [
+  'upvc-sliding-window',
+  'upvc-3track-mesh-slider',
+  'upvc-tilt-turn-window',
+  'upvc-georgian-bar-window',
+  'upvc-corner-window',
+  'upvc-floor-to-ceiling-fixed',
+  'upvc-slide-fold-door',
+  'upvc-french-door',
+  'upvc-main-entrance-panel',
+  'upvc-bathroom-ventilator',
+  'aluminium-sliding-window',
+  'aluminium-balcony-door',
+  'pleated-sliding-mesh',
+  'glass-shower-partition',
+  'glass-railing',
+];
+
+const GALLERY_ITEMS = GALLERY_FEATURED_IDS.map((id) =>
+  catalogueItems.find((c) => c.id === id)
+).filter((item): item is NonNullable<typeof item> => Boolean(item));
 
 export default function HomeConfigurator() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryKey | null>(null);
@@ -83,10 +90,16 @@ export default function HomeConfigurator() {
   const [isEstimatorOpen, setIsEstimatorOpen] = useState(false);
   const [openRequestId, setOpenRequestId] = useState(0);
 
-  // Lightbox state for the gallery
+  // Gallery filter & lightbox state
+  const [galleryFilter, setGalleryFilter] = useState<CatalogueCategory>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const lastGalleryTriggerRef = useRef<HTMLButtonElement | null>(null);
   const estimateSectionRef = useRef<HTMLDivElement | null>(null);
+
+  const filteredGalleryItems =
+    galleryFilter === 'All'
+      ? GALLERY_ITEMS
+      : GALLERY_ITEMS.filter((item) => item.category === galleryFilter);
 
   const activeCategory = selectedCategory
     ? CATEGORIES.find((c) => c.id === selectedCategory)
@@ -113,19 +126,19 @@ export default function HomeConfigurator() {
         lastGalleryTriggerRef.current?.focus();
       } else if (e.key === 'ArrowRight') {
         setLightboxIndex((i) =>
-          i === null ? null : (i + 1) % GALLERY_ITEMS.length
+          i === null ? null : (i + 1) % filteredGalleryItems.length
         );
       } else if (e.key === 'ArrowLeft') {
         setLightboxIndex((i) =>
           i === null
             ? null
-            : (i - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
+            : (i - 1 + filteredGalleryItems.length) % filteredGalleryItems.length
         );
       }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [lightboxIndex]);
+  }, [lightboxIndex, filteredGalleryItems.length]);
 
   const handleOpenEstimator = () => {
     setIsEstimatorOpen(true);
@@ -344,22 +357,58 @@ export default function HomeConfigurator() {
 
       {/* Gallery Section — accurately titled "Design ideas" because assets are illustrative visuals */}
       <div id="designs" className="scroll-mt-[96px] space-y-4 lg:space-y-5">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-sans font-extrabold text-brand-primary tracking-[-0.025em] leading-[1.15] text-[26px] sm:text-[29px] lg:text-[34px]">
-            Design ideas
-          </h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <div>
+            <h2 className="font-sans font-extrabold text-brand-primary tracking-[-0.025em] leading-[1.15] text-[26px] sm:text-[29px] lg:text-[34px]">
+              Design ideas
+            </h2>
+            <p className="text-xs sm:text-sm text-brand-muted mt-1">
+              {GALLERY_ITEMS.length} curated designs · Estimate prices only* · Final quote after site measurement
+            </p>
+          </div>
           <Link
             href="/catalogue"
             className="inline-flex items-center gap-1 text-[16px] lg:text-[17px] font-semibold text-brand-bronze border-b border-brand-bronze pb-0.5 hover:text-brand-primary hover:border-brand-primary transition-colors whitespace-nowrap"
           >
-            <span>View all</span>
+            <span>View all ({catalogueItems.length})</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
 
-        {/* 2 columns on mobile, 3 equal columns on wide screens */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
-          {GALLERY_ITEMS.map((item, idx) => (
+        {/* Filter Chips */}
+        <div
+          className="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="tablist"
+          aria-label="Filter design ideas by category"
+        >
+          {GALLERY_FILTER_CHIPS.map((chip) => {
+            const active = galleryFilter === chip;
+            return (
+              <button
+                key={chip}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  setGalleryFilter(chip);
+                  setLightboxIndex(null);
+                }}
+                className={cn(
+                  'shrink-0 inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-bold border transition-colors cursor-pointer min-h-[36px]',
+                  active
+                    ? 'bg-brand-primary text-white border-brand-primary shadow-xs'
+                    : 'bg-slate-50 text-brand-primary border-brand-border hover:bg-slate-100'
+                )}
+              >
+                {chip}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 2 columns on mobile, 3 on tablet, 4 on wide desktop */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+          {filteredGalleryItems.map((item, idx) => (
             <button
               key={item.id}
               type="button"
@@ -368,33 +417,46 @@ export default function HomeConfigurator() {
                 setLightboxIndex(idx);
               }}
               aria-label={`View ${item.title} design idea`}
-              className={cn(
-                'group relative overflow-hidden rounded-[14px] lg:rounded-[16px] bg-slate-100 aspect-[16/10] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary',
-                idx === 2 && 'hidden lg:block'
-              )}
+              className="group relative overflow-hidden rounded-[14px] lg:rounded-[16px] bg-white border border-brand-border text-left cursor-pointer shadow-xs hover:shadow-md transition-shadow flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={item.image}
-                alt={`${item.title} — illustrative design`}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.image}
+                  alt={`${item.title} — example photo`}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+                <span className="absolute bottom-1.5 right-1.5 rounded bg-white/95 px-1.5 py-0.5 text-[9px] font-semibold text-slate-700 border border-brand-border">
+                  Example Photo
+                </span>
+              </div>
+              <div className="p-2.5 sm:p-3 space-y-0.5">
+                <span className="block text-[10px] font-bold uppercase tracking-wide text-brand-secondary">
+                  {item.category}
+                </span>
+                <span className="block text-xs sm:text-sm font-bold text-brand-primary leading-snug line-clamp-1 group-hover:text-brand-secondary transition-colors">
+                  {item.title}
+                </span>
+                <span className="block text-[11px] sm:text-xs font-extrabold text-brand-primary/90">
+                  {item.shortPrice}
+                </span>
+              </div>
             </button>
           ))}
         </div>
 
         <p className="text-[12px] text-slate-500">
-          Illustrative design references shown. Actual completed site photos are shared during consultation.
+          *Example design references shown with estimate guide rates for Rajahmundry. Actual completed site photos and final written quotation are shared after free site measurement.
         </p>
       </div>
 
       {/* Accessible Lightbox Viewer */}
-      {lightboxIndex !== null && (
+      {lightboxIndex !== null && filteredGalleryItems[lightboxIndex] && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={GALLERY_ITEMS[lightboxIndex].title}
+          aria-label={filteredGalleryItems[lightboxIndex].title}
           className="fixed inset-0 z-[70] bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={closeLightbox}
         >
@@ -405,10 +467,13 @@ export default function HomeConfigurator() {
             <div className="relative aspect-[16/10] bg-slate-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={GALLERY_ITEMS[lightboxIndex].image}
-                alt={GALLERY_ITEMS[lightboxIndex].title}
+                src={filteredGalleryItems[lightboxIndex].image}
+                alt={filteredGalleryItems[lightboxIndex].title}
                 className="h-full w-full object-cover"
               />
+              <span className="absolute bottom-3 right-3 rounded bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-slate-700 border border-brand-border">
+                Example Photo
+              </span>
               <button
                 type="button"
                 onClick={closeLightbox}
@@ -421,8 +486,8 @@ export default function HomeConfigurator() {
                 type="button"
                 onClick={() =>
                   setLightboxIndex(
-                    (lightboxIndex - 1 + GALLERY_ITEMS.length) %
-                      GALLERY_ITEMS.length
+                    (lightboxIndex - 1 + filteredGalleryItems.length) %
+                      filteredGalleryItems.length
                   )
                 }
                 aria-label="Previous image"
@@ -433,7 +498,9 @@ export default function HomeConfigurator() {
               <button
                 type="button"
                 onClick={() =>
-                  setLightboxIndex((lightboxIndex + 1) % GALLERY_ITEMS.length)
+                  setLightboxIndex(
+                    (lightboxIndex + 1) % filteredGalleryItems.length
+                  )
                 }
                 aria-label="Next image"
                 className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/95 text-brand-primary shadow-md hover:bg-white cursor-pointer"
@@ -443,15 +510,21 @@ export default function HomeConfigurator() {
             </div>
             <div className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
               <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-secondary block">
+                  {filteredGalleryItems[lightboxIndex].category}
+                </span>
                 <h3 className="text-lg font-bold text-brand-primary">
-                  {GALLERY_ITEMS[lightboxIndex].title}
+                  {filteredGalleryItems[lightboxIndex].title}
                 </h3>
-                <p className="text-sm text-slate-600">
-                  {GALLERY_ITEMS[lightboxIndex].subtitle}
+                <p className="text-sm font-semibold text-brand-primary/90">
+                  {filteredGalleryItems[lightboxIndex].shortPrice}{' '}
+                  <span className="text-xs font-normal text-slate-500">
+                    · Final quote after measurement
+                  </span>
                 </p>
               </div>
               <Link
-                href={GALLERY_ITEMS[lightboxIndex].href}
+                href={`/catalogue/${filteredGalleryItems[lightboxIndex].id}`}
                 onClick={closeLightbox}
                 className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-lg bg-brand-primary text-white text-sm font-bold hover:bg-brand-primary-hover"
               >

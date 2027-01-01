@@ -107,7 +107,7 @@ export default function UpvcOverviewPage() {
             <div className="p-6 sm:p-8 pb-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-2xl font-bold text-brand-primary">uPVC Windows &amp; Partitions</h2>
-                <span className="text-[11px] font-bold text-brand-accent-text bg-brand-accent px-2.5 py-0.5 rounded">Est. ₹300–₹600/sq.ft*</span>
+                <span className="text-[11px] font-bold text-brand-accent-text bg-brand-accent px-2.5 py-0.5 rounded">Est. ₹300–₹1,100/sq.ft*</span>
               </div>
               <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
                 Plain-English guide to Sliding Windows, Casement Windows, Fixed Windows, and glazed Office Partitions — with glass, hardware, colour, price guide, and care notes.
@@ -140,7 +140,7 @@ export default function UpvcOverviewPage() {
             <div className="p-6 sm:p-8 pb-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-2xl font-bold text-brand-primary">uPVC Doors</h2>
-                <span className="text-[11px] font-bold text-brand-accent-text bg-brand-accent px-2.5 py-0.5 rounded">Est. ₹400–₹800/sq.ft*</span>
+                <span className="text-[11px] font-bold text-brand-accent-text bg-brand-accent px-2.5 py-0.5 rounded">Est. ₹500–₹1,150/sq.ft*</span>
               </div>
               <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
                 Plain-English guide to French Double Doors, Sliding Balcony Doors, and moisture-proof Solid Panel Doors for bathrooms and utility rooms.

@@ -69,7 +69,7 @@ export default function MosquitoMeshPage() {
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <h2 className="text-2xl sm:text-3xl font-bold text-brand-primary">{guide.title}</h2>
                 <span className="self-start rounded-lg bg-brand-accent px-3 py-1.5 text-xs font-bold text-brand-accent-text">
-                  Est. ₹40–₹220 / sq.ft* add-on
+                  Est. ₹40–₹250 / sq.ft* add-on
                 </span>
               </div>
 
@@ -140,7 +140,7 @@ export default function MosquitoMeshPage() {
                 Folds neatly into a side cassette when open. Good for wide balcony sliding doors and frequent-use doorways.
               </p>
               <span className="inline-block text-[11px] font-bold text-brand-accent-text bg-brand-accent px-2.5 py-0.5 rounded">
-                Est. ₹180–₹220 / sq.ft* add-on
+                Est. ₹180–₹280 / sq.ft* add-on
               </span>
             </CardContent>
           </div>
@@ -161,7 +161,7 @@ export default function MosquitoMeshPage() {
                 Strong rust-resistant wire mesh that resists tearing from pets and rodents while letting air pass through freely.
               </p>
               <span className="inline-block text-[11px] font-bold text-brand-accent-text bg-brand-accent px-2.5 py-0.5 rounded">
-                Est. ₹120–₹150 / sq.ft* add-on
+                Est. ₹150–₹250 / sq.ft* add-on
               </span>
             </CardContent>
           </div>
@@ -182,7 +182,7 @@ export default function MosquitoMeshPage() {
                 Affordable, clear-view fiberglass mesh mounted inside a dedicated sliding window track for bedrooms and kitchens.
               </p>
               <span className="inline-block text-[11px] font-bold text-brand-accent-text bg-brand-accent px-2.5 py-0.5 rounded">
-                Est. ₹40–₹80 / sq.ft* add-on
+                Est. ₹40–₹90 / sq.ft* add-on
               </span>
             </CardContent>
           </div>

@@ -137,7 +137,7 @@ export default function AluminiumDoorsPage() {
             Best for everyday balcony access where furniture sits near the door. Two or three tracks let wide glass panels slide smoothly with a low floor track.
           </p>
           <span className="inline-block text-[11px] font-bold text-brand-accent-text bg-brand-accent px-2.5 py-0.5 rounded">
-            Est. ₹650–₹900 / sq.ft*
+            Est. ₹650–₹950 / sq.ft*
           </span>
         </Card>
         <Card className="border-brand-border bg-white p-6 space-y-2">
@@ -146,7 +146,7 @@ export default function AluminiumDoorsPage() {
             Best when you want to stack panels aside and open almost the entire balcony wall for gatherings and evening breeze.
           </p>
           <span className="inline-block text-[11px] font-bold text-brand-accent-text bg-brand-accent px-2.5 py-0.5 rounded">
-            Est. ₹850–₹1,050 / sq.ft*
+            Est. ₹900–₹1,200 / sq.ft*
           </span>
         </Card>
       </div>

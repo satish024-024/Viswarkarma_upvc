@@ -3,52 +3,100 @@ import { ProductType, ProductSeries, ColorOption, GlassOption, MeshOption, Hardw
 export const productTypes: ProductType[] = [
   {
     id: "sliding_window",
-    name: "Sliding Window",
+    name: "uPVC Sliding Window",
     family: "upvc",
     description: "Space-saving horizontal sliding panels with interlocking brush seals.",
-    basePricePerSqFt: 500, // Based on Dhatri uPVC Sliding Window (₹500/sq.ft)
+    basePricePerSqFt: 500, // Lower-mid of ₹450–₹650 India 2026-27 estimate
     supportedSeries: ["60mm_series", "80mm_series", "88mm_series"]
   },
   {
+    id: "three_track_mesh_window",
+    name: "uPVC 3-Track Mesh Slider",
+    family: "upvc",
+    description: "2 glass shutters + 1 built-in mosquito mesh shutter on a 3-track frame.",
+    basePricePerSqFt: 620, // Lower-mid of ₹550–₹800 estimate
+    supportedSeries: ["80mm_series", "88mm_series", "112mm_series"]
+  },
+  {
     id: "casement_window",
-    name: "Casement (Openable) Window",
+    name: "uPVC Casement Window",
     family: "upvc",
     description: "Classic side-hung openable window that swings outward, offering 100% ventilation.",
-    basePricePerSqFt: 500, // Based on Dhatri uPVC Casement Window (₹500/sq.ft)
+    basePricePerSqFt: 620, // Lower-mid of ₹550–₹850 estimate
     supportedSeries: ["60mm_series", "80mm_series", "88mm_series"]
+  },
+  {
+    id: "tilt_turn_window",
+    name: "uPVC Tilt & Turn Window",
+    family: "upvc",
+    description: "Dual-action window: tilt inward for gentle airflow or turn fully open for cleaning.",
+    basePricePerSqFt: 780, // Lower-mid of ₹700–₹1,000 estimate
+    supportedSeries: ["60mm_series", "80mm_series", "88mm_series"]
+  },
+  {
+    id: "top_hung_window",
+    name: "uPVC Top-Hung / Awning",
+    family: "upvc",
+    description: "Top-hinged outward opening shutter that keeps light rain out while ventilating.",
+    basePricePerSqFt: 620, // Lower-mid of ₹550–₹800 estimate
+    supportedSeries: ["60mm_series", "80mm_series"]
+  },
+  {
+    id: "ventilator_window",
+    name: "Bathroom Ventilator / Louver",
+    family: "upvc",
+    description: "Compact moisture-proof bathroom louver window with optional exhaust fan cutout.",
+    basePricePerSqFt: 350, // Lower-mid of ₹300–₹450 estimate
+    supportedSeries: ["60mm_series"]
   },
   {
     id: "fixed_window",
     name: "Fixed Window / Partition",
     family: "upvc",
     description: "Non-operational picture window or office partition designed for maximum light.",
-    basePricePerSqFt: 300, // Based on Dhatri uPVC Office Partition (₹300/sq.ft)
+    basePricePerSqFt: 400, // Lower-mid of ₹350–₹550 estimate
     supportedSeries: ["60mm_series", "80mm_series"]
   },
   {
     id: "sliding_door",
-    name: "Sliding Patio / French Door",
+    name: "uPVC Sliding Door",
     family: "upvc",
-    description: "Wide doors sliding on heavy-duty tracks, perfect for balconies and sit-outs.",
-    basePricePerSqFt: 500, // Based on Dhatri uPVC French Door (₹500/sq.ft) & Sliding Door base
+    description: "Wide balcony doors sliding on heavy-duty reinforced tracks.",
+    basePricePerSqFt: 580, // Lower-mid of ₹500–₹900 estimate
     supportedSeries: ["80mm_series", "88mm_series", "112mm_series"]
   },
   {
     id: "openable_door",
-    name: "Casement Double Door",
+    name: "uPVC French Double Door",
     family: "upvc",
-    description: "Heavy-duty sash swing double door with multi-point lock cylinders.",
-    basePricePerSqFt: 800, // Based on Dhatri uPVC Glass Casement Double Door (₹800/sq.ft)
+    description: "Heavy-duty double-leaf swing door with multi-point lock cylinders.",
+    basePricePerSqFt: 680, // Lower-mid of ₹600–₹950 estimate
     supportedSeries: ["80mm_series", "88mm_series"]
   },
-  
-  // Aluminium equivalents (Proportionate markup for slimline structural materials)
+  {
+    id: "slide_fold_door",
+    name: "uPVC Slide & Fold (Bi-Fold)",
+    family: "upvc",
+    description: "Concertina folding glass door that stacks panels aside for a wide open wall.",
+    basePricePerSqFt: 900, // Lower-mid of ₹800–₹1,200 estimate
+    supportedSeries: ["80mm_series", "88mm_series", "112mm_series"]
+  },
+  {
+    id: "lift_slide_door",
+    name: "uPVC Lift & Slide Door",
+    family: "upvc",
+    description: "Heavy-duty lift-and-slide patio door for tall spans with airtight sealing.",
+    basePricePerSqFt: 950, // Lower-mid of ₹800–₹1,200 estimate
+    supportedSeries: ["88mm_series", "112mm_series"]
+  },
+
+  // Aluminium equivalents (India 2026-27 lower-mid estimates)
   {
     id: "alu_sliding_window",
-    name: "Aluminium Sliding Window",
+    name: "Aluminium Sliding (38mm)",
     family: "aluminium",
-    description: "Slimline architectural aluminium sliding profiles with integrated track systems.",
-    basePricePerSqFt: 550,
+    description: "Slimline 38mm architectural aluminium sliding profiles with integrated tracks.",
+    basePricePerSqFt: 520, // Lower-mid of ₹450–₹750 estimate
     supportedSeries: ["alu_50mm_series", "alu_90mm_series"]
   },
   {
@@ -56,31 +104,47 @@ export const productTypes: ProductType[] = [
     name: "Aluminium Casement Window",
     family: "aluminium",
     description: "Flush architectural casement window with friction hinges.",
-    basePricePerSqFt: 600,
+    basePricePerSqFt: 680, // Lower-mid of ₹600–₹950 estimate
     supportedSeries: ["alu_50mm_series", "alu_90mm_series"]
   },
   {
-    id: "alu_fixed_window",
-    name: "Aluminium Fixed Window",
+    id: "alu_slim_system",
+    name: "Slim Architectural System",
     family: "aluminium",
-    description: "Slim frame fixed picture window designed for modern panoramic views.",
-    basePricePerSqFt: 350,
+    description: "Minimal-sightline slim aluminium window & sliding wall system for modern homes.",
+    basePricePerSqFt: 1180, // Lower-mid of ₹1,000–₹1,800 estimate
+    supportedSeries: ["alu_90mm_series", "alu_120mm_series"]
+  },
+  {
+    id: "alu_fixed_window",
+    name: "Aluminium Fixed / Partition",
+    family: "aluminium",
+    description: "Slim frame fixed picture window or office glass partition.",
+    basePricePerSqFt: 380, // Lower-mid of ₹300–₹500 estimate
     supportedSeries: ["alu_50mm_series", "alu_90mm_series"]
   },
   {
     id: "alu_sliding_door",
-    name: "Aluminium Sliding Door",
+    name: "Aluminium Balcony Sliding Door",
     family: "aluminium",
-    description: "Premium large-pane sliding patio doors with low thresholds and structural reinforcements.",
-    basePricePerSqFt: 650,
+    description: "Large-pane sliding patio doors with low thresholds and heavy rollers.",
+    basePricePerSqFt: 750, // Lower-mid of ₹650–₹950 estimate
+    supportedSeries: ["alu_90mm_series", "alu_120mm_series"]
+  },
+  {
+    id: "alu_folding_door",
+    name: "Aluminium Folding (Bi-Fold)",
+    family: "aluminium",
+    description: "Heavy-duty folding glass door system for balconies, decks and terraces.",
+    basePricePerSqFt: 1020, // Lower-mid of ₹900–₹1,400 estimate
     supportedSeries: ["alu_90mm_series", "alu_120mm_series"]
   },
   {
     id: "alu_openable_door",
     name: "Aluminium Casement Door",
     family: "aluminium",
-    description: "Modern architectural doors with high-security locks.",
-    basePricePerSqFt: 850,
+    description: "Modern architectural swing door with high-security locks.",
+    basePricePerSqFt: 820, // Lower-mid of ₹600–₹950+ range
     supportedSeries: ["alu_50mm_series", "alu_90mm_series"]
   }
 ];
@@ -226,19 +290,19 @@ export const meshOptions: MeshOption[] = [
     id: "fiberglass",
     name: "Fiberglass Invisible Mesh",
     description: "Flexible, high-visibility dark grey mesh. Blends in and keeps out bugs.",
-    priceModifierPerSqFt: 40
+    priceModifierPerSqFt: 60 // Lower-mid of ₹40–₹90 estimate
   },
   {
     id: "ss304_mesh",
     name: "SS304 Stainless Steel Shield",
     description: "High-tensile, heavy-duty stainless steel wire mesh.",
-    priceModifierPerSqFt: 150
+    priceModifierPerSqFt: 185 // Lower-mid of ₹150–₹250 estimate
   },
   {
     id: "pleated_mesh",
     name: "Premium Pleated Mesh",
     description: "Collapsible zigzag folding mesh. Folds out of sight when open.",
-    priceModifierPerSqFt: 220
+    priceModifierPerSqFt: 220 // Lower-mid of ₹180–₹280 estimate
   }
 ];
 
