@@ -49,7 +49,7 @@ const CATEGORIES: {
     label: 'Mosquito mesh',
     image: '/images/cutout-mesh.png',
     tileBg: 'bg-brand-tile-mesh',
-    preset: { family: 'upvc', category: 'mesh', typeId: 'pleated-sliding-mesh', meshId: 'none' },
+    preset: { family: 'upvc', category: 'mesh', typeId: 'pleated-retractable-mesh', meshId: 'none' },
   },
 ];
 
@@ -76,7 +76,15 @@ const GALLERY_FEATURED_IDS = [
   'upvc-bathroom-ventilator',
   'aluminium-sliding-window',
   'aluminium-balcony-door',
-  'pleated-sliding-mesh',
+  'fixed-fiberglass-mesh',
+  'velcro-magnetic-mesh',
+  'sliding-framed-mesh',
+  'openable-hinged-mesh',
+  'pleated-retractable-mesh',
+  'roller-retractable-mesh',
+  'ss304-security-mesh-door',
+  'aluminium-mesh',
+  'polyester-pleated-mesh',
   'glass-shower-partition',
   'glass-railing',
 ];
@@ -109,13 +117,24 @@ export default function HomeConfigurator() {
   // Smooth-scroll to the configurator whenever it is explicitly opened
   useEffect(() => {
     if (!isEstimatorOpen || openRequestId === 0) return;
-    const frame = requestAnimationFrame(() => {
-      estimateSectionRef.current?.scrollIntoView({
+    let innerFrame = 0;
+    const scrollToEstimator = () => {
+      const el = estimateSectionRef.current;
+      if (!el) return;
+      el.scrollIntoView({
         behavior: 'smooth',
         block: 'start',
       });
+    };
+    const outerFrame = requestAnimationFrame(() => {
+      innerFrame = requestAnimationFrame(scrollToEstimator);
     });
-    return () => cancelAnimationFrame(frame);
+    const timer = window.setTimeout(scrollToEstimator, 180);
+    return () => {
+      cancelAnimationFrame(outerFrame);
+      cancelAnimationFrame(innerFrame);
+      window.clearTimeout(timer);
+    };
   }, [isEstimatorOpen, openRequestId]);
 
   // Lightbox keyboard handling
@@ -315,12 +334,20 @@ export default function HomeConfigurator() {
             className="scroll-mt-[84px] space-y-4 lg:space-y-6"
           >
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <div className="space-y-1">
+              <div className="space-y-1.5">
+                {activeCategory && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-primary text-brand-hero-action px-3 py-1 text-[11px] font-bold tracking-wide">
+                    <Check className="w-3.5 h-3.5 text-brand-hero-gold" strokeWidth={3} aria-hidden="true" />
+                    {activeCategory.id === 'mesh'
+                      ? 'Mosquito mesh selected — 9 styles ready below'
+                      : `${activeCategory.label} selected — choose your style below`}
+                  </span>
+                )}
                 <h2 className="font-sans font-extrabold text-brand-primary tracking-[-0.025em] leading-[1.15] text-[25px] sm:text-[29px] lg:text-[38px]">
                   Get a price estimate
                 </h2>
                 <p className="text-sm sm:text-base text-brand-muted max-w-2xl">
-                  Configure uPVC or Aluminium systems, pick series, total area (sq.ft), glass, colour and mesh, then send your estimate on WhatsApp.
+                  Configure uPVC, Aluminium or Mosquito Mesh systems, pick series, total area (sq.ft), glass, colour and mesh, then send your estimate on WhatsApp.
                 </p>
               </div>
               <div className="flex items-center gap-4">

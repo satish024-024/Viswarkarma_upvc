@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Award, ArrowRight, Phone, MessageCircle } from 'lucide-react';
 import DesktopHero from '@/components/public/DesktopHero';
 import HomeConfigurator from '@/components/public/HomeConfigurator';
+import FullHouseMeshSection from '@/components/public/FullHouseMeshSection';
 import {
   businessSettings,
   serviceVerticals,
@@ -25,6 +26,9 @@ export default function Homepage() {
 
       {/* 3. Calm secondary workshop info & full catalogue access below the fold */}
       <section className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[5%] pt-4 pb-10 lg:pb-14 space-y-12">
+        {/* Full House Mosquito Mesh Package (Doors + Windows) */}
+        <FullHouseMeshSection />
+
         {/* Since 1996 Trust Band */}
         <div className="rounded-2xl bg-brand-primary text-white overflow-hidden">
           <div className="px-6 sm:px-10 py-3.5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">

@@ -69,6 +69,7 @@ const LEGACY_TYPE_ALIASES: Record<string, string> = {
   alu_sliding_door: 'aluminium-balcony-door',
   alu_folding_door: 'aluminium-folding-door',
   alu_openable_door: 'aluminium-balcony-door',
+  'pleated-sliding-mesh': 'pleated-retractable-mesh',
 };
 
 const CATEGORY_ICONS: Record<ProductCategory, React.ComponentType<{ className?: string }>> = {
@@ -850,7 +851,7 @@ export default function Configurator({
                           })}
                         </div>
                         <p className="mt-3 text-[11px] text-brand-muted">
-                          *All 29 catalogue designs shown with lower-mid Rajahmundry estimate rates. Final written quote after free site measurement.
+                          *All 37 catalogue designs (incl. 9 mosquito mesh types) shown with lower-mid India 2026 estimate rates. Final written quote after free site measurement.
                         </p>
                       </div>
                     </div>
@@ -1107,7 +1108,7 @@ export default function Configurator({
                         </label>
                         {isMeshDesign ? (
                           <div className="rounded-xl border border-brand-hero-gold/60 bg-brand-ivory/70 px-4 py-3 text-xs font-semibold text-brand-primary">
-                            Mosquito mesh is already included in your selected design ({selectedTypeObj.name}). Final mesh media (fiberglass ₹40–₹90, SS304 ₹150–₹250, pleated ₹180–₹280/sq.ft*) is confirmed on site survey.
+                            Mosquito mesh is already included in your selected design ({selectedTypeObj.name} · {selectedTypeObj.priceRangeLabel}). Fiberglass, aluminium, polyester, and SS304 material grades are confirmed during free site measurement.
                           </div>
                         ) : (
                         <div className="relative">
