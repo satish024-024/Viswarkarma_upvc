@@ -99,20 +99,61 @@ export function getAnimationLabel(kind: WindowAnimationKind): string {
   }
 }
 
+export function getDirectionDescription(kind: WindowAnimationKind): string {
+  switch (kind) {
+    case 'casement-single':
+      return 'Swings outward on left hinges';
+    case 'casement-double':
+      return 'Both sashes swing outward from center';
+    case 'french':
+      return 'Tall double doors swing wide outward';
+    case 'awning':
+      return 'Hinged at top, tilts outward from bottom';
+    case 'hopper':
+      return 'Hinged at bottom, tilts inward from top';
+    case 'tilt-turn':
+      return 'Tilts inward for ventilation or swings wide';
+    case 'sliding-2':
+      return 'Right panel slides left across fixed pane';
+    case 'sliding-3':
+      return 'Center & right panels slide horizontally on track';
+    case 'sliding-4':
+      return 'Center two panels part outward to sides';
+    case 'sliding-5':
+      return 'Inner sashes glide sideways along multi-track';
+    case 'sliding-6':
+      return 'Wide center panels slide apart for max opening';
+    case 'double-hung':
+      return 'Bottom sash glides up while top glides down';
+    case 'fixed':
+      return 'Non-opening fixed architectural glass pane';
+    case 'closed':
+      return 'Custom architectural frame profile';
+  }
+}
+
+export type WindowDiagramSize = 'compact' | 'medium' | 'large';
+
 interface WindowSashDiagramProps {
   typeId: string;
   open: boolean;
+  /** Optional continuous open progress 0 (closed) to 1 (fully open). Overrides `open`. */
+  progress?: number;
+  /** Disables CSS transition so rAF / slider scrubbing stays crisp with zero lag. */
+  isScrubbing?: boolean;
   frameColor?: string;
   compact?: boolean;
+  size?: WindowDiagramSize;
   showMeshOverlay?: boolean;
+  showArrows?: boolean;
   className?: string;
 }
 
 const glassFill =
-  'linear-gradient(135deg, rgba(219,234,254,0.88) 0%, rgba(239,246,255,0.95) 45%, rgba(191,219,254,0.72) 100%)';
+  'linear-gradient(135deg, rgba(219,234,254,0.72) 0%, rgba(240,249,255,0.82) 44%, rgba(186,230,253,0.58) 100%)';
 
 const handleBase =
-  'absolute rounded-full bg-slate-600/90 shadow-xs pointer-events-none';
+  'absolute rounded-full bg-slate-700 shadow-xs pointer-events-none';
 
 function getFrameStyle(frameColor: string) {
   const isLight =
@@ -120,25 +161,286 @@ function getFrameStyle(frameColor: string) {
     frameColor.toLowerCase() === '#f8fafc';
   return {
     backgroundColor: frameColor,
-    borderColor: isLight ? '#94a3b8' : '#1e293b',
+    borderColor: isLight ? '#64748b' : '#0f172a',
   };
+}
+
+/** Sky + sun + clouds + garden greenery revealed behind an open window */
+function OpeningScenery({ isCompact }: { isCompact: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 240 180"
+      preserveAspectRatio="xMidYMid slice"
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#0284c7" />
+          <stop offset="48%" stopColor="#38bdf8" />
+          <stop offset="72%" stopColor="#bae6fd" />
+          <stop offset="100%" stopColor="#fef9c3" />
+        </linearGradient>
+        <linearGradient id="hillGradFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#34d399" />
+          <stop offset="100%" stopColor="#059669" />
+        </linearGradient>
+        <linearGradient id="gardenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#4ade80" />
+          <stop offset="55%" stopColor="#16a34a" />
+          <stop offset="100%" stopColor="#14532d" />
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#fef08a" stopOpacity="1" />
+          <stop offset="45%" stopColor="#fde047" stopOpacity="0.8" />
+          <stop offset="100%" stopColor="#fef08a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      {/* Sky */}
+      <rect width="240" height="180" fill="url(#skyGrad)" />
+
+      {/* Sun */}
+      <circle cx="186" cy="42" r="34" fill="url(#sunGlow)" />
+      <circle cx="186" cy="42" r="14" fill="#fef08a" opacity="0.95" />
+
+      {/* Soft clouds */}
+      {!isCompact && (
+        <g fill="#ffffff" opacity="0.88">
+          <ellipse cx="58" cy="46" rx="22" ry="9" />
+          <ellipse cx="72" cy="40" rx="16" ry="10" />
+          <ellipse cx="44" cy="48" rx="14" ry="7" />
+          <ellipse cx="140" cy="64" rx="18" ry="6.5" opacity="0.72" />
+          <ellipse cx="152" cy="59" rx="12" ry="7.5" opacity="0.72" />
+        </g>
+      )}
+
+      {/* Distant rolling hills */}
+      <path
+        d="M0 124 Q55 96 115 118 T240 108 L240 180 L0 180 Z"
+        fill="url(#hillGradFar)"
+      />
+
+      {/* Garden foliage bushes & trees */}
+      <g fill="#15803d" opacity="0.92">
+        <circle cx="28" cy="126" r="22" />
+        <circle cx="54" cy="132" r="17" />
+        <circle cx="208" cy="122" r="25" />
+        <circle cx="182" cy="132" r="16" />
+      </g>
+      {!isCompact && (
+        <g fill="#22c55e" opacity="0.75">
+          <circle cx="24" cy="120" r="11" />
+          <circle cx="204" cy="116" r="13" />
+          <circle cx="52" cy="128" r="9" />
+        </g>
+      )}
+
+      {/* Foreground garden lawn */}
+      <path
+        d="M0 138 Q120 128 240 140 L240 180 L0 180 Z"
+        fill="url(#gardenGrad)"
+      />
+
+      {/* Tiny garden flowers */}
+      {!isCompact && (
+        <g>
+          <circle cx="76" cy="156" r="2.2" fill="#fef08a" />
+          <circle cx="92" cy="162" r="2" fill="#ffffff" />
+          <circle cx="148" cy="158" r="2.3" fill="#fde047" />
+          <circle cx="164" cy="153" r="1.9" fill="#fbcfe8" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/** High-contrast direction arrows showing how each window sash moves */
+function DirectionArrows({
+  kind,
+  size,
+  progress,
+}: {
+  kind: WindowAnimationKind;
+  size: WindowDiagramSize;
+  progress: number;
+}) {
+  if (kind === 'fixed' || kind === 'closed' || size === 'compact') return null;
+
+  const isLarge = size === 'large';
+  const strokeW = isLarge ? 3.5 : 4.5;
+  const opacity = 0.88 - progress * 0.2;
+
+  return (
+    <div
+      className="pointer-events-none absolute inset-0 z-40"
+      style={{ opacity }}
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 200 140"
+        className="w-full h-full overflow-visible window-arrow-pulse drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]"
+        fill="none"
+      >
+        <defs>
+          <marker
+            id={`arrowHead-${size}`}
+            markerWidth="7"
+            markerHeight="7"
+            refX="5"
+            refY="3.5"
+            orient="auto"
+          >
+            <polygon points="0 0, 7 3.5, 0 7" fill="#0b2541" />
+          </marker>
+        </defs>
+
+        <g stroke="#0b2541" strokeWidth={strokeW} strokeLinecap="round" strokeLinejoin="round">
+          {kind === 'casement-single' && (
+            <path
+              d="M 164 70 Q 130 22 72 48"
+              strokeDasharray="6 4"
+              markerEnd={`url(#arrowHead-${size})`}
+            />
+          )}
+
+          {(kind === 'casement-double' || kind === 'french') && (
+            <>
+              <path
+                d="M 92 70 Q 64 26 28 48"
+                strokeDasharray="5 4"
+                markerEnd={`url(#arrowHead-${size})`}
+              />
+              <path
+                d="M 108 70 Q 136 26 172 48"
+                strokeDasharray="5 4"
+                markerEnd={`url(#arrowHead-${size})`}
+              />
+            </>
+          )}
+
+          {kind === 'awning' && (
+            <>
+              <line
+                x1="100"
+                y1="62"
+                x2="100"
+                y2="122"
+                markerEnd={`url(#arrowHead-${size})`}
+              />
+              <line x1="68" y1="88" x2="68" y2="118" strokeDasharray="4 4" markerEnd={`url(#arrowHead-${size})`} />
+              <line x1="132" y1="88" x2="132" y2="118" strokeDasharray="4 4" markerEnd={`url(#arrowHead-${size})`} />
+            </>
+          )}
+
+          {(kind === 'hopper' || kind === 'tilt-turn') && (
+            <>
+              <line
+                x1="100"
+                y1="76"
+                x2="100"
+                y2="20"
+                markerEnd={`url(#arrowHead-${size})`}
+              />
+              {kind === 'tilt-turn' && (
+                <path
+                  d="M 152 72 Q 134 94 114 94"
+                  strokeDasharray="4 3"
+                  markerEnd={`url(#arrowHead-${size})`}
+                />
+              )}
+            </>
+          )}
+
+          {(kind === 'sliding-2' || kind === 'sliding-3') && (
+            <line
+              x1="166"
+              y1="70"
+              x2="96"
+              y2="70"
+              markerEnd={`url(#arrowHead-${size})`}
+            />
+          )}
+
+          {(kind === 'sliding-4' || kind === 'sliding-5' || kind === 'sliding-6') && (
+            <>
+              <line
+                x1="92"
+                y1="70"
+                x2="38"
+                y2="70"
+                markerEnd={`url(#arrowHead-${size})`}
+              />
+              <line
+                x1="108"
+                y1="70"
+                x2="162"
+                y2="70"
+                markerEnd={`url(#arrowHead-${size})`}
+              />
+            </>
+          )}
+
+          {kind === 'double-hung' && (
+            <>
+              <line
+                x1="72"
+                y1="30"
+                x2="72"
+                y2="74"
+                markerEnd={`url(#arrowHead-${size})`}
+              />
+              <line
+                x1="128"
+                y1="110"
+                x2="128"
+                y2="66"
+                markerEnd={`url(#arrowHead-${size})`}
+              />
+            </>
+          )}
+        </g>
+      </svg>
+    </div>
+  );
 }
 
 export function WindowSashDiagram({
   typeId,
   open,
+  progress,
+  isScrubbing = false,
   frameColor = '#ffffff',
   compact = false,
+  size,
   showMeshOverlay = false,
+  showArrows,
   className,
 }: WindowSashDiagramProps) {
+  const resolvedSize: WindowDiagramSize = size ?? (compact ? 'compact' : 'medium');
+  const isCompact = resolvedSize === 'compact';
+  const isLarge = resolvedSize === 'large';
+  const shouldShowArrows = showArrows ?? !isCompact;
+
   const kind = getWindowAnimationKind(typeId);
+  const canAnimate = kind !== 'fixed' && kind !== 'closed';
+  const p = canAnimate
+    ? progress !== undefined
+      ? Math.max(0, Math.min(1, progress))
+      : open
+        ? 1
+        : 0
+    : 0;
+
+  const sashClass = isScrubbing ? 'window-sash-scrub' : 'window-sash';
+
   const frameStyle = getFrameStyle(frameColor);
   const isLightFrame =
     frameColor.toLowerCase() === '#ffffff' ||
     frameColor.toLowerCase() === '#f8fafc';
-  const sashBorder = isLightFrame ? '#cbd5e1' : 'rgba(15,23,42,0.45)';
-  const outerPad = compact ? 'p-[4px]' : 'p-[8px]';
+  const sashBorder = isLightFrame ? '#94a3b8' : 'rgba(15,23,42,0.6)';
+  const outerPad = isCompact ? 'p-[4px]' : isLarge ? 'p-[12px]' : 'p-[5px]';
+
   const isTall =
     kind === 'french' ||
     typeId.includes('door') ||
@@ -163,27 +465,45 @@ export function WindowSashDiagram({
               ? 6
               : 0;
 
+  const sizeClasses = isCompact
+    ? isTall
+      ? 'w-[44px] h-[56px]'
+      : 'w-[58px] h-[44px]'
+    : isLarge
+      ? isTall
+        ? 'w-[220px] sm:w-[250px] h-[250px] sm:h-[268px]'
+        : 'w-[290px] sm:w-[370px] h-[205px] sm:h-[240px]'
+      : isTall
+        ? 'w-[72px] h-[88px]'
+        : 'w-[98px] h-[72px]';
+
+  const perspectivePx = isCompact ? '320px' : isLarge ? '860px' : '520px';
+
   return (
     <div
-      className={cn(
-        'relative select-none',
-        compact
-          ? isTall
-            ? 'w-[42px] h-[54px]'
-            : 'w-[56px] h-[44px]'
-          : isTall
-            ? 'w-[144px] h-[196px]'
-            : 'w-[208px] h-[156px]',
-        className
-      )}
-      style={{ perspective: compact ? '260px' : '640px' }}
+      className={cn('relative select-none', sizeClasses, className)}
+      style={{ perspective: perspectivePx }}
       data-animation-kind={kind}
-      data-animation-open={open ? 'true' : 'false'}
+      data-animation-open={p > 0.05 ? 'true' : 'false'}
+      data-animation-progress={Math.round(p * 100)}
     >
+      {/* Subtle 3D cast shadow on wall beneath window */}
+      {isLarge && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-3 left-3 right-3 h-5 rounded-full blur-md transition-opacity duration-300"
+          style={{
+            background: 'rgba(15, 23, 42, 0.24)',
+            opacity: 0.45 + p * 0.35,
+          }}
+        />
+      )}
+
       {/* Outer Frame */}
       <div
         className={cn(
-          'relative w-full h-full border-2 shadow-sm overflow-visible transition-colors duration-300',
+          'relative w-full h-full overflow-visible transition-colors duration-300',
+          isLarge ? 'border-[3px] shadow-xl' : 'border-2 shadow-md',
           outerPad,
           isRound
             ? 'rounded-full'
@@ -191,11 +511,18 @@ export function WindowSashDiagram({
               ? 'rounded-t-full rounded-b-sm'
               : isArchTop
                 ? 'rounded-t-[999px] rounded-b-sm'
-                : 'rounded-sm'
+                : isLarge
+                  ? 'rounded-md'
+                  : 'rounded-sm'
         )}
-        style={frameStyle}
+        style={{
+          ...frameStyle,
+          boxShadow: isLarge
+            ? `0 ${8 + p * 12}px ${24 + p * 14}px rgba(11,37,65,${0.18 + p * 0.14}), inset 0 2px 6px rgba(255,255,255,0.4)`
+            : undefined,
+        }}
       >
-        {/* Interior Reveal / Dark Opening */}
+        {/* Interior Reveal / Sky & Garden Opening */}
         <div
           className={cn(
             'relative w-full h-full overflow-visible',
@@ -208,38 +535,72 @@ export function WindowSashDiagram({
                   : 'rounded-[2px]'
           )}
           style={{
-            background:
-              open && kind !== 'fixed' && kind !== 'closed'
-                ? 'linear-gradient(180deg, #0f172a 0%, #1e293b 55%, #334155 100%)'
-                : '#dbeafe',
+            background: '#dbeafe',
             boxShadow:
-              open && kind !== 'fixed' && kind !== 'closed'
-                ? 'inset 0 4px 14px rgba(2,6,23,0.45)'
-                : 'inset 0 1px 4px rgba(15,23,42,0.12)',
+              p > 0.02
+                ? `inset 0 ${4 + p * 8}px ${10 + p * 18}px rgba(2,6,23,${0.25 + p * 0.3})`
+                : 'inset 0 1px 4px rgba(15,23,42,0.16)',
             transformStyle: 'preserve-3d',
           }}
         >
+          {/* Clipped background scenery visible through the opening */}
+          <div
+            className={cn(
+              'absolute inset-0 overflow-hidden',
+              isRound
+                ? 'rounded-full'
+                : isLunette
+                  ? 'rounded-t-full rounded-b-[2px]'
+                  : isArchTop
+                    ? 'rounded-t-[999px] rounded-b-[2px]'
+                    : 'rounded-[2px]'
+            )}
+          >
+            <OpeningScenery isCompact={isCompact} />
+            {/* Inner reveal shadow rim so depth pops */}
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                boxShadow: canAnimate
+                  ? `inset 0 ${3 + p * 10}px ${8 + p * 18}px rgba(15,23,42,${0.16 + p * 0.36})`
+                  : 'inset 0 1px 4px rgba(15,23,42,0.12)',
+              }}
+            />
+          </div>
+
           {/* Single Casement */}
           {kind === 'casement-single' && (
             <div
-              className="window-sash absolute inset-0 border-2 rounded-[2px] flex items-center justify-end"
+              className={cn(
+                sashClass,
+                'absolute inset-0 z-20 border-2 rounded-[2px] flex items-center justify-end'
+              )}
               style={{
                 borderColor: sashBorder,
                 background: frameColor,
-                padding: compact ? '2px' : '4px',
+                padding: isCompact ? '2px' : isLarge ? '8px' : '3px',
                 transformOrigin: 'left center',
-                transform: open ? 'rotateY(-58deg)' : 'rotateY(0deg)',
-                boxShadow: open ? '8px 4px 18px rgba(15,23,42,0.35)' : 'none',
+                transform: `rotateY(${-68 * p}deg)`,
+                boxShadow:
+                  p > 0.02
+                    ? `${Math.round(4 + 14 * p)}px ${Math.round(4 + 10 * p)}px ${Math.round(
+                        10 + 22 * p
+                      )}px rgba(15,23,42,${0.18 + 0.32 * p})`
+                    : 'none',
               }}
             >
               <div
-                className="w-full h-full rounded-[1px] border border-sky-300/60"
+                className="w-full h-full rounded-[1px] border border-sky-300/80"
                 style={{ background: glassFill }}
               />
               <span
                 className={cn(
                   handleBase,
-                  compact ? 'right-[3px] w-[2px] h-[9px]' : 'right-[5px] w-[4px] h-[20px]'
+                  isCompact
+                    ? 'right-[3px] w-[2px] h-[9px]'
+                    : isLarge
+                      ? 'right-[9px] w-[6px] h-[34px]'
+                      : 'right-[4px] w-[3px] h-[14px]'
                 )}
               />
             </div>
@@ -248,32 +609,35 @@ export function WindowSashDiagram({
           {/* Double Casement & French Door Window */}
           {(kind === 'casement-double' || kind === 'french') && (
             <div
-              className="relative w-full h-full grid grid-cols-2 gap-[2px]"
+              className="relative z-20 w-full h-full grid grid-cols-2 gap-[2px]"
               style={{ transformStyle: 'preserve-3d' }}
             >
               {/* Left Sash */}
               <div
-                className="window-sash relative w-full h-full border-2 rounded-[1px]"
+                className={cn(sashClass, 'relative w-full h-full border-2 rounded-[2px]')}
                 style={{
                   borderColor: sashBorder,
                   background: frameColor,
-                  padding: compact ? '1.5px' : '4px',
+                  padding: isCompact ? '1.5px' : isLarge ? '7px' : '3px',
                   transformOrigin: 'left center',
-                  transform: open
-                    ? `rotateY(${kind === 'french' ? '-56deg' : '-50deg'})`
-                    : 'rotateY(0deg)',
-                  boxShadow: open ? '6px 4px 14px rgba(15,23,42,0.32)' : 'none',
+                  transform: `rotateY(${-(kind === 'french' ? 68 : 62) * p}deg)`,
+                  boxShadow:
+                    p > 0.02
+                      ? `${Math.round(4 + 12 * p)}px ${Math.round(4 + 8 * p)}px ${Math.round(
+                          8 + 18 * p
+                        )}px rgba(15,23,42,${0.18 + 0.3 * p})`
+                      : 'none',
                 }}
               >
                 <div
-                  className="w-full h-full border border-sky-300/60 flex flex-col justify-evenly"
+                  className="w-full h-full border border-sky-300/80 flex flex-col justify-evenly"
                   style={{ background: glassFill }}
                 >
                   {kind === 'french' && (
                     <>
-                      <span className="block w-full h-[1.5px] bg-white/80" />
-                      <span className="block w-full h-[1.5px] bg-white/80" />
-                      {!compact && <span className="block w-full h-[1.5px] bg-white/80" />}
+                      <span className="block w-full h-[2px] bg-white/90" />
+                      <span className="block w-full h-[2px] bg-white/90" />
+                      {!isCompact && <span className="block w-full h-[2px] bg-white/90" />}
                     </>
                   )}
                 </div>
@@ -281,34 +645,41 @@ export function WindowSashDiagram({
                   className={cn(
                     handleBase,
                     'top-1/2 -translate-y-1/2',
-                    compact ? 'right-[2px] w-[2px] h-[8px]' : 'right-[4px] w-[3px] h-[18px]'
+                    isCompact
+                      ? 'right-[2px] w-[2px] h-[8px]'
+                      : isLarge
+                        ? 'right-[8px] w-[5px] h-[28px]'
+                        : 'right-[3px] w-[3px] h-[12px]'
                   )}
                 />
               </div>
 
               {/* Right Sash */}
               <div
-                className="window-sash relative w-full h-full border-2 rounded-[1px]"
+                className={cn(sashClass, 'relative w-full h-full border-2 rounded-[2px]')}
                 style={{
                   borderColor: sashBorder,
                   background: frameColor,
-                  padding: compact ? '1.5px' : '4px',
+                  padding: isCompact ? '1.5px' : isLarge ? '7px' : '3px',
                   transformOrigin: 'right center',
-                  transform: open
-                    ? `rotateY(${kind === 'french' ? '56deg' : '50deg'})`
-                    : 'rotateY(0deg)',
-                  boxShadow: open ? '-6px 4px 14px rgba(15,23,42,0.32)' : 'none',
+                  transform: `rotateY(${(kind === 'french' ? 68 : 62) * p}deg)`,
+                  boxShadow:
+                    p > 0.02
+                      ? `-${Math.round(4 + 12 * p)}px ${Math.round(4 + 8 * p)}px ${Math.round(
+                          8 + 18 * p
+                        )}px rgba(15,23,42,${0.18 + 0.3 * p})`
+                      : 'none',
                 }}
               >
                 <div
-                  className="w-full h-full border border-sky-300/60 flex flex-col justify-evenly"
+                  className="w-full h-full border border-sky-300/80 flex flex-col justify-evenly"
                   style={{ background: glassFill }}
                 >
                   {kind === 'french' && (
                     <>
-                      <span className="block w-full h-[1.5px] bg-white/80" />
-                      <span className="block w-full h-[1.5px] bg-white/80" />
-                      {!compact && <span className="block w-full h-[1.5px] bg-white/80" />}
+                      <span className="block w-full h-[2px] bg-white/90" />
+                      <span className="block w-full h-[2px] bg-white/90" />
+                      {!isCompact && <span className="block w-full h-[2px] bg-white/90" />}
                     </>
                   )}
                 </div>
@@ -316,7 +687,11 @@ export function WindowSashDiagram({
                   className={cn(
                     handleBase,
                     'top-1/2 -translate-y-1/2',
-                    compact ? 'left-[2px] w-[2px] h-[8px]' : 'left-[4px] w-[3px] h-[18px]'
+                    isCompact
+                      ? 'left-[2px] w-[2px] h-[8px]'
+                      : isLarge
+                        ? 'left-[8px] w-[5px] h-[28px]'
+                        : 'left-[3px] w-[3px] h-[12px]'
                   )}
                 />
               </div>
@@ -326,25 +701,34 @@ export function WindowSashDiagram({
           {/* Awning (top-hinged tilt out) */}
           {kind === 'awning' && (
             <div
-              className="window-sash absolute inset-0 border-2 rounded-[2px]"
+              className={cn(sashClass, 'absolute inset-0 z-20 border-2 rounded-[2px]')}
               style={{
                 borderColor: sashBorder,
                 background: frameColor,
-                padding: compact ? '2px' : '4px',
+                padding: isCompact ? '2px' : isLarge ? '8px' : '3px',
                 transformOrigin: 'center top',
-                transform: open ? 'rotateX(-38deg)' : 'rotateX(0deg)',
-                boxShadow: open ? '0 10px 18px rgba(15,23,42,0.35)' : 'none',
+                transform: `rotateX(${-48 * p}deg)`,
+                boxShadow:
+                  p > 0.02
+                    ? `0 ${Math.round(6 + 18 * p)}px ${Math.round(12 + 24 * p)}px rgba(15,23,42,${
+                        0.2 + 0.3 * p
+                      })`
+                    : 'none',
               }}
             >
               <div
-                className="w-full h-full rounded-[1px] border border-sky-300/60"
+                className="w-full h-full rounded-[1px] border border-sky-300/80"
                 style={{ background: glassFill }}
               />
               <span
                 className={cn(
                   handleBase,
                   'left-1/2 -translate-x-1/2',
-                  compact ? 'bottom-[2px] w-[9px] h-[2px]' : 'bottom-[4px] w-[20px] h-[3.5px]'
+                  isCompact
+                    ? 'bottom-[2px] w-[9px] h-[2px]'
+                    : isLarge
+                      ? 'bottom-[8px] w-[34px] h-[5px]'
+                      : 'bottom-[3px] w-[14px] h-[3px]'
                 )}
               />
             </div>
@@ -353,33 +737,42 @@ export function WindowSashDiagram({
           {/* Hopper & Tilt-Turn (bottom-hinged tilt in) */}
           {(kind === 'hopper' || kind === 'tilt-turn') && (
             <div
-              className="window-sash absolute inset-0 border-2 rounded-[2px]"
+              className={cn(sashClass, 'absolute inset-0 z-20 border-2 rounded-[2px]')}
               style={{
                 borderColor: sashBorder,
                 background: frameColor,
-                padding: compact ? '2px' : '4px',
+                padding: isCompact ? '2px' : isLarge ? '8px' : '3px',
                 transformOrigin: 'center bottom',
-                transform: open
-                  ? `rotateX(${kind === 'hopper' ? '38deg' : '30deg'})`
-                  : 'rotateX(0deg)',
-                boxShadow: open ? '0 -8px 18px rgba(15,23,42,0.32)' : 'none',
+                transform: `rotateX(${(kind === 'hopper' ? 48 : 40) * p}deg)`,
+                boxShadow:
+                  p > 0.02
+                    ? `0 -${Math.round(5 + 14 * p)}px ${Math.round(10 + 22 * p)}px rgba(15,23,42,${
+                        0.18 + 0.3 * p
+                      })`
+                    : 'none',
               }}
             >
               <div
-                className="w-full h-full rounded-[1px] border border-sky-300/60"
+                className="w-full h-full rounded-[1px] border border-sky-300/80"
                 style={{ background: glassFill }}
               />
               <span
                 className={cn(
                   handleBase,
-                  kind === 'tilt-turn' ? 'top-1/2 -translate-y-1/2' : 'left-1/2 -translate-x-1/2',
                   kind === 'tilt-turn'
-                    ? compact
+                    ? 'top-1/2 -translate-y-1/2'
+                    : 'left-1/2 -translate-x-1/2',
+                  kind === 'tilt-turn'
+                    ? isCompact
                       ? 'right-[2px] w-[2px] h-[8px]'
-                      : 'right-[4px] w-[3.5px] h-[18px]'
-                    : compact
+                      : isLarge
+                        ? 'right-[8px] w-[6px] h-[32px]'
+                        : 'right-[3px] w-[3px] h-[12px]'
+                    : isCompact
                       ? 'top-[2px] w-[9px] h-[2px]'
-                      : 'top-[4px] w-[20px] h-[3.5px]'
+                      : isLarge
+                        ? 'top-[8px] w-[34px] h-[5px]'
+                        : 'top-[3px] w-[14px] h-[3px]'
                 )}
               />
             </div>
@@ -387,52 +780,59 @@ export function WindowSashDiagram({
 
           {/* Sliding 2 / 3 / 4 / 5 / 6 Panels (translateX) */}
           {slidingCount > 0 && (
-            <div className="relative w-full h-full overflow-hidden rounded-[2px]">
+            <div className="relative z-20 w-full h-full overflow-hidden rounded-[2px]">
               {Array.from({ length: slidingCount }).map((_, idx) => {
                 const widthPct = 100 / slidingCount;
                 const leftPct = idx * widthPct;
-                let tx = '0%';
-                if (open) {
-                  if (slidingCount === 2 && idx === 1) tx = '-62%';
-                  if (slidingCount === 3 && idx === 1) tx = '-68%';
-                  if (slidingCount === 3 && idx === 2) tx = '-32%';
-                  if (slidingCount === 4 && idx === 1) tx = '-72%';
-                  if (slidingCount === 4 && idx === 2) tx = '72%';
-                  if (slidingCount === 5 && (idx === 1 || idx === 3)) tx = idx === 1 ? '-64%' : '64%';
-                  if (slidingCount === 6 && idx === 2) tx = '-76%';
-                  if (slidingCount === 6 && idx === 3) tx = '76%';
-                }
-                const isMoving = tx !== '0%';
+                let maxTx = 0;
+                if (slidingCount === 2 && idx === 1) maxTx = -72;
+                if (slidingCount === 3 && idx === 1) maxTx = -74;
+                if (slidingCount === 3 && idx === 2) maxTx = -38;
+                if (slidingCount === 4 && idx === 1) maxTx = -78;
+                if (slidingCount === 4 && idx === 2) maxTx = 78;
+                if (slidingCount === 5 && (idx === 1 || idx === 3))
+                  maxTx = idx === 1 ? -70 : 70;
+                if (slidingCount === 6 && idx === 2) maxTx = -80;
+                if (slidingCount === 6 && idx === 3) maxTx = 80;
+
+                const txPct = maxTx * p;
+                const isMoving = maxTx !== 0;
+
                 return (
                   <div
                     key={idx}
-                    className="window-sash absolute top-0 bottom-0 border rounded-[1px]"
+                    className={cn(sashClass, 'absolute top-0 bottom-0 border-2 rounded-[1px]')}
                     style={{
                       left: `${leftPct}%`,
                       width: `${widthPct}%`,
                       borderColor: sashBorder,
                       background: frameColor,
-                      padding: compact ? '1.5px' : '3px',
+                      padding: isCompact ? '1.5px' : isLarge ? '6px' : '2.5px',
                       zIndex: isMoving ? 20 + idx : 5 + idx,
-                      transform: `translateX(${tx})`,
+                      transform: `translateX(${txPct}%)`,
                       boxShadow:
-                        open && isMoving
-                          ? '0 4px 12px rgba(15,23,42,0.28)'
+                        isMoving && p > 0.02
+                          ? `0 6px ${Math.round(10 + 14 * p)}px rgba(15,23,42,${
+                              0.18 + 0.25 * p
+                            })`
                           : 'none',
                     }}
                   >
                     <div
-                      className="w-full h-full border border-sky-300/60"
+                      className="w-full h-full border border-sky-300/80"
                       style={{ background: glassFill }}
                     />
-                    {idx === 1 || (slidingCount >= 4 && idx === Math.floor(slidingCount / 2)) ? (
+                    {idx === 1 ||
+                    (slidingCount >= 4 && idx === Math.floor(slidingCount / 2)) ? (
                       <span
                         className={cn(
                           handleBase,
                           'top-1/2 -translate-y-1/2',
-                          compact
+                          isCompact
                             ? 'left-[1.5px] w-[1.5px] h-[7px]'
-                            : 'left-[3px] w-[2.5px] h-[15px]'
+                            : isLarge
+                              ? 'left-[6px] w-[4px] h-[26px]'
+                              : 'left-[2px] w-[2.5px] h-[11px]'
                         )}
                       />
                     ) : null}
@@ -444,44 +844,59 @@ export function WindowSashDiagram({
 
           {/* Double-Hung (vertical translateY) */}
           {kind === 'double-hung' && (
-            <div className="relative w-full h-full overflow-hidden rounded-[2px]">
+            <div className="relative z-20 w-full h-full overflow-hidden rounded-[2px]">
               {/* Top sash */}
               <div
-                className="window-sash absolute left-0 right-0 top-0 h-[52%] border-2 rounded-[1px]"
+                className={cn(
+                  sashClass,
+                  'absolute left-0 right-0 top-0 h-[52%] border-2 rounded-[1px]'
+                )}
                 style={{
                   borderColor: sashBorder,
                   background: frameColor,
-                  padding: compact ? '1.5px' : '3px',
+                  padding: isCompact ? '1.5px' : isLarge ? '6px' : '2.5px',
                   zIndex: 10,
-                  transform: open ? 'translateY(30%)' : 'translateY(0%)',
+                  transform: `translateY(${36 * p}%)`,
                 }}
               >
                 <div
-                  className="w-full h-full border border-sky-300/60"
+                  className="w-full h-full border border-sky-300/80"
                   style={{ background: glassFill }}
                 />
               </div>
               {/* Bottom sash */}
               <div
-                className="window-sash absolute left-0 right-0 bottom-0 h-[52%] border-2 rounded-[1px]"
+                className={cn(
+                  sashClass,
+                  'absolute left-0 right-0 bottom-0 h-[52%] border-2 rounded-[1px]'
+                )}
                 style={{
                   borderColor: sashBorder,
                   background: frameColor,
-                  padding: compact ? '1.5px' : '3px',
+                  padding: isCompact ? '1.5px' : isLarge ? '6px' : '2.5px',
                   zIndex: 20,
-                  transform: open ? 'translateY(-44%)' : 'translateY(0%)',
-                  boxShadow: open ? '0 -4px 12px rgba(15,23,42,0.28)' : 'none',
+                  transform: `translateY(${-52 * p}%)`,
+                  boxShadow:
+                    p > 0.02
+                      ? `0 -6px ${Math.round(10 + 14 * p)}px rgba(15,23,42,${
+                          0.18 + 0.25 * p
+                        })`
+                      : 'none',
                 }}
               >
                 <div
-                  className="w-full h-full border border-sky-300/60"
+                  className="w-full h-full border border-sky-300/80"
                   style={{ background: glassFill }}
                 />
                 <span
                   className={cn(
                     handleBase,
                     'left-1/2 -translate-x-1/2',
-                    compact ? 'top-[2px] w-[8px] h-[1.5px]' : 'top-[4px] w-[18px] h-[2.5px]'
+                    isCompact
+                      ? 'top-[2px] w-[8px] h-[1.5px]'
+                      : isLarge
+                        ? 'top-[6px] w-[28px] h-[4px]'
+                        : 'top-[3px] w-[12px] h-[2px]'
                   )}
                 />
               </div>
@@ -492,7 +907,7 @@ export function WindowSashDiagram({
           {(kind === 'fixed' || kind === 'closed') && (
             <div
               className={cn(
-                'relative w-full h-full border overflow-hidden',
+                'relative z-20 w-full h-full border overflow-hidden',
                 isRound
                   ? 'rounded-full'
                   : isLunette
@@ -506,18 +921,31 @@ export function WindowSashDiagram({
                 background: glassFill,
               }}
             >
-              {/* Special architectural mullions */}
-              {typeId === 'upvc-bay-window' || typeId === 'upvc-bow-window' || typeId === 'upvc-oriel-window' ? (
-                <div className="w-full h-full grid grid-cols-3 divide-x-2" style={{ borderColor: frameColor }}>
-                  <div className="bg-sky-100/40" />
-                  <div className="bg-white/30" />
-                  <div className="bg-sky-100/40" />
+              {typeId === 'upvc-bay-window' ||
+              typeId === 'upvc-bow-window' ||
+              typeId === 'upvc-oriel-window' ? (
+                <div
+                  className="w-full h-full grid grid-cols-3 divide-x-2"
+                  style={{ borderColor: frameColor }}
+                >
+                  <div className="bg-sky-100/35" />
+                  <div className="bg-white/25" />
+                  <div className="bg-sky-100/35" />
                 </div>
               ) : typeId === 'upvc-palladian-window' ? (
-                <div className="w-full h-full grid grid-cols-4 divide-x-2" style={{ borderColor: frameColor }}>
-                  <div className="mt-[30%] bg-sky-100/50 border-t-2" style={{ borderColor: frameColor }} />
-                  <div className="col-span-2 bg-white/30" />
-                  <div className="mt-[30%] bg-sky-100/50 border-t-2" style={{ borderColor: frameColor }} />
+                <div
+                  className="w-full h-full grid grid-cols-4 divide-x-2"
+                  style={{ borderColor: frameColor }}
+                >
+                  <div
+                    className="mt-[30%] bg-sky-100/45 border-t-2"
+                    style={{ borderColor: frameColor }}
+                  />
+                  <div className="col-span-2 bg-white/25" />
+                  <div
+                    className="mt-[30%] bg-sky-100/45 border-t-2"
+                    style={{ borderColor: frameColor }}
+                  />
                 </div>
               ) : isLunette ? (
                 <svg viewBox="0 0 100 60" className="w-full h-full" aria-hidden="true">
@@ -533,19 +961,22 @@ export function WindowSashDiagram({
                   <span
                     className={cn(
                       'absolute left-0 w-1.5 h-1.5 rounded-full bg-slate-600',
-                      compact ? '-ml-[2px]' : '-ml-[3px]'
+                      isCompact ? '-ml-[2px]' : '-ml-[3px]'
                     )}
                   />
                   <span
                     className={cn(
                       'absolute right-0 w-1.5 h-1.5 rounded-full bg-slate-600',
-                      compact ? '-mr-[2px]' : '-mr-[3px]'
+                      isCompact ? '-mr-[2px]' : '-mr-[3px]'
                     )}
                   />
                 </div>
               ) : typeId === 'upvc-cottage-window' ? (
                 <div className="w-full h-full flex flex-col">
-                  <div className="h-[36%] border-b-2 grid grid-cols-2 divide-x divide-white/80" style={{ borderColor: frameColor }} />
+                  <div
+                    className="h-[36%] border-b-2 grid grid-cols-2 divide-x divide-white/80"
+                    style={{ borderColor: frameColor }}
+                  />
                   <div className="flex-1 bg-sky-100/35" />
                 </div>
               ) : typeId === 'upvc-georgian-bar-window' ? (
@@ -556,12 +987,14 @@ export function WindowSashDiagram({
                 </div>
               ) : typeId === 'upvc-radius-window' || typeId === 'upvc-arch-window' ? (
                 <div className="w-full h-full flex flex-col">
-                  <div className="h-[42%] border-b-2" style={{ borderColor: frameColor }} />
+                  <div
+                    className="h-[42%] border-b-2"
+                    style={{ borderColor: frameColor }}
+                  />
                   <div className="flex-1 bg-sky-100/30" />
                 </div>
               ) : (
-                /* Diagonal subtle pane sheen for Fixed / Round */
-                <svg viewBox="0 0 100 100" className="w-full h-full opacity-40" aria-hidden="true">
+                <svg viewBox="0 0 100 100" className="w-full h-full opacity-45" aria-hidden="true">
                   <line x1="15" y1="85" x2="85" y2="15" stroke="#ffffff" strokeWidth="4" />
                   <line x1="35" y1="85" x2="85" y2="35" stroke="#ffffff" strokeWidth="2" />
                 </svg>
@@ -572,15 +1005,21 @@ export function WindowSashDiagram({
           {/* Optional mesh texture */}
           {showMeshOverlay && !isRound && !isLunette && (
             <div
-              className="pointer-events-none absolute inset-0 opacity-30"
+              className="pointer-events-none absolute inset-0 z-30 opacity-28"
               style={{
                 backgroundImage:
-                  'linear-gradient(to right, #475569 1px, transparent 1px), linear-gradient(to bottom, #475569 1px, transparent 1px)',
-                backgroundSize: compact ? '4px 4px' : '6px 6px',
+                  'linear-gradient(to right, #334155 1px, transparent 1px), linear-gradient(to bottom, #334155 1px, transparent 1px)',
+                backgroundSize: isCompact ? '4px 4px' : isLarge ? '7px 7px' : '5px 5px',
               }}
             />
           )}
+
+          {/* Movement Direction Arrows placed outside preserve-3d wrapper below */}
         </div>
+
+        {shouldShowArrows && (
+          <DirectionArrows kind={kind} size={resolvedSize} progress={p} />
+        )}
       </div>
     </div>
   );

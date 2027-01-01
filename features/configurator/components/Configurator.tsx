@@ -33,6 +33,7 @@ import { generateWhatsAppLink } from '../lib/whatsapp';
 import { businessSettings } from '@/lib/data/business';
 import { cn, formatINR, formatTelHref } from '@/lib/utils';
 import ProfileColoursSection, { type ProfileColourSwatch } from '@/components/public/ProfileColoursSection';
+import InteractiveWindowPreview from '@/components/public/InteractiveWindowPreview';
 import {
   WindowSashDiagram,
   getWindowAnimationKind,
@@ -161,7 +162,6 @@ export default function Configurator({
   const [currentStep, setCurrentStep] = useState(1);
   const [error, setError] = useState('');
   const [hoveredTypeId, setHoveredTypeId] = useState<string | null>(null);
-  const [previewOpen, setPreviewOpen] = useState(true);
   const [selectedSwatch, setSelectedSwatch] = useState<ProfileColourSwatch | null>(null);
 
   const filteredTypes = getDesignsForSelection(state.family, state.category);
@@ -245,8 +245,6 @@ export default function Configurator({
 
   const handleDesignChange = (type: ProductType) => {
     setError('');
-    setPreviewOpen(false);
-    window.setTimeout(() => setPreviewOpen(true), 60);
     setState((prev) => {
       const wasPerUnit = selectedTypeObj.pricingMode === 'per_unit';
       const willBePerUnit = type.pricingMode === 'per_unit';
@@ -341,48 +339,14 @@ export default function Configurator({
     priceBreakdown
   );
 
-  // Helper to render representative animated sash diagram for selected opening style
-  const renderSVGBlueprint = () => {
-    const showMeshOverlay =
-      state.meshId !== 'none' ||
-      isMeshDesign ||
-      state.typeId === 'upvc-3track-mesh-slider';
-    const activeFrameColor = selectedSwatch?.hex || selectedColorObj.hex;
-    const animKind = getWindowAnimationKind(selectedTypeObj.id);
-    const animLabel = getAnimationLabel(animKind);
-    const canAnimate = animKind !== 'fixed' && animKind !== 'closed';
-
-    return (
-      <div className="flex flex-col items-center gap-3.5">
-        <div
-          className="flex items-center justify-center min-h-[180px]"
-          onMouseEnter={() => canAnimate && setPreviewOpen(true)}
-          onMouseLeave={() => canAnimate && setPreviewOpen(false)}
-        >
-          <WindowSashDiagram
-            typeId={selectedTypeObj.id}
-            open={canAnimate ? previewOpen : false}
-            frameColor={activeFrameColor}
-            showMeshOverlay={showMeshOverlay}
-          />
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center rounded-full bg-brand-light border border-brand-border px-2.5 py-1 text-[10.5px] font-bold text-brand-primary uppercase tracking-wide">
-            {animLabel}
-          </span>
-          {canAnimate && (
-            <button
-              type="button"
-              onClick={() => setPreviewOpen((v) => !v)}
-              className="inline-flex items-center rounded-full bg-brand-primary text-white hover:bg-brand-primary-hover px-3 py-1 text-[10.5px] font-bold transition-colors cursor-pointer"
-            >
-              {previewOpen ? 'Close Sash' : 'Animate Open'}
-            </button>
-          )}
-        </div>
-      </div>
-    );
-  };
+  const showMeshOverlay =
+    state.meshId !== 'none' ||
+    isMeshDesign ||
+    state.typeId === 'upvc-3track-mesh-slider';
+  const activeFrameColor = selectedSwatch?.hex || selectedColorObj.hex;
+  const areaLabel = isPerUnit
+    ? `${Math.max(1, Math.round(priceBreakdown.areaSqFt))} unit(s)`
+    : `${formatSqFt(priceBreakdown.areaSqFt)} sq.ft total`;
 
   return (
     <div
@@ -516,6 +480,20 @@ export default function Configurator({
           ))}
         </div>
       </div>
+
+      {/* Full-width interactive large opening preview */}
+      {currentStep !== 3 && (
+        <div className="mb-6">
+          <InteractiveWindowPreview
+            key={selectedTypeObj.id}
+            typeId={selectedTypeObj.id}
+            typeName={selectedTypeObj.name}
+            frameColor={activeFrameColor}
+            showMeshOverlay={showMeshOverlay}
+            areaLabel={areaLabel}
+          />
+        </div>
+      )}
 
       {/* Main content grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start">
@@ -1431,28 +1409,15 @@ export default function Configurator({
           </div>
         </div>
 
-        {/* Right column: Blueprint / Specs summary */}
+        {/* Right column: Specs summary */}
         <div className="lg:col-span-4 min-w-0 lg:sticky lg:top-24">
           <div className="rounded-2xl border border-brand-border bg-brand-ivory/40 overflow-hidden shadow-xs">
             <div className="px-5 py-3.5 bg-brand-primary text-white flex items-center justify-between">
               <span className="text-xs font-extrabold uppercase tracking-wider">
-                {currentStep === 3 ? 'Live Estimate Summary' : 'Style Preview & Estimate'}
+                Live Estimate Summary
               </span>
               <Scale className="w-4 h-4 text-brand-hero-gold" />
             </div>
-
-            {currentStep !== 3 && (
-              <div className="p-5 sm:p-6 flex flex-col items-center justify-center min-h-[220px] sm:min-h-[250px] border-b border-brand-border bg-white">
-                {renderSVGBlueprint()}
-                <div className="mt-4 flex items-center gap-2 text-xs font-extrabold text-brand-primary bg-brand-ivory px-4 py-1.5 rounded-full border border-brand-hero-gold/60 tabular-nums">
-                  <span>
-                    {isPerUnit
-                      ? `${Math.max(1, Math.round(priceBreakdown.areaSqFt))} unit(s)`
-                      : `${formatSqFt(priceBreakdown.areaSqFt)} sq.ft total`}
-                  </span>
-                </div>
-              </div>
-            )}
 
             <div className="p-5 sm:p-6 space-y-4">
               <h4 className="text-xs font-extrabold text-brand-bronze uppercase tracking-wider">

@@ -38,6 +38,16 @@ export default function CatalogueClient() {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [hoveredItemId, setHoveredItemId] = useState<string | null>(null);
+  const [tappedOpenIds, setTappedOpenIds] = useState<Record<string, boolean>>({});
+
+  const toggleCardAnimation = (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setTappedOpenIds((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
 
   const categoryCounts = useMemo(() => {
     const counts: Record<CatalogueCategory, number> = {
@@ -272,25 +282,52 @@ export default function CatalogueClient() {
                             : 'object-cover'
                         }`}
                       />
-                      {item.category === 'uPVC Windows' && (
-                        <div
-                          className="absolute top-2 left-2 z-10 flex flex-col items-start gap-1 pointer-events-none"
-                          aria-hidden="true"
-                        >
-                          <div className="rounded-lg bg-white/92 backdrop-blur-xs p-1 border border-brand-border/80 shadow-xs">
-                            <WindowSashDiagram
-                              typeId={item.id}
-                              open={hoveredItemId === item.id}
-                              compact
-                            />
-                          </div>
-                          {hoveredItemId === item.id && (
-                            <span className="rounded bg-brand-primary/90 text-white px-1.5 py-0.5 text-[9px] font-bold tracking-wide">
-                              {getAnimationLabel(getWindowAnimationKind(item.id))}
+                      {item.category === 'uPVC Windows' && (() => {
+                        const kind = getWindowAnimationKind(item.id);
+                        const canAnimate = kind !== 'fixed' && kind !== 'closed';
+                        const isOpen =
+                          canAnimate &&
+                          (Boolean(tappedOpenIds[item.id]) || hoveredItemId === item.id);
+                        return (
+                          <button
+                            type="button"
+                            onClick={(e) => toggleCardAnimation(e, item.id)}
+                            aria-label={`${
+                              isOpen ? 'Close' : 'Animate open'
+                            } ${item.title} diagram`}
+                            aria-pressed={isOpen}
+                            className="absolute top-2 left-2 z-10 flex flex-col items-start gap-1 cursor-pointer group/diag focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+                          >
+                            <div
+                              className={`rounded-xl bg-white/95 backdrop-blur-xs p-1.5 border-2 shadow-md transition-colors ${
+                                isOpen
+                                  ? 'border-brand-primary'
+                                  : 'border-brand-border/90 group-hover/diag:border-brand-secondary'
+                              }`}
+                            >
+                              <WindowSashDiagram
+                                typeId={item.id}
+                                open={isOpen}
+                                size="medium"
+                                showArrows={canAnimate}
+                              />
+                            </div>
+                            <span
+                              className={`rounded-md px-2 py-0.5 text-[10px] font-bold tracking-wide shadow-xs transition-colors ${
+                                isOpen
+                                  ? 'bg-emerald-700 text-white'
+                                  : 'bg-brand-primary/92 text-white'
+                              }`}
+                            >
+                              {isOpen
+                                ? 'Open · Tap'
+                                : canAnimate
+                                  ? `${getAnimationLabel(kind)} · Tap`
+                                  : 'Fixed'}
                             </span>
-                          )}
-                        </div>
-                      )}
+                          </button>
+                        );
+                      })()}
                       <span className="absolute bottom-1.5 right-1.5 rounded bg-white/95 px-1.5 py-0.5 text-[9px] font-semibold text-slate-700 border border-brand-border">
                         {item.image.endsWith('.svg') ? 'Diagram' : 'Example Photo'}
                       </span>
