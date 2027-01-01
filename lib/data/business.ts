@@ -3,14 +3,14 @@ import { BusinessSettings, ServiceVertical, Project, Testimonial, FAQ, ServiceAr
 // Canonical business facts. Keep identical on Google Business Profile and Justdial.
 export const businessSettings: BusinessSettings = {
   name: "Viswakarma uPVC & Aluminium",
-  tagline: "Custom Fabrication & Installation in Rajahmundry",
+  tagline: "25+ Years of Custom Fabrication & Installation in Rajahmundry",
   phone: "+91 73370 13989",
   whatsapp: "+919505683584",
   email: "",
   address: "Door No. 3-144, Venkatagiri Konda Street, Bommuru, Rajahmundry, Andhra Pradesh 533124, India",
   hours: "Monday - Saturday: 9:30 AM - 7:00 PM",
   googleMapUrl: "https://www.google.com/maps/search/?api=1&query=Viswakarma+upvc+Bommuru+Rajahmundry",
-  experienceYears: 0
+  experienceYears: 25
 };
 
 export const serviceVerticals: ServiceVertical[] = [

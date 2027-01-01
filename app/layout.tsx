@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Viswakarma uPVC & Aluminium fabricates and installs uPVC and aluminium windows and doors, mosquito mesh and glass railing in Rajahmundry. Bommuru workshop, free site measurement. Call +91 73370 13989 or WhatsApp +91 95056 83584.",
+    "Viswakarma uPVC & Aluminium has fabricated and installed uPVC and aluminium windows and doors, mosquito mesh and glass railing in Rajahmundry for 25+ years. Bommuru workshop, free site measurement. Call +91 73370 13989 or WhatsApp +91 95056 83584.",
   keywords: [
     "uPVC windows Rajahmundry",
     "uPVC doors Rajahmundry",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     siteName: "Viswakarma uPVC & Aluminium",
     title: "Viswakarma uPVC & Aluminium | Windows & Doors in Rajahmundry",
     description:
-      "Custom uPVC and aluminium windows and doors, mosquito mesh and glass railing. Fabricated in Bommuru, installed across Rajahmundry. Free site measurement.",
+      "25+ years of custom uPVC and aluminium windows and doors, mosquito mesh and glass railing. Fabricated in Bommuru, installed across Rajahmundry. Free site measurement.",
     locale: "en_IN",
   },
   robots: { index: true, follow: true },

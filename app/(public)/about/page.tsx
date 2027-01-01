@@ -16,7 +16,7 @@ export default function AboutPage() {
       <div className="space-y-4 max-w-3xl">
         <span className="text-xs font-bold text-brand-secondary uppercase tracking-wider block">OUR HERITAGE</span>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-primary tracking-tight">
-          Family-Run Fabrication, Built on Trust
+          25+ Years of Family-Run Fabrication, Built on Trust
         </h1>
         <p className="text-brand-muted text-sm sm:text-base leading-relaxed">
           Established as a small family-run fabrication facility, {businessSettings.name} has grown to become one of Rajahmundry&apos;s local fabricators of custom uPVC and aluminium architectural systems. We don&apos;t act as middleman distributors; we own our factory, oversee our extrusions, and deploy our in-house installers to ensure total quality control.
@@ -76,8 +76,8 @@ export default function AboutPage() {
           </div>
         </div>
         <div className="lg:col-span-4 bg-white border border-brand-border p-6 rounded-xl space-y-2 text-center shadow-xs">
-          <span className="block text-4xl font-extrabold text-brand-secondary">Free</span>
-          <span className="block text-xs font-bold text-brand-primary uppercase tracking-wider">Site Measurement</span>
+          <span className="block text-4xl font-extrabold text-brand-secondary">25+</span>
+          <span className="block text-xs font-bold text-brand-primary uppercase tracking-wider">Years of Service</span>
           <span className="block text-[10px] text-brand-muted">serving Rajahmundry and nearby areas</span>
         </div>
       </div>

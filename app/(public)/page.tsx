@@ -35,7 +35,7 @@ export default function Homepage() {
             {/* Left: Text & Key Actions */}
             <div className="lg:col-span-7 space-y-6 sm:space-y-8">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-brand-accent text-brand-accent-text">
-                <Award className="w-3.5 h-3.5" /> Family-Run Fabrication in Bommuru
+                <Award className="w-3.5 h-3.5" /> 25+ Years Family-Run Fabrication in Bommuru
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-primary leading-tight">
                 uPVC & Aluminium <span className="text-brand-secondary font-medium">Windows and Doors</span> in Rajahmundry
@@ -196,8 +196,8 @@ export default function Homepage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-brand-primary text-white rounded-2xl py-8 px-6 sm:px-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <div className="space-y-1">
-            <span className="block text-3xl font-extrabold text-brand-secondary">Free</span>
-            <span className="block text-xs uppercase tracking-wider text-slate-300">Site Measurement</span>
+            <span className="block text-3xl font-extrabold text-brand-secondary">25+</span>
+            <span className="block text-xs uppercase tracking-wider text-slate-300">Years in Rajahmundry</span>
           </div>
           <div className="space-y-1 border-l border-slate-700/60 pl-4">
             <span className="block text-3xl font-extrabold text-brand-secondary">Custom</span>
