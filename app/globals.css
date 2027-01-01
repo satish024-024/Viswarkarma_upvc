@@ -4,22 +4,23 @@
   --background: #fafbfd;
   --foreground: #0f172a;
   
-  --primary: #1e3d59;
-  --primary-hover: #173046;
-  --secondary: #4a7b9d;
-  --secondary-hover: #3d6c8b;
+  --primary: #0a2a4a;
+  --primary-hover: #071f38;
+  --secondary: #b08a3e;
+  --secondary-hover: #96742f;
   --muted: #64748b;
   --muted-light: #94a3b8;
   --border: #e2e8f0;
   --light: #f1f5f9;
   --card: #ffffff;
   --card-hover: #f8fafc;
-  --accent: #eff6ff;
-  --accent-text: #1e40af;
+  --accent: #f7f0dd;
+  --accent-text: #8a6a24;
 }
 
 @theme {
   --font-sans: var(--font-geist-sans), sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
   --font-mono: var(--font-geist-mono), monospace;
   
   --color-background: var(--background);
@@ -60,3 +61,5 @@ body {
   background: #94a3b8;
 }
 
+
+h1, h2 { font-family: var(--font-playfair), Georgia, serif; }
