@@ -64,6 +64,17 @@ html {
   html {
     scroll-behavior: auto;
   }
+  .window-sash {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.window-sash {
+  transition-property: transform, box-shadow;
+  transition-duration: 750ms;
+  transition-timing-function: cubic-bezier(0.45, 0.05, 0.25, 1);
+  will-change: transform;
+  backface-visibility: visible;
 }
 
 body {

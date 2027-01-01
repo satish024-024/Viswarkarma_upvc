@@ -18,6 +18,12 @@ import {
   type CatalogueCategory,
 } from '@/lib/catalogue';
 import { formatTelHref, formatWhatsAppHref } from '@/lib/utils';
+import ProfileColoursSection from '@/components/public/ProfileColoursSection';
+import {
+  WindowSashDiagram,
+  getWindowAnimationKind,
+  getAnimationLabel,
+} from '@/components/public/WindowSashDiagram';
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc';
 
@@ -31,6 +37,7 @@ export default function CatalogueClient() {
   const [selectedCategory, setSelectedCategory] = useState<CatalogueCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
+  const [hoveredItemId, setHoveredItemId] = useState<string | null>(null);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<CatalogueCategory, number> = {
@@ -204,7 +211,10 @@ export default function CatalogueClient() {
       </div>
 
       {/* Product Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-6">
+        {(selectedCategory === 'All' || selectedCategory === 'uPVC Windows') && (
+          <ProfileColoursSection />
+        )}
         {filteredItems.length === 0 ? (
           <div className="bg-white border border-brand-border rounded-2xl p-10 text-center space-y-3">
             <p className="text-base font-bold text-brand-primary">
@@ -233,13 +243,22 @@ export default function CatalogueClient() {
               return (
                 <article
                   key={item.id}
+                  onMouseEnter={() => setHoveredItemId(item.id)}
+                  onMouseLeave={() => setHoveredItemId((curr) => (curr === item.id ? null : curr))}
                   className="group flex flex-col overflow-hidden rounded-xl border border-brand-border bg-white shadow-xs hover:shadow-md transition-shadow"
                 >
                   {/* Clickable Card Top (image + name + category + price + trust line) */}
-                  <Link href={detailHref} className="flex flex-col flex-1">
+                  <Link
+                    href={detailHref}
+                    onFocus={() => setHoveredItemId(item.id)}
+                    onBlur={() => setHoveredItemId((curr) => (curr === item.id ? null : curr))}
+                    className="flex flex-col flex-1"
+                  >
                     <div
                       className={`relative aspect-[4/3] w-full overflow-hidden border-b border-brand-border ${
-                        item.imageFit === 'contain' ? 'bg-white' : 'bg-slate-100'
+                        item.imageFit === 'contain' || item.image.endsWith('.svg')
+                          ? 'bg-slate-50'
+                          : 'bg-slate-100'
                       }`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -253,8 +272,27 @@ export default function CatalogueClient() {
                             : 'object-cover'
                         }`}
                       />
+                      {item.category === 'uPVC Windows' && (
+                        <div
+                          className="absolute top-2 left-2 z-10 flex flex-col items-start gap-1 pointer-events-none"
+                          aria-hidden="true"
+                        >
+                          <div className="rounded-lg bg-white/92 backdrop-blur-xs p-1 border border-brand-border/80 shadow-xs">
+                            <WindowSashDiagram
+                              typeId={item.id}
+                              open={hoveredItemId === item.id}
+                              compact
+                            />
+                          </div>
+                          {hoveredItemId === item.id && (
+                            <span className="rounded bg-brand-primary/90 text-white px-1.5 py-0.5 text-[9px] font-bold tracking-wide">
+                              {getAnimationLabel(getWindowAnimationKind(item.id))}
+                            </span>
+                          )}
+                        </div>
+                      )}
                       <span className="absolute bottom-1.5 right-1.5 rounded bg-white/95 px-1.5 py-0.5 text-[9px] font-semibold text-slate-700 border border-brand-border">
-                        Example Photo
+                        {item.image.endsWith('.svg') ? 'Diagram' : 'Example Photo'}
                       </span>
                     </div>
 

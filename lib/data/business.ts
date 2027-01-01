@@ -327,6 +327,443 @@ export const categoryGuides: CategoryGuideItem[] = [
     maintenance: "Rinse or wipe louvers gently with mild bathroom soap; avoid harsh acids on seals."
   },
   {
+    id: "upvc-bow-window",
+    title: "uPVC Bow Window",
+    group: "uPVC",
+    image: "/images/upvc-bow-window.jpg",
+    href: "/catalogue/upvc-bow-window",
+    whatItIs: "A gently curved projecting window built from four or more joined glass panels arranged in a soft arc. Creates a wide panoramic view and extra interior ledge depth.",
+    whereItSuits: "Living rooms, master bedrooms, front elevations, and bright reading corners.",
+    benefits: [
+      "Brings in wide natural daylight from multiple angles.",
+      "Soft curved arc elevates classic and modern home exteriors.",
+      "Steel-reinforced corner couplers keep the arc rigid in wind.",
+      "Pairs fixed glass panes with optional side-opening casements."
+    ],
+    options: {
+      glass: "Clear, tinted, frosted, toughened, or double-glazed glass panels.",
+      hardware: "Structural bay/bow couplers, EPDM weather gaskets, and optional side friction stays.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry based on opening arc, panel count, and glass choice.",
+    maintenance: "Wipe frames and glass gently with mild soap water; keep exterior silicone joints clean."
+  },
+  {
+    id: "upvc-single-panel-casement",
+    title: "uPVC Single Panel Casement Window",
+    group: "uPVC",
+    image: "/images/upvc-single-panel-casement.jpg",
+    href: "/catalogue/upvc-single-panel-casement",
+    whatItIs: "A single side-hung uPVC window leaf hinged on one edge that swings outward cleanly on stainless steel friction stays, sealing tight against rubber gaskets when closed.",
+    whereItSuits: "Compact bedrooms, study rooms, kitchens, staircases, and narrow exterior wall openings.",
+    benefits: [
+      "Opens nearly the entire frame width for maximum breeze.",
+      "Tight four-side compression gasket seal blocks dust and monsoon rain.",
+      "Multi-point locking handle holds the sash firmly closed.",
+      "Easy to reach and clean both sides of the glass."
+    ],
+    options: {
+      glass: "Clear, tinted, frosted, toughened, or double-glazed glass.",
+      hardware: "SS friction stay hinges, multi-point espag lock, and ergonomic lever handle.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Wipe frames and gaskets with a damp cloth; avoid oil on rubber seals."
+  },
+  {
+    id: "upvc-double-panel-casement",
+    title: "uPVC Double Panel Casement Window",
+    group: "uPVC",
+    image: "/images/upvc-double-panel-casement.svg",
+    href: "/catalogue/upvc-double-panel-casement",
+    whatItIs: "Two symmetrical side-hung uPVC sashes hinged on opposite sides of the frame, swinging outward together from the center for wide unobstructed airflow.",
+    whereItSuits: "Bedrooms, living rooms, AC rooms, and front-facing walls where full cross-ventilation matters.",
+    benefits: [
+      "Wide clear central opening brings in strong natural airflow.",
+      "Compression rubber seals reduce street noise and block rain drafts.",
+      "Balanced dual-leaf symmetry suits modern and traditional elevations.",
+      "Available with or without a fixed center mullion."
+    ],
+    options: {
+      glass: "Clear, tinted, frosted, toughened, or double-glazed units.",
+      hardware: "Dual SS friction stays, multi-point espag locks, and matching handles.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Clean frames with mild soap water and oil friction-stay pivots lightly once a year."
+  },
+  {
+    id: "upvc-cottage-window",
+    title: "uPVC Cottage Window",
+    group: "uPVC",
+    image: "/images/upvc-cottage-window.svg",
+    href: "/catalogue/upvc-cottage-window",
+    whatItIs: "A classic asymmetric window pairing a shorter upper sash divided by fine grid bars with a taller clear lower sash for heritage charm and clear sightlines.",
+    whereItSuits: "Villas, heritage-inspired homes, bungalows, garden-facing rooms, and front elevations.",
+    benefits: [
+      "Timeless colonial-cottage proportions with low-maintenance uPVC framing.",
+      "Divided upper grid keeps the lower glass view completely open.",
+      "Never swells, warps, or needs repainting like timber.",
+      "Tight weather sealing stands up to Rajahmundry heat and monsoons."
+    ],
+    options: {
+      glass: "Clear, tinted, frosted, or double-glazed glass with upper grid bars.",
+      hardware: "Weather-grade EPDM gaskets, locking latch, and matching sash handles.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Wipe frames and glass gently with mild soapy water."
+  },
+  {
+    id: "upvc-center-pivot-window",
+    title: "uPVC Center Pivot Window",
+    group: "uPVC",
+    image: "/images/upvc-center-pivot-window.svg",
+    href: "/catalogue/upvc-center-pivot-window",
+    whatItIs: "A single framed sash mounted on horizontal pivot hinges at the midpoint of each side, allowing the top half to tilt inward and the bottom half to swing outward smoothly.",
+    whereItSuits: "Stairwells, upper-floor rooms, loft openings, and contemporary architectural walls.",
+    benefits: [
+      "Balanced horizontal rotation makes opening and closing effortless.",
+      "Allows cleaning of the outer glass surface from indoors.",
+      "Clean minimalist look with no bulky visible side tracks.",
+      "Tight perimeter gaskets seal cleanly when latched shut."
+    ],
+    options: {
+      glass: "Clear, tinted, frosted, or toughened safety glass.",
+      hardware: "Heavy-duty side pivot friction hinges and bottom latching handle.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Clean pivot hardware gently and wipe seals with a damp cloth."
+  },
+  {
+    id: "upvc-double-hung-window",
+    title: "uPVC Double-Hung Window",
+    group: "uPVC",
+    image: "/images/upvc-double-hung-window.svg",
+    href: "/catalogue/upvc-double-hung-window",
+    whatItIs: "Two vertically stacked glass sashes inside a single uPVC frame where both the upper and lower sashes slide smoothly up and down on concealed vertical balances.",
+    whereItSuits: "Bedrooms, study rooms, hallways, porches, and exterior walls next to walkways where outward swing is tight.",
+    benefits: [
+      "Zero outward or inward projection — saves floor and curtain space.",
+      "Open both top and bottom slightly for natural warm-air exhaust and cool-air intake.",
+      "Classic balanced proportions match residential and villa architecture.",
+      "Interlocking meeting rail helps block dust and rain drafts."
+    ],
+    options: {
+      glass: "Clear, tinted, frosted, toughened, or double-glazed glass.",
+      hardware: "Concealed vertical balance springs, sash locks, and ergonomic lift handles.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Keep vertical channels free of dust and wipe glass panes with mild cleaner."
+  },
+  {
+    id: "upvc-french-door-window",
+    title: "uPVC French Door Window",
+    group: "uPVC",
+    image: "/images/upvc-french-door-window.svg",
+    href: "/catalogue/upvc-french-door-window",
+    whatItIs: "A tall double-leaf glazed door-window pairing slender multi-pane styling with outward- or inward-swinging hinged leaves for generous light and airflow.",
+    whereItSuits: "Balconies, terrace sit-outs, garden rooms, and dining openings needing full-height light.",
+    benefits: [
+      "Tall glass panes flood rooms with daylight and frame outdoor views.",
+      "Both leaves swing wide open on sturdy hinged frames.",
+      "Multi-point locking and full rubber gaskets block rain and drafts.",
+      "Resistant to termites, warping, and monsoon moisture."
+    ],
+    options: {
+      glass: "Toughened clear, tinted, frosted, or double-glazed glass with optional grid bars.",
+      hardware: "Heavy-duty door hinges, multi-point locking rod, and lever handles.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Wipe frames with mild soap water and lightly oil hinge pins once a year."
+  },
+  {
+    id: "upvc-garden-window",
+    title: "uPVC Garden Window",
+    group: "uPVC",
+    image: "/images/upvc-garden-window.svg",
+    href: "/catalogue/upvc-garden-window",
+    whatItIs: "A compact projecting glass box window extending gently outward with glazed top, front, and side panels plus a deep sill shelf designed for sunlit indoor herbs and plants.",
+    whereItSuits: "Kitchens (especially above sinks), sunlit dining nooks, and bright utility walls.",
+    benefits: [
+      "Creates a mini sunlit greenhouse shelf right inside your kitchen.",
+      "Brings overhead and side daylight deep into work areas.",
+      "Moisture-proof uPVC framing handles sink splashes effortlessly.",
+      "Sealed corners keep rain and dust outside."
+    ],
+    options: {
+      glass: "Clear or toughened safety glass panels on top, front, and sides.",
+      hardware: "Reinforced box-frame couplers, EPDM seals, and optional side vent casements.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Wipe the deep interior sill dry after watering plants and clean glass regularly."
+  },
+  {
+    id: "upvc-hopper-window",
+    title: "uPVC Hopper Window",
+    group: "uPVC",
+    image: "/images/upvc-hopper-window.svg",
+    href: "/catalogue/upvc-hopper-window",
+    whatItIs: "A compact rectangular window hinged along the bottom edge so the top tilts inward into the room, directing fresh air upward while staying compact and secure.",
+    whereItSuits: "Bathrooms, basements, utility areas, stairwells, and high-level clerestory walls.",
+    benefits: [
+      "Inward top tilt keeps airflow gentle and reduces direct dust blasts.",
+      "Easy to reach and clean from inside the room.",
+      "Great for compact or high openings where outward projection is blocked.",
+      "Full perimeter gasket seal keeps rain and humidity out when closed."
+    ],
+    options: {
+      glass: "Frosted privacy, clear, tinted, or toughened glass.",
+      hardware: "Bottom-hinged friction stays, top latch handle, and weather seals.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Wipe frosted glass and frame edges with mild soap and water."
+  },
+  {
+    id: "upvc-lunette-window",
+    title: "uPVC Lunette Window",
+    group: "uPVC",
+    image: "/images/upvc-lunette-window.svg",
+    href: "/catalogue/upvc-lunette-window",
+    whatItIs: "A half-moon semicircular fixed architectural window, often styled with slender radiating sunburst mullion bars to crown doorways or high foyer walls.",
+    whereItSuits: "Entry foyers, stair towers, double-height living walls, and villa front elevations.",
+    benefits: [
+      "Adds refined architectural character above doors and rectangular windows.",
+      "Precision heat-bent uPVC curve seals tightly without gaps.",
+      "Brings natural daylight into dark hallways and stairwells.",
+      "Zero repainting, rotting, or termite risk."
+    ],
+    options: {
+      glass: "Custom-cut semicircular clear, frosted, tinted, or toughened glass.",
+      hardware: "Fixed glazing beads, EPDM weather gaskets, and optional sunburst mullions.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Wash glass normally and wipe curved frame profiles with mild soapy water."
+  },
+  {
+    id: "upvc-oriel-window",
+    title: "uPVC Oriel Window",
+    group: "uPVC",
+    image: "/images/upvc-oriel-window.svg",
+    href: "/catalogue/upvc-oriel-window",
+    whatItIs: "An upper-floor projecting bay-style window that extends outward from the wall and is supported underneath by structural brackets or corbels instead of reaching the ground.",
+    whereItSuits: "First- and second-floor bedrooms, stair landings, reading alcoves, and modern facades.",
+    benefits: [
+      "Adds dramatic architectural depth on upper storeys.",
+      "Captures extra daylight and street views from three sides.",
+      "Creates a bright interior alcove ledge without altering ground-floor layout.",
+      "Built with reinforced angled mullions and weatherproof sealing."
+    ],
+    options: {
+      glass: "Clear, tinted, reflective, toughened, or double-glazed glass.",
+      hardware: "Structural angled bay poles, weather gaskets, and optional side casement hardware.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Inspect exterior flashing and silicone joints annually; wipe frames with mild soap water."
+  },
+  {
+    id: "upvc-palladian-window",
+    title: "uPVC Palladian Window",
+    group: "uPVC",
+    image: "/images/upvc-palladian-window.svg",
+    href: "/catalogue/upvc-palladian-window",
+    whatItIs: "A symmetrical three-part architectural statement window combining a tall arched-top center window flanked by two shorter rectangular side windows.",
+    whereItSuits: "Grand living rooms, villa front elevations, double-height foyers, and formal dining rooms.",
+    benefits: [
+      "Creates an unmistakable focal point on exterior and interior walls.",
+      "Maximises natural daylight across wide elevation openings.",
+      "Low-maintenance curved uPVC framing will never rot or warp.",
+      "Combines gracefully with fixed or operable side wings."
+    ],
+    options: {
+      glass: "Clear, tinted, frosted, toughened, or double-glazed glass with decorative arch bars.",
+      hardware: "Reinforced mullion couplers, weather-grade gaskets, and optional side sash locks.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Wipe frames and glass gently with mild soapy water."
+  },
+  {
+    id: "upvc-radius-window",
+    title: "uPVC Radius Window",
+    group: "uPVC",
+    image: "/images/upvc-radius-window.svg",
+    href: "/catalogue/upvc-radius-window",
+    whatItIs: "A single vertical rectangular window smoothly crowned with a continuous curved semicircular radius arch top inside one unified uPVC frame.",
+    whereItSuits: "Stairwells, foyers, bedrooms, corridors, and arched masonry walls.",
+    benefits: [
+      "Softens clean modern rooms with an elegant curved top line.",
+      "Custom bent uPVC profile matches arched wall openings seamlessly.",
+      "Tight permanent sealing keeps dust, rain, and insects outside.",
+      "Available with clear, frosted, or tinted glazing."
+    ],
+    options: {
+      glass: "Custom-cut clear, tinted, frosted, or toughened glass.",
+      hardware: "Glazing beads and EPDM perimeter weather seals.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Wash glass with standard glass cleaner and wipe curved frame with mild soap."
+  },
+  {
+    id: "upvc-round-window",
+    title: "uPVC Round Window",
+    group: "uPVC",
+    image: "/images/upvc-round-window.svg",
+    href: "/catalogue/upvc-round-window",
+    whatItIs: "A full circular architectural accent window fabricated from precision heat-bent uPVC profiles, optionally finished with slender cross mullions.",
+    whereItSuits: "Stair landings, gable walls, foyers, pooja rooms, bathrooms, and feature facades.",
+    benefits: [
+      "Distinctive sculptural circle brings focused daylight to accent walls.",
+      "Fully sealed circular frame resists monsoon rain and coastal humidity.",
+      "Zero warping, swelling, or wood repainting required.",
+      "Available with clear, frosted privacy, or tinted glass."
+    ],
+    options: {
+      glass: "Custom circular clear, frosted, tinted, or toughened glass.",
+      hardware: "Circular glazing beads, EPDM seals, and optional cross mullions.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Clean glass pane and wipe circular uPVC frame with mild soap water."
+  },
+  {
+    id: "upvc-two-panel-sliding",
+    title: "uPVC Two-Panel Sliding Window",
+    group: "uPVC",
+    image: "/images/upvc-two-panel-sliding.svg",
+    href: "/catalogue/upvc-two-panel-sliding",
+    whatItIs: "Classic two-shutter horizontal sliding uPVC window gliding smoothly side-by-side on precision bottom rollers inside a compact reinforced track.",
+    whereItSuits: "Bedrooms, kitchens, study rooms, and standard wall openings where swing clearance is tight.",
+    benefits: [
+      "Space-saving horizontal glide never interferes with curtains or grills.",
+      "Smooth interlocking brush seals help block dust and insects.",
+      "Galvanized steel reinforcement keeps shutters rigid and straight.",
+      "Available with clear, tinted, or frosted privacy glass."
+    ],
+    options: {
+      glass: "Clear, tinted, frosted, toughened, or double-glazed glass.",
+      hardware: "Bottom rollers, interlocking handles, crescent/touch lock, and brush seals.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Vacuum bottom tracks periodically and wipe frames with mild soap water."
+  },
+  {
+    id: "upvc-three-panel-sliding",
+    title: "uPVC Three-Panel Sliding Window",
+    group: "uPVC",
+    image: "/images/upvc-three-panel-sliding.svg",
+    href: "/catalogue/upvc-three-panel-sliding",
+    whatItIs: "A wider three-shutter horizontal sliding uPVC window on multi-track profiles, ideal for wide bedrooms and living room walls seeking balanced ventilation.",
+    whereItSuits: "Living rooms, master bedrooms, wide kitchen walls, and balconies.",
+    benefits: [
+      "Covers wider spans smoothly without oversized single sashes.",
+      "Flexible opening layout lets you slide shutters left or right.",
+      "Steel-reinforced frame tracks prevent sagging over time.",
+      "Brush seals keep tracks quieter and reduce road dust."
+    ],
+    options: {
+      glass: "Clear, tinted, frosted, toughened, or double-glazed glass.",
+      hardware: "Tandem bottom rollers, interlock handles, multi-track brush seals.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Clear grit from sliding tracks every few months for effortless gliding."
+  },
+  {
+    id: "upvc-four-panel-sliding",
+    title: "uPVC Four-Panel Sliding Window",
+    group: "uPVC",
+    image: "/images/upvc-four-panel-sliding.svg",
+    href: "/catalogue/upvc-four-panel-sliding",
+    whatItIs: "Four symmetrical glass shutters sliding smoothly on reinforced horizontal tracks so the center two panels part wide open toward each end.",
+    whereItSuits: "Large halls, wide master bedrooms, dining walls, and garden-facing openings.",
+    benefits: [
+      "Center-parting layout opens a wide clear view right in the middle.",
+      "Balanced four-panel proportions suit wide modern rooms.",
+      "Smooth roller tracks carry wide glazed panes effortlessly.",
+      "Zero inward or outward swing keeps indoor furniture layouts free."
+    ],
+    options: {
+      glass: "Clear, tinted, toughened, or double-glazed glass.",
+      hardware: "Heavy-duty tandem rollers, center interlock locks, and brush seals.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Vacuum bottom tracks periodically and wipe frames gently with mild soap."
+  },
+  {
+    id: "upvc-five-panel-sliding",
+    title: "uPVC Five-Panel Sliding Window",
+    group: "uPVC",
+    image: "/images/upvc-five-panel-sliding.svg",
+    href: "/catalogue/upvc-five-panel-sliding",
+    whatItIs: "An expansive five-shutter horizontal sliding window system engineered for extra-wide residential living walls, villas, and commercial viewing fronts.",
+    whereItSuits: "Extra-wide living rooms, villas, showrooms, and enclosed terrace walls.",
+    benefits: [
+      "Spans extra-wide openings with slim balanced panel divisions.",
+      "Multiple sliding leaves let you control airflow across the room.",
+      "Steel-reinforced multi-track profiles deliver reliable wind rigidity.",
+      "Low-maintenance finish stands up to sun and monsoon weather."
+    ],
+    options: {
+      glass: "Clear, tinted, toughened, or double-glazed glass.",
+      hardware: "Heavy-duty tandem rollers, interlock handles, and weather brush seals.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Keep bottom tracks swept clean of dust and grit for smooth gliding."
+  },
+  {
+    id: "upvc-six-panel-sliding",
+    title: "uPVC Six-Panel Sliding Window",
+    group: "uPVC",
+    image: "/images/upvc-six-panel-sliding.svg",
+    href: "/catalogue/upvc-six-panel-sliding",
+    whatItIs: "Our widest six-shutter horizontal sliding window assembly designed for grand panoramic walls, duplex living rooms, and wide balcony enclosures.",
+    whereItSuits: "Panoramic hall walls, duplex villas, banquet spaces, and wide commercial fronts.",
+    benefits: [
+      "Maximises panoramic daylight across full-wall openings.",
+      "Center-opening six-panel configuration creates dramatic open airflow.",
+      "Heavy-duty steel-reinforced frames support wide glazing spans.",
+      "Weather-sealed tracks keep rain drainage controlled during monsoons."
+    ],
+    options: {
+      glass: "Toughened clear, tinted, reflective, or double-glazed glass.",
+      hardware: "Heavy-duty tandem rollers, multi-point interlock locks, and EPDM/brush seals.",
+      colour: "White, Brown, Dark Gray, Teak, Dark Brown, Wengue, Black, Wood Laminated, and Gray."
+    },
+    priceGuide: "Quote on survey",
+    priceDisclaimer: "Quote provided on free site measurement in Rajahmundry.",
+    maintenance: "Vacuum bottom tracks regularly and wipe frames with mild soapy water."
+  },
+  {
     id: "upvc-french-door",
     title: "uPVC French Doors",
     group: "uPVC",
