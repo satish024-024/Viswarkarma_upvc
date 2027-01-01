@@ -400,8 +400,9 @@ export default function Homepage() {
             <Card key={project.id} className="group overflow-hidden border-brand-border flex flex-col justify-between">
               <div>
                 {/* Image Placeholder with high-end architectural naming */}
-                <div className="bg-slate-100 border-b border-brand-border aspect-video w-full flex items-center justify-center text-brand-muted text-xs font-semibold relative">
-                  <span className="group-hover:scale-105 transition-transform duration-300">{project.title} Image</span>
+                <div className="bg-slate-100 border-b border-brand-border aspect-video w-full relative overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={project.image} alt={project.title + " example system"} loading="lazy" className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   <div className="absolute top-2 left-2 bg-slate-900/80 text-white text-[9px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
                     {project.category}
                   </div>

@@ -19,7 +19,7 @@ export const serviceVerticals: ServiceVertical[] = [
     title: "uPVC Windows & Doors",
     slug: "upvc",
     description: "uPVC profiles with thermal insulation, sound reduction, water-tight sealing and multi-point locking security. Custom sizes for homes and villas in Rajahmundry.",
-    image: "https://5.imimg.com/data5/RU/GG/VF/SELLER-64612523/upvc-sliding-window-profiles-500x500.jpg",
+    image: "/images/upvc-sliding.jpg",
     system: "upvc",
     features: ["Profile Warranty Support", "Multi-point Locking Systems", "Steel Reinforcement Core", "Sound Insulation", "Low Maintenance"]
   },
@@ -28,7 +28,7 @@ export const serviceVerticals: ServiceVertical[] = [
     title: "Aluminium Windows & Doors",
     slug: "aluminium",
     description: "Slim aluminium systems for large openings and modern elevations, fabricated to size at our Bommuru workshop.",
-    image: "https://5.imimg.com/data5/QG/ME/JW/SELLER-64612523/upvc-casement-window-500x500.jpg",
+    image: "/images/upvc-casement.jpg",
     system: "aluminium",
     features: ["Slim Profiles", "Large Opening Options", "Anodized & Powder Coated Finishes", "Strong Structural Frames"]
   },
@@ -37,7 +37,7 @@ export const serviceVerticals: ServiceVertical[] = [
     title: "Mosquito Mesh Systems",
     slug: "mosquito-mesh",
     description: "Pleated, sliding and roll-up mosquito mesh fitted into window and door profiles, including wide balcony doors.",
-    image: "https://5.imimg.com/data5/SU/TW/MD/SELLER-64612523/heavy-duty-adjustable-copper-wheel-roller-500x500.jpg",
+    image: "/images/ss-mesh.jpg",
     system: "mesh",
     features: ["Pleated, Sliding & Roll-up systems", "Stainless Steel Mesh Options", "Fiberglass Mesh", "Smooth Operation"]
   },
@@ -46,19 +46,19 @@ export const serviceVerticals: ServiceVertical[] = [
     title: "Glass Railing & Structural Glass",
     slug: "glass-railing",
     description: "Frameless glass railings for balconies, elevation glass and toughened glass work, measured and installed by our team.",
-    image: "https://5.imimg.com/data5/NM/TM/OQ/SELLER-64612523/toughened-glass-sliding-door-500x500.jpg",
+    image: "/images/glass-sliding-door.jpg",
     system: "glass",
     features: ["Toughened & Laminated Safety Glass", "Stainless Steel Fittings", "Balcony Glass Railing", "Elevation Glass"]
   }
 ];
 
-// Example systems we fabricate. Replace with real job photos and areas as they are collected.
+// Example system photos (supplier catalogue images via Dhatri Enterprises, Rajahmundry). Replace with real job photos as collected; do not present as completed projects.
 export const projectsList: Project[] = [
   {
     id: "sys-1",
     title: "uPVC Sliding Windows",
     description: "Custom uPVC sliding windows with steel reinforcement and multi-point locking, made to your opening size.",
-    image: "https://5.imimg.com/data5/MM/LH/JN/SELLER-64612523/upvc-modern-windows-500x500.jpg",
+    image: "/images/upvc-modern.jpg",
     category: "upvc",
     location: "Rajahmundry",
     completedYear: 2026,
@@ -68,7 +68,7 @@ export const projectsList: Project[] = [
     id: "sys-2",
     title: "Aluminium Sliding Windows",
     description: "Slim aluminium sliding systems for balconies and large openings.",
-    image: "https://5.imimg.com/data5/QR/VY/TK/SELLER-64612523/casement-window-500x500.jpeg",
+    image: "/images/casement-window.jpg",
     category: "aluminium",
     location: "Rajahmundry",
     completedYear: 2026,
@@ -78,7 +78,7 @@ export const projectsList: Project[] = [
     id: "sys-3",
     title: "Frameless Glass Railing",
     description: "Balcony glass railing with stainless steel fittings and toughened safety glass.",
-    image: "https://5.imimg.com/data5/NM/TM/OQ/SELLER-64612523/toughened-glass-sliding-door-500x500.jpg",
+    image: "/images/glass-sliding-door.jpg",
     category: "glass",
     location: "Rajahmundry",
     completedYear: 2026,
@@ -88,7 +88,7 @@ export const projectsList: Project[] = [
     id: "sys-4",
     title: "Sliding Doors With Pleated Mesh",
     description: "Wide sliding doors with integrated pleated mosquito mesh for balcony openings.",
-    image: "https://5.imimg.com/data5/AL/LI/CS/SELLER-64612523/upvc-glass-double-door-500x500.jpg",
+    image: "/images/upvc-double-door.jpg",
     category: "upvc",
     location: "Rajahmundry",
     completedYear: 2026,
