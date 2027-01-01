@@ -12,7 +12,7 @@ import {
   Calculator,
 } from 'lucide-react';
 import Configurator from '@/features/configurator/components/Configurator';
-import { ProductFamily } from '@/features/configurator/types';
+import { ProductCategory, ProductFamily } from '@/features/configurator/types';
 import { catalogueItems, type CatalogueCategory } from '@/lib/catalogue';
 import { cn } from '@/lib/utils';
 
@@ -25,6 +25,7 @@ const CATEGORIES: {
   tileBg: string;
   preset: {
     family: ProductFamily;
+    category: ProductCategory;
     typeId: string;
     meshId?: string;
   };
@@ -34,21 +35,21 @@ const CATEGORIES: {
     label: 'Windows',
     image: '/images/cutout-window.png',
     tileBg: 'bg-brand-tile-window',
-    preset: { family: 'upvc', typeId: 'sliding_window', meshId: 'none' },
+    preset: { family: 'upvc', category: 'windows', typeId: 'upvc-sliding-window', meshId: 'none' },
   },
   {
     id: 'doors',
     label: 'Doors',
     image: '/images/cutout-door.png',
     tileBg: 'bg-brand-tile-door',
-    preset: { family: 'upvc', typeId: 'sliding_door', meshId: 'none' },
+    preset: { family: 'upvc', category: 'doors', typeId: 'upvc-sliding-door', meshId: 'none' },
   },
   {
     id: 'mesh',
     label: 'Mosquito mesh',
     image: '/images/cutout-mesh.png',
     tileBg: 'bg-brand-tile-mesh',
-    preset: { family: 'upvc', typeId: 'sliding_window', meshId: 'pleated_mesh' },
+    preset: { family: 'upvc', category: 'mesh', typeId: 'pleated-sliding-mesh', meshId: 'none' },
   },
 ];
 
@@ -345,6 +346,7 @@ export default function HomeConfigurator() {
               key={presetKey}
               embedded
               initialFamily={activeCategory?.preset.family}
+              initialCategory={activeCategory?.preset.category}
               initialTypeId={activeCategory?.preset.typeId}
               initialMeshId={activeCategory?.preset.meshId}
             />

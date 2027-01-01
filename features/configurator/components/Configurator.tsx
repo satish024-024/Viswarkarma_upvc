@@ -13,9 +13,14 @@ import {
   Phone,
   Check,
   RotateCcw,
+  AppWindow,
+  DoorOpen,
+  Grid3X3,
+  Layers,
 } from 'lucide-react';
-import { ConfiguratorState, ProductFamily } from '../types';
+import { ConfiguratorState, ProductCategory, ProductFamily, ProductType } from '../types';
 import {
+  TYPE_CATEGORIES,
   productTypes,
   productSeries,
   colorOptions,
@@ -30,63 +35,113 @@ import { cn, formatINR, formatTelHref } from '@/lib/utils';
 
 export interface ConfiguratorProps {
   initialFamily?: ProductFamily;
+  initialCategory?: ProductCategory;
   initialTypeId?: string;
   initialMeshId?: string;
   embedded?: boolean;
 }
 
 const STEPS = [
-  { id: 1, name: 'System & Style', short: 'Style' },
+  { id: 1, name: 'Material, Type & Design', short: 'Design' },
   { id: 2, name: 'Profile Series', short: 'Series' },
-  { id: 3, name: 'Total Area', short: 'Area' },
-  { id: 4, name: 'Materials', short: 'Materials' },
-  { id: 5, name: 'Contact & Handoff', short: 'Contact' },
-  { id: 6, name: 'Estimated Quote', short: 'Summary' },
+  { id: 3, name: 'Total Area (sq.ft)', short: 'Area' },
+  { id: 4, name: 'Glass, Colour & Mesh', short: 'Options' },
+  { id: 5, name: 'Contact Details', short: 'Contact' },
+  { id: 6, name: 'Estimate Quote', short: 'Quote' },
 ];
+
+const LEGACY_TYPE_ALIASES: Record<string, string> = {
+  sliding_window: 'upvc-sliding-window',
+  three_track_mesh_window: 'upvc-3track-mesh-slider',
+  casement_window: 'upvc-casement-window',
+  tilt_turn_window: 'upvc-tilt-turn-window',
+  top_hung_window: 'upvc-top-hung-window',
+  ventilator_window: 'upvc-bathroom-ventilator',
+  fixed_window: 'upvc-fixed-window',
+  sliding_door: 'upvc-sliding-door',
+  openable_door: 'upvc-french-door',
+  slide_fold_door: 'upvc-slide-fold-door',
+  lift_slide_door: 'upvc-lift-slide-door',
+  alu_sliding_window: 'aluminium-sliding-window',
+  alu_casement_window: 'aluminium-casement-window',
+  alu_slim_system: 'aluminium-slim-window',
+  alu_fixed_window: 'office-partitions',
+  alu_sliding_door: 'aluminium-balcony-door',
+  alu_folding_door: 'aluminium-folding-door',
+  alu_openable_door: 'aluminium-balcony-door',
+};
+
+const CATEGORY_ICONS: Record<ProductCategory, React.ComponentType<{ className?: string }>> = {
+  windows: AppWindow,
+  doors: DoorOpen,
+  mesh: Grid3X3,
+  glass: Layers,
+};
+
+const CATEGORY_LABELS: Record<ProductCategory, string> = {
+  windows: 'Windows',
+  doors: 'Doors',
+  mesh: 'Mesh',
+  glass: 'Glass',
+};
+
+function getDesignsForSelection(family: ProductFamily, category: ProductCategory): ProductType[] {
+  if (category === 'mesh' || category === 'glass') {
+    return productTypes.filter((t) => t.category === category);
+  }
+  return productTypes.filter(
+    (t) => !t.universalFamily && t.family === family && t.category === category
+  );
+}
+
+function getRateBadgeLabel(type: ProductType): string {
+  if (type.pricingMode === 'quote_only') return 'Quote on survey';
+  if (type.pricingMode === 'per_unit') return `₹${type.basePricePerSqFt.toLocaleString('en-IN')}/unit`;
+  return `₹${type.basePricePerSqFt.toLocaleString('en-IN')}/sq.ft`;
+}
 
 const formatSqFt = (value: number) => {
   if (!Number.isFinite(value) || value <= 0) return '0';
   return Number.isInteger(value) ? String(value) : value.toFixed(1);
 };
 
-const TYPE_IMAGES: Record<string, string> = {
-  sliding_window: '/images/upvc-sliding.jpg',
-  casement_window: '/images/upvc-casement.jpg',
-  fixed_window: '/images/upvc-modern.jpg',
-  sliding_door: '/images/glass-sliding-door.jpg',
-  openable_door: '/images/upvc-double-door.jpg',
-  alu_sliding_window: '/images/cat-aluminium.jpg',
-  alu_casement_window: '/images/casement-window.jpg',
-  alu_fixed_window: '/images/cat-glass.jpg',
-  alu_sliding_door: '/images/glass-sliding-door.jpg',
-  alu_openable_door: '/images/upvc-double-door.jpg',
-};
-
 export default function Configurator({
   initialFamily,
+  initialCategory,
   initialTypeId,
   initialMeshId,
   embedded = false,
 }: ConfiguratorProps) {
   // Set up initial state with dynamic resolution to prevent empty strings on first render
   const [state, setState] = useState<ConfiguratorState>(() => {
-    const matchedType = initialTypeId
-      ? productTypes.find((t) => t.id === initialTypeId)
+    const resolvedId = initialTypeId
+      ? LEGACY_TYPE_ALIASES[initialTypeId] || initialTypeId
       : undefined;
-    const family = matchedType?.family || initialFamily || 'upvc';
-    const filteredTypes = productTypes.filter((t) => t.family === family);
-    const defaultType = matchedType?.id || filteredTypes[0]?.id || '';
-    const typeObj = productTypes.find((t) => t.id === defaultType);
-    const defaultSeries = typeObj?.supportedSeries[0] || '';
+    const matchedType = resolvedId
+      ? productTypes.find((t) => t.id === resolvedId)
+      : undefined;
+    const category: ProductCategory =
+      initialCategory || matchedType?.category || 'windows';
+    const family: ProductFamily =
+      initialFamily ||
+      (matchedType && !matchedType.universalFamily ? matchedType.family : 'upvc');
+    const filteredTypes = getDesignsForSelection(family, category);
+    const defaultTypeObj =
+      (matchedType && filteredTypes.some((t) => t.id === matchedType.id)
+        ? matchedType
+        : filteredTypes[0]) || productTypes[0];
+    const defaultSeries = defaultTypeObj?.supportedSeries[0] || '';
+    const isPerUnit = defaultTypeObj?.pricingMode === 'per_unit';
 
     return {
       family,
-      typeId: defaultType,
+      category,
+      typeId: defaultTypeObj.id,
       seriesId: defaultSeries,
-      totalAreaSqFt: 20,
+      totalAreaSqFt: isPerUnit ? 1 : 20,
       colorId: 'white',
       glassId: 'single_5mm_clear',
-      meshId: initialMeshId || 'none',
+      meshId: category === 'mesh' ? 'none' : initialMeshId || 'none',
       hardwareId: 'standard',
       installationRequired: true,
       customerName: '',
@@ -99,13 +154,11 @@ export default function Configurator({
   const [currentStep, setCurrentStep] = useState(1);
   const [error, setError] = useState('');
 
-  const filteredTypes = productTypes.filter((t) => t.family === state.family);
+  const filteredTypes = getDesignsForSelection(state.family, state.category);
   const selectedTypeObj =
-    productTypes.find((t) => t.id === state.typeId) || filteredTypes[0];
-  const filteredSeries = productSeries.filter(
-    (s) =>
-      s.family === state.family &&
-      selectedTypeObj?.supportedSeries.includes(s.id)
+    productTypes.find((t) => t.id === state.typeId) || filteredTypes[0] || productTypes[0];
+  const filteredSeries = productSeries.filter((s) =>
+    selectedTypeObj?.supportedSeries.includes(s.id)
   );
 
   const selectedColorObj =
@@ -119,16 +172,95 @@ export default function Configurator({
   const selectedHardwareObj =
     hardwareOptions.find((h) => h.id === state.hardwareId) || hardwareOptions[0];
 
+  const isPerUnit = selectedTypeObj.pricingMode === 'per_unit';
+  const isQuoteOnly = selectedTypeObj.pricingMode === 'quote_only';
+  const isMeshDesign = selectedTypeObj.category === 'mesh';
+
   const priceBreakdown = calculatePrice({
     ...state,
     typeId: state.typeId || selectedTypeObj?.id || '',
     seriesId: state.seriesId || selectedSeriesObj?.id || '',
   });
 
+  const handleMaterialChange = (newFamily: ProductFamily) => {
+    setError('');
+    setState((prev) => {
+      if (prev.category === 'mesh' || prev.category === 'glass') {
+        return { ...prev, family: newFamily };
+      }
+      const nextDesigns = getDesignsForSelection(newFamily, prev.category);
+      const nextType = nextDesigns[0] || productTypes[0];
+      const nextSeries = nextType.supportedSeries[0] || '';
+      const nextArea =
+        nextType.pricingMode === 'per_unit'
+          ? prev.totalAreaSqFt > 10 || prev.totalAreaSqFt < 1
+            ? 1
+            : Math.round(prev.totalAreaSqFt)
+          : prev.totalAreaSqFt < 5
+            ? 20
+            : prev.totalAreaSqFt;
+      return {
+        ...prev,
+        family: newFamily,
+        typeId: nextType.id,
+        seriesId: nextSeries,
+        totalAreaSqFt: nextArea,
+      };
+    });
+  };
+
+  const handleCategoryChange = (newCategory: ProductCategory) => {
+    setError('');
+    setState((prev) => {
+      const nextDesigns = getDesignsForSelection(prev.family, newCategory);
+      const nextType = nextDesigns[0] || productTypes[0];
+      const nextSeries = nextType.supportedSeries[0] || '';
+      const wasPerUnit = selectedTypeObj.pricingMode === 'per_unit';
+      const willBePerUnit = nextType.pricingMode === 'per_unit';
+      const nextArea = willBePerUnit
+        ? 1
+        : wasPerUnit || prev.totalAreaSqFt < 1
+          ? 20
+          : prev.totalAreaSqFt;
+      return {
+        ...prev,
+        category: newCategory,
+        typeId: nextType.id,
+        seriesId: nextSeries,
+        totalAreaSqFt: nextArea,
+        meshId: newCategory === 'mesh' ? 'none' : prev.meshId,
+      };
+    });
+  };
+
+  const handleDesignChange = (type: ProductType) => {
+    setError('');
+    setState((prev) => {
+      const wasPerUnit = selectedTypeObj.pricingMode === 'per_unit';
+      const willBePerUnit = type.pricingMode === 'per_unit';
+      const nextArea = willBePerUnit
+        ? wasPerUnit && prev.totalAreaSqFt >= 1
+          ? Math.round(prev.totalAreaSqFt)
+          : 1
+        : wasPerUnit || prev.totalAreaSqFt < 1
+          ? 20
+          : prev.totalAreaSqFt;
+      return {
+        ...prev,
+        typeId: type.id,
+        seriesId: type.supportedSeries.includes(prev.seriesId)
+          ? prev.seriesId
+          : type.supportedSeries[0] || '',
+        totalAreaSqFt: nextArea,
+        meshId: type.category === 'mesh' ? 'none' : prev.meshId,
+      };
+    });
+  };
+
   const handleNext = () => {
     setError('');
     if (currentStep === 1 && !state.typeId) {
-      setError('Please select a product style.');
+      setError('Please select a design.');
       return;
     }
     if (
@@ -139,10 +271,20 @@ export default function Configurator({
       return;
     }
     if (currentStep === 3) {
-      if (
-        !Number.isFinite(state.totalAreaSqFt) ||
-        state.totalAreaSqFt < 1 ||
-        state.totalAreaSqFt > 10000
+      if (isPerUnit) {
+        if (
+          !Number.isFinite(state.totalAreaSqFt) ||
+          state.totalAreaSqFt < 1 ||
+          state.totalAreaSqFt > 100
+        ) {
+          setError('Please enter a valid number of doors between 1 and 100.');
+          return;
+        }
+      } else if (
+        !isQuoteOnly &&
+        (!Number.isFinite(state.totalAreaSqFt) ||
+          state.totalAreaSqFt < 1 ||
+          state.totalAreaSqFt > 10000)
       ) {
         setError('Please enter a valid total area between 1 and 10,000 sq.ft.');
         return;
@@ -190,7 +332,12 @@ export default function Configurator({
   // Helper to render representative SVG schematic for selected opening style
   const renderSVGBlueprint = () => {
     const isDoor = state.typeId.includes('door');
-    const isSliding = state.typeId.includes('sliding');
+    const isSliding =
+      state.typeId.includes('sliding') || state.typeId.includes('slider');
+    const showMeshOverlay =
+      state.meshId !== 'none' ||
+      isMeshDesign ||
+      state.typeId === 'upvc-3track-mesh-slider';
 
     const canvasW = isDoor ? 156 : 210;
     const canvasH = isDoor ? 220 : 176;
@@ -315,19 +462,19 @@ export default function Configurator({
           </>
         )}
 
-        {/* Mosquito mesh pattern overlay if selected */}
-        {state.meshId !== 'none' && (
+        {/* Mosquito mesh pattern overlay if selected or mesh design */}
+        {showMeshOverlay && (
           <pattern id="meshGrid" width="4" height="4" patternUnits="userSpaceOnUse">
             <path
               d="M 4 0 L 0 0 0 4"
               fill="none"
               stroke="#475569"
               strokeWidth="0.15"
-              opacity="0.3"
+              opacity="0.35"
             />
           </pattern>
         )}
-        {state.meshId !== 'none' && (
+        {showMeshOverlay && (
           <rect x="8" y="8" width="84" height="84" fill="url(#meshGrid)" pointerEvents="none" />
         )}
       </svg>
@@ -338,7 +485,7 @@ export default function Configurator({
     <div
       className={cn(
         'w-full font-sans',
-        embedded ? 'max-w-full' : 'max-w-6xl mx-auto py-4 px-4 sm:px-6 lg:px-8'
+        embedded ? 'max-w-full' : 'max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8'
       )}
     >
       {/* Standalone page header (hidden when embedded on homepage) */}
@@ -468,9 +615,9 @@ export default function Configurator({
       </div>
 
       {/* Main content grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start">
         {/* Left column: Controls wizard */}
-        <div className="lg:col-span-7 min-w-0 flex flex-col">
+        <div className="lg:col-span-8 min-w-0 flex flex-col">
           <div className="rounded-2xl border border-brand-border bg-white shadow-xs overflow-hidden">
             <div className="p-4 sm:p-6 lg:p-8">
               {error && (
@@ -492,123 +639,191 @@ export default function Configurator({
                   transition={{ duration: 0.18 }}
                   className="min-h-[280px]"
                 >
-                  {/* STEP 1: FAMILY & TYPE */}
+                  {/* STEP 1: MATERIAL -> TYPE -> DESIGN */}
                   {currentStep === 1 && (
-                    <div className="space-y-6">
+                    <div className="space-y-6 sm:space-y-7">
+                      {/* 1. FIRST: Select Material (big cards) */}
                       <div>
-                        <p className="text-xs font-extrabold text-brand-bronze uppercase tracking-wider mb-3">
-                          1. Select Base System
-                        </p>
-                        <div className="grid grid-cols-2 gap-3">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setState((prev) => ({
-                                ...prev,
-                                family: 'upvc',
-                                typeId: 'sliding_window',
-                                seriesId: '60mm_series',
-                              }))
-                            }
-                            aria-pressed={state.family === 'upvc'}
-                            className={cn(
-                              'relative min-h-[86px] p-3.5 sm:p-4 rounded-2xl border-2 text-left transition-all duration-150 cursor-pointer active:scale-[0.985]',
-                              state.family === 'upvc'
-                                ? 'border-brand-primary bg-brand-ivory ring-1 ring-brand-hero-gold/60'
-                                : 'border-brand-border hover:border-brand-secondary/70 bg-white'
-                            )}
-                          >
-                            {state.family === 'upvc' && (
-                              <span
-                                aria-hidden="true"
-                                className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-brand-primary text-white flex items-center justify-center"
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <p className="text-xs sm:text-[13px] font-extrabold text-brand-bronze uppercase tracking-wider">
+                            1. Choose Material
+                          </p>
+                          <span className="text-[11px] font-semibold text-brand-muted">
+                            Required
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-3 sm:gap-4" role="group" aria-label="Choose material">
+                          {(
+                            [
+                              {
+                                id: 'upvc' as ProductFamily,
+                                title: 'uPVC',
+                                subtitle: 'Thermal, sound & monsoon sealing',
+                                image: '/images/cat-upvc.jpg',
+                              },
+                              {
+                                id: 'aluminium' as ProductFamily,
+                                title: 'Aluminium',
+                                subtitle: 'Slim frames for wide glass views',
+                                image: '/images/cat-aluminium.jpg',
+                              },
+                            ] as const
+                          ).map((mat) => {
+                            const active = state.family === mat.id;
+                            return (
+                              <button
+                                key={mat.id}
+                                type="button"
+                                onClick={() => handleMaterialChange(mat.id)}
+                                aria-pressed={active}
+                                className={cn(
+                                  'group relative overflow-hidden rounded-2xl border-2 text-left transition-all duration-150 cursor-pointer active:scale-[0.985] flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4 p-3 sm:p-4 min-h-[104px] sm:min-h-[112px]',
+                                  active
+                                    ? 'border-brand-primary bg-brand-ivory ring-2 ring-brand-hero-gold/60 shadow-sm'
+                                    : 'border-brand-border hover:border-brand-secondary/70 bg-white'
+                                )}
                               >
-                                <Check className="w-3 h-3" strokeWidth={3} />
-                              </span>
-                            )}
-                            <span className="block font-extrabold text-[15px] sm:text-lg text-brand-primary pr-6 leading-tight">
-                              uPVC Systems
-                            </span>
-                            <span className="block text-[11.5px] sm:text-xs text-brand-muted mt-1 leading-snug">
-                              Thermal, sound &amp; weather insulation.
-                            </span>
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setState((prev) => ({
-                                ...prev,
-                                family: 'aluminium',
-                                typeId: 'alu_sliding_window',
-                                seriesId: 'alu_50mm_series',
-                              }))
-                            }
-                            aria-pressed={state.family === 'aluminium'}
-                            className={cn(
-                              'relative min-h-[86px] p-3.5 sm:p-4 rounded-2xl border-2 text-left transition-all duration-150 cursor-pointer active:scale-[0.985]',
-                              state.family === 'aluminium'
-                                ? 'border-brand-primary bg-brand-ivory ring-1 ring-brand-hero-gold/60'
-                                : 'border-brand-border hover:border-brand-secondary/70 bg-white'
-                            )}
-                          >
-                            {state.family === 'aluminium' && (
-                              <span
-                                aria-hidden="true"
-                                className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-brand-primary text-white flex items-center justify-center"
-                              >
-                                <Check className="w-3 h-3" strokeWidth={3} />
-                              </span>
-                            )}
-                            <span className="block font-extrabold text-[15px] sm:text-lg text-brand-primary pr-6 leading-tight">
-                              Aluminium
-                            </span>
-                            <span className="block text-[11.5px] sm:text-xs text-brand-muted mt-1 leading-snug">
-                              Slimline frame strength for wide glass views.
-                            </span>
-                          </button>
+                                <div className="w-12 h-12 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-brand-light shrink-0 border border-brand-border/60">
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img
+                                    src={mat.image}
+                                    alt=""
+                                    aria-hidden="true"
+                                    className="w-full h-full object-cover"
+                                  />
+                                </div>
+                                <div className="min-w-0 pr-5 sm:pr-6">
+                                  <span className="block font-extrabold text-[17px] sm:text-[21px] text-brand-primary leading-tight">
+                                    {mat.title}
+                                  </span>
+                                  <span className="block text-[11.5px] sm:text-[13px] text-brand-muted mt-0.5 sm:mt-1 leading-snug">
+                                    {mat.subtitle}
+                                  </span>
+                                </div>
+                                {active && (
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-6 h-6 rounded-full bg-brand-primary text-white flex items-center justify-center shadow-xs"
+                                  >
+                                    <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                                  </span>
+                                )}
+                              </button>
+                            );
+                          })}
                         </div>
                       </div>
 
+                      {/* 2. THEN: Select Type (Windows / Doors / Mesh / Glass) */}
                       <div>
-                        <p className="text-xs font-extrabold text-brand-bronze uppercase tracking-wider mb-3">
-                          2. Select Opening Style
-                        </p>
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                          <p className="text-xs sm:text-[13px] font-extrabold text-brand-bronze uppercase tracking-wider">
+                            2. Choose Type
+                          </p>
+                          {(state.category === 'mesh' || state.category === 'glass') && (
+                            <span className="text-[11px] font-semibold text-brand-secondary">
+                              Works with both uPVC &amp; Aluminium
+                            </span>
+                          )}
+                        </div>
+                        <div
+                          className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3"
+                          role="group"
+                          aria-label="Choose product type"
+                        >
+                          {TYPE_CATEGORIES.map((cat) => {
+                            const Icon = CATEGORY_ICONS[cat.id];
+                            const active = state.category === cat.id;
+                            const count = getDesignsForSelection(state.family, cat.id).length;
+                            return (
+                              <button
+                                key={cat.id}
+                                type="button"
+                                aria-pressed={active}
+                                onClick={() => handleCategoryChange(cat.id)}
+                                className={cn(
+                                  'relative min-h-[68px] sm:min-h-[82px] px-3 py-3 rounded-2xl border-2 text-left sm:text-center transition-all duration-150 cursor-pointer active:scale-[0.985] flex sm:flex-col items-center sm:justify-center gap-2.5 sm:gap-1',
+                                  active
+                                    ? 'border-brand-primary bg-brand-primary text-white shadow-sm'
+                                    : 'border-brand-border bg-white text-brand-primary hover:border-brand-secondary/70 hover:bg-brand-ivory/40'
+                                )}
+                              >
+                                <Icon
+                                  className={cn(
+                                    'w-5 h-5 shrink-0',
+                                    active ? 'text-brand-hero-gold' : 'text-brand-secondary'
+                                  )}
+                                />
+                                <div className="min-w-0">
+                                  <span className="block font-extrabold text-[14px] sm:text-[15px] leading-tight">
+                                    {cat.label}
+                                  </span>
+                                  <span
+                                    className={cn(
+                                      'block text-[11px] font-semibold mt-0.5 tabular-nums',
+                                      active ? 'text-brand-hero-action/90' : 'text-brand-muted'
+                                    )}
+                                  >
+                                    {count} {count === 1 ? 'design' : 'designs'}
+                                  </span>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* 3. THEN: Filtered Design / Style Image Cards */}
+                      <div>
+                        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                          <p className="text-xs sm:text-[13px] font-extrabold text-brand-bronze uppercase tracking-wider">
+                            3. Choose Design
+                          </p>
+                          <span className="text-[11.5px] font-semibold text-brand-muted">
+                            {state.category === 'mesh' || state.category === 'glass'
+                              ? `${CATEGORY_LABELS[state.category]} · ${filteredTypes.length} ${
+                                  filteredTypes.length === 1 ? 'design' : 'designs'
+                                }`
+                              : `${state.family === 'upvc' ? 'uPVC' : 'Aluminium'} ${
+                                  CATEGORY_LABELS[state.category]
+                                } · ${filteredTypes.length} ${
+                                  filteredTypes.length === 1 ? 'design' : 'designs'
+                                }`}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-3.5">
                           {filteredTypes.map((type) => {
                             const isSelected = state.typeId === type.id;
-                            const imgSrc =
-                              TYPE_IMAGES[type.id] || '/images/cat-upvc.jpg';
+                            const imgSrc = type.image || '/images/cat-upvc.jpg';
+                            const isContain = type.imageFit === 'contain';
                             return (
                               <button
                                 key={type.id}
                                 type="button"
                                 aria-pressed={isSelected}
-                                onClick={() =>
-                                  setState((prev) => ({
-                                    ...prev,
-                                    typeId: type.id,
-                                    seriesId: type.supportedSeries.includes(
-                                      prev.seriesId
-                                    )
-                                      ? prev.seriesId
-                                      : type.supportedSeries[0] || '',
-                                  }))
-                                }
+                                onClick={() => handleDesignChange(type)}
                                 className={cn(
-                                  'group relative overflow-hidden rounded-2xl border-2 text-left transition-all duration-150 cursor-pointer flex flex-col active:scale-[0.985]',
+                                  'group relative overflow-hidden rounded-2xl border-2 text-left transition-all duration-150 cursor-pointer flex flex-col active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary',
                                   isSelected
-                                    ? 'border-brand-primary bg-brand-ivory ring-1 ring-brand-hero-gold/60 shadow-xs'
+                                    ? 'border-brand-primary bg-brand-ivory ring-2 ring-brand-hero-gold/60 shadow-sm'
                                     : 'border-brand-border hover:border-brand-secondary/70 bg-white'
                                 )}
                               >
-                                <div className="relative w-full aspect-[16/10] bg-brand-light overflow-hidden">
+                                <div
+                                  className={cn(
+                                    'relative w-full aspect-[4/3] overflow-hidden',
+                                    isContain ? 'bg-white' : 'bg-brand-light'
+                                  )}
+                                >
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
                                   <img
                                     src={imgSrc}
                                     alt={type.name}
                                     loading="lazy"
-                                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                                    className={cn(
+                                      'w-full h-full transition-transform duration-300 group-hover:scale-[1.03]',
+                                      isContain ? 'object-contain p-2' : 'object-cover'
+                                    )}
                                   />
                                   {isSelected && (
                                     <span
@@ -618,22 +833,25 @@ export default function Configurator({
                                       <Check className="w-3.5 h-3.5" strokeWidth={3} />
                                     </span>
                                   )}
-                                  <span className="absolute bottom-2 left-2 rounded-full bg-brand-primary/90 text-brand-hero-action px-2 py-0.5 text-[10.5px] font-bold backdrop-blur-xs tabular-nums">
-                                    ₹{type.basePricePerSqFt}/sq.ft
+                                  <span className="absolute bottom-2 left-2 rounded-full bg-brand-primary/92 text-brand-hero-action px-2 py-0.5 text-[10.5px] font-bold backdrop-blur-xs tabular-nums">
+                                    {getRateBadgeLabel(type)}
                                   </span>
                                 </div>
-                                <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between gap-1">
-                                  <span className="font-extrabold text-[13px] sm:text-sm text-brand-primary leading-snug">
+                                <div className="p-2.5 sm:p-3 flex-1 flex flex-col justify-between gap-1">
+                                  <span className="font-extrabold text-[12.5px] sm:text-[13.5px] text-brand-primary leading-snug line-clamp-2">
                                     {type.name}
                                   </span>
-                                  <span className="hidden sm:block text-xs text-brand-muted leading-relaxed line-clamp-2">
-                                    {type.description}
+                                  <span className="text-[10.5px] sm:text-[11px] font-semibold text-brand-bronze leading-tight tabular-nums">
+                                    {type.priceRangeLabel}
                                   </span>
                                 </div>
                               </button>
                             );
                           })}
                         </div>
+                        <p className="mt-3 text-[11px] text-brand-muted">
+                          *All 29 catalogue designs shown with lower-mid Rajahmundry estimate rates. Final written quote after free site measurement.
+                        </p>
                       </div>
                     </div>
                   )}
@@ -679,9 +897,11 @@ export default function Configurator({
                                     {series.thickness}
                                   </span>
                                   <span className="text-xs font-bold text-brand-secondary tabular-nums">
-                                    {series.priceModifierPerSqFt === 0
-                                      ? 'Base Rate'
-                                      : `+${formatINR(series.priceModifierPerSqFt)}/sq.ft`}
+                                    {isPerUnit || isQuoteOnly
+                                      ? 'Confirmed on survey'
+                                      : series.priceModifierPerSqFt === 0
+                                        ? 'Base Rate'
+                                        : `+${formatINR(series.priceModifierPerSqFt)}/sq.ft`}
                                   </span>
                                 </div>
                                 <p className="text-xs text-brand-muted leading-relaxed">
@@ -708,15 +928,23 @@ export default function Configurator({
                     </div>
                   )}
 
-                  {/* STEP 3: TOTAL AREA */}
+                  {/* STEP 3: TOTAL AREA OR UNIT COUNT */}
                   {currentStep === 3 && (
                     <div className="space-y-6">
                       <div>
                         <p className="text-xs font-extrabold text-brand-bronze uppercase tracking-wider mb-1">
-                          Enter Total Area (sq.ft)
+                          {isPerUnit
+                            ? 'Enter Number of Doors'
+                            : isQuoteOnly
+                              ? 'Approximate Area (Optional)'
+                              : 'Enter Total Area (sq.ft)'}
                         </p>
                         <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
-                          Add up all your windows or doors together. Exact sizes will be measured during our free site visit in Rajahmundry.
+                          {isPerUnit
+                            ? 'This door is priced per unit. Tell us how many doors you need — exact opening size is verified at our free site visit.'
+                            : isQuoteOnly
+                              ? 'Facade & elevation glass is quoted after a site survey depending on height, scaffolding and glass spec. Enter an approximate area if known.'
+                              : 'Add up all your windows or doors together. Exact sizes will be measured during our free site visit in Rajahmundry.'}
                         </p>
                       </div>
 
@@ -725,17 +953,17 @@ export default function Configurator({
                           htmlFor="cfg-total-area"
                           className="text-sm font-extrabold text-brand-primary block"
                         >
-                          Total area (sq.ft)
+                          {isPerUnit ? 'Quantity (door units)' : 'Total area (sq.ft)'}
                         </label>
                         <div className="relative">
                           <input
                             id="cfg-total-area"
                             type="number"
-                            inputMode="decimal"
-                            min="1"
-                            max="10000"
-                            step="any"
-                            placeholder="e.g. 20"
+                            inputMode={isPerUnit ? 'numeric' : 'decimal'}
+                            min={isQuoteOnly ? '0' : '1'}
+                            max={isPerUnit ? '100' : '10000'}
+                            step={isPerUnit ? '1' : 'any'}
+                            placeholder={isPerUnit ? 'e.g. 2' : 'e.g. 20'}
                             value={state.totalAreaSqFt === 0 ? '' : state.totalAreaSqFt}
                             onChange={(e) => {
                               const raw = e.target.value;
@@ -743,7 +971,7 @@ export default function Configurator({
                                 setState((prev) => ({ ...prev, totalAreaSqFt: 0 }));
                                 return;
                               }
-                              const parsed = parseFloat(raw);
+                              const parsed = isPerUnit ? parseInt(raw, 10) : parseFloat(raw);
                               if (Number.isFinite(parsed)) {
                                 setState((prev) => ({
                                   ...prev,
@@ -757,11 +985,19 @@ export default function Configurator({
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-bold text-brand-bronze"
                           >
-                            sq.ft
+                            {isPerUnit ? 'units' : 'sq.ft'}
                           </span>
                         </div>
                         <p className="text-xs sm:text-[13px] text-brand-muted leading-relaxed">
-                          Example: a <span className="font-bold text-brand-primary">4 × 5 ft window = 20 sq.ft</span>. Add all windows together (e.g., 3 windows of 20 sq.ft = 60 sq.ft).
+                          {isPerUnit ? (
+                            <>
+                              Example: <span className="font-bold text-brand-primary">1 bathroom + 1 utility door = 2 units</span>.
+                            </>
+                          ) : (
+                            <>
+                              Example: a <span className="font-bold text-brand-primary">4 × 5 ft window = 20 sq.ft</span>. Add all windows together (e.g., 3 windows of 20 sq.ft = 60 sq.ft).
+                            </>
+                          )}
                         </p>
                       </div>
                     </div>
@@ -869,6 +1105,11 @@ export default function Configurator({
                         >
                           3. Integrated Mosquito Mesh Screen
                         </label>
+                        {isMeshDesign ? (
+                          <div className="rounded-xl border border-brand-hero-gold/60 bg-brand-ivory/70 px-4 py-3 text-xs font-semibold text-brand-primary">
+                            Mosquito mesh is already included in your selected design ({selectedTypeObj.name}). Final mesh media (fiberglass ₹40–₹90, SS304 ₹150–₹250, pleated ₹180–₹280/sq.ft*) is confirmed on site survey.
+                          </div>
+                        ) : (
                         <div className="relative">
                           <select
                             id="cfg-mesh"
@@ -896,6 +1137,7 @@ export default function Configurator({
                             </svg>
                           </div>
                         </div>
+                        )}
                       </div>
 
                       {/* Hardware Level */}
@@ -1082,8 +1324,11 @@ export default function Configurator({
                           Estimated Price Guide
                         </span>
                         <div className="text-2xl sm:text-4xl font-extrabold text-brand-primary tracking-tight tabular-nums">
-                          {formatINR(priceBreakdown.estimatedMinTotal)} –{' '}
-                          {formatINR(priceBreakdown.estimatedMaxTotal)}
+                          {isQuoteOnly
+                            ? 'Quote on site survey'
+                            : `${formatINR(priceBreakdown.estimatedMinTotal)} – ${formatINR(
+                                priceBreakdown.estimatedMaxTotal
+                              )}`}
                         </div>
                         <p className="text-xs text-brand-muted font-semibold max-w-md mx-auto leading-relaxed">
                           Estimate only — final written quotation after free site measurement in Rajahmundry.
@@ -1096,27 +1341,37 @@ export default function Configurator({
                         </p>
                         <div className="grid grid-cols-2 gap-2.5 text-xs">
                           <div className="rounded-xl bg-brand-light/70 p-3">
-                            <span className="text-brand-muted block mb-0.5">Base System</span>
+                            <span className="text-brand-muted block mb-0.5">Material</span>
                             <span className="font-extrabold text-brand-primary">
-                              {state.family === 'upvc' ? 'uPVC' : 'Aluminium'} Systems
+                              {state.family === 'upvc' ? 'uPVC' : 'Aluminium'}
                             </span>
                           </div>
                           <div className="rounded-xl bg-brand-light/70 p-3">
-                            <span className="text-brand-muted block mb-0.5">Frame Style</span>
+                            <span className="text-brand-muted block mb-0.5">Type</span>
+                            <span className="font-extrabold text-brand-primary">
+                              {CATEGORY_LABELS[selectedTypeObj.category]}
+                            </span>
+                          </div>
+                          <div className="rounded-xl bg-brand-light/70 p-3 col-span-2">
+                            <span className="text-brand-muted block mb-0.5">Design</span>
                             <span className="font-extrabold text-brand-primary">
                               {selectedTypeObj?.name}
                             </span>
                           </div>
                           <div className="rounded-xl bg-brand-light/70 p-3">
-                            <span className="text-brand-muted block mb-0.5">Profile Class</span>
+                            <span className="text-brand-muted block mb-0.5">Profile Series</span>
                             <span className="font-extrabold text-brand-primary">
                               {selectedSeriesObj?.name}
                             </span>
                           </div>
                           <div className="rounded-xl bg-brand-light/70 p-3">
-                            <span className="text-brand-muted block mb-0.5">Total Area</span>
+                            <span className="text-brand-muted block mb-0.5">
+                              {isPerUnit ? 'Quantity' : 'Total Area'}
+                            </span>
                             <span className="font-extrabold text-brand-primary tabular-nums">
-                              {formatSqFt(priceBreakdown.areaSqFt)} sq.ft
+                              {isPerUnit
+                                ? `${Math.max(1, Math.round(priceBreakdown.areaSqFt))} unit(s)`
+                                : `${formatSqFt(priceBreakdown.areaSqFt)} sq.ft`}
                             </span>
                           </div>
                           <div className="rounded-xl bg-brand-light/70 p-3">
@@ -1235,7 +1490,7 @@ export default function Configurator({
         </div>
 
         {/* Right column: Blueprint / Specs summary */}
-        <div className="lg:col-span-5 min-w-0 lg:sticky lg:top-24">
+        <div className="lg:col-span-4 min-w-0 lg:sticky lg:top-24">
           <div className="rounded-2xl border border-brand-border bg-brand-ivory/40 overflow-hidden shadow-xs">
             <div className="px-5 py-3.5 bg-brand-primary text-white flex items-center justify-between">
               <span className="text-xs font-extrabold uppercase tracking-wider">
@@ -1245,10 +1500,14 @@ export default function Configurator({
             </div>
 
             {currentStep !== 3 && (
-              <div className="p-5 sm:p-6 flex flex-col items-center justify-center min-h-[240px] sm:min-h-[270px] border-b border-brand-border bg-white">
+              <div className="p-5 sm:p-6 flex flex-col items-center justify-center min-h-[220px] sm:min-h-[250px] border-b border-brand-border bg-white">
                 {renderSVGBlueprint()}
                 <div className="mt-4 flex items-center gap-2 text-xs font-extrabold text-brand-primary bg-brand-ivory px-4 py-1.5 rounded-full border border-brand-hero-gold/60 tabular-nums">
-                  <span>{formatSqFt(priceBreakdown.areaSqFt)} sq.ft total</span>
+                  <span>
+                    {isPerUnit
+                      ? `${Math.max(1, Math.round(priceBreakdown.areaSqFt))} unit(s)`
+                      : `${formatSqFt(priceBreakdown.areaSqFt)} sq.ft total`}
+                  </span>
                 </div>
               </div>
             )}
@@ -1259,17 +1518,35 @@ export default function Configurator({
               </h4>
               <div className="space-y-2.5 text-xs tabular-nums">
                 <div className="flex justify-between gap-3">
-                  <span className="text-brand-muted">Total Area</span>
+                  <span className="text-brand-muted">Selection</span>
+                  <span className="font-bold text-brand-primary text-right">
+                    {state.family === 'upvc' ? 'uPVC' : 'Aluminium'} · {CATEGORY_LABELS[selectedTypeObj.category]}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <span className="text-brand-muted shrink-0">Design</span>
+                  <span className="font-bold text-brand-primary text-right leading-snug">
+                    {selectedTypeObj.name}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <span className="text-brand-muted">{isPerUnit ? 'Quantity' : 'Total Area'}</span>
                   <span className="font-bold text-brand-primary whitespace-nowrap">
-                    {formatSqFt(priceBreakdown.areaSqFt)} sq.ft
+                    {isPerUnit
+                      ? `${Math.max(1, Math.round(priceBreakdown.areaSqFt))} unit(s)`
+                      : `${formatSqFt(priceBreakdown.areaSqFt)} sq.ft`}
                   </span>
                 </div>
                 <div className="flex justify-between gap-3">
                   <span className="text-brand-muted">
-                    Base Frame Rate ({state.family === 'upvc' ? 'uPVC' : 'Aluminium'})
+                    {isPerUnit ? 'Base Door Rate' : `Base Rate (${state.family === 'upvc' ? 'uPVC' : 'Aluminium'})`}
                   </span>
                   <span className="font-bold text-brand-primary whitespace-nowrap">
-                    {formatINR(priceBreakdown.basePricePerSqFt)}/sq.ft
+                    {isQuoteOnly
+                      ? 'On survey'
+                      : isPerUnit
+                        ? `${formatINR(priceBreakdown.basePricePerSqFt)}/unit`
+                        : `${formatINR(priceBreakdown.basePricePerSqFt)}/sq.ft`}
                   </span>
                 </div>
                 {priceBreakdown.seriesModifierPerSqFt > 0 && (
@@ -1338,8 +1615,11 @@ export default function Configurator({
                   <div className="flex flex-wrap justify-between items-baseline gap-2 text-sm font-extrabold text-brand-primary">
                     <span>Estimated Range</span>
                     <span className="text-brand-bronze text-base">
-                      {formatINR(priceBreakdown.estimatedMinTotal)} –{' '}
-                      {formatINR(priceBreakdown.estimatedMaxTotal)}
+                      {isQuoteOnly
+                        ? 'Quote on survey'
+                        : `${formatINR(priceBreakdown.estimatedMinTotal)} – ${formatINR(
+                            priceBreakdown.estimatedMaxTotal
+                          )}`}
                     </span>
                   </div>
                   <p className="text-[11px] text-brand-muted leading-snug">
