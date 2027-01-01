@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Mail, Phone, MapPin, Clock, MessageSquare, Award } from 'lucide-react';
+import { Phone, MapPin, Clock, MessageSquare, Award } from 'lucide-react';
 import { businessSettings, serviceVerticals, serviceAreas } from '@/lib/data/business';
 
 export default function Footer() {
@@ -17,15 +17,15 @@ export default function Footer() {
         <div className="lg:col-span-4 space-y-6">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-10 h-10 rounded-lg bg-brand-secondary flex items-center justify-center text-white font-bold">
-              D
+              V
             </div>
             <div>
-              <span className="text-base font-bold text-white block tracking-tight">Daddy</span>
+              <span className="text-base font-bold text-white block tracking-tight">Viswakarma</span>
               <span className="text-[10px] font-bold text-brand-secondary block uppercase tracking-wider -mt-1.5">uPVC & Aluminium</span>
             </div>
           </Link>
           <p className="text-xs text-slate-400 leading-relaxed">
-            With over {businessSettings.experienceYears} years of custom manufacturing experience, we specialize in high-performance windows, doors, mosquito meshes, and structural glass installations. Fabricated in our local facility and installed by experts.
+            Family-run fabrication workshop in Bommuru, Rajahmundry. We specialize in high-performance windows, doors, mosquito meshes, and structural glass installations. Fabricated in our local facility and installed by experts.
           </p>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1 text-[11px] font-semibold text-white bg-slate-800 px-3 py-1 rounded-md border border-slate-700">
@@ -85,9 +85,9 @@ export default function Footer() {
               </div>
             </li>
             <li className="flex items-start gap-2.5">
-              <Mail className="w-4 h-4 text-slate-500 flex-shrink-0 mt-0.5" />
-              <a href={`mailto:${businessSettings.email}`} className="hover:text-white">
-                {businessSettings.email}
+              <MessageSquare className="w-4 h-4 text-slate-500 flex-shrink-0 mt-0.5" />
+              <a href={`https://wa.me/${businessSettings.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                WhatsApp: +91 95056 83584
               </a>
             </li>
             <li className="flex items-start gap-2.5">

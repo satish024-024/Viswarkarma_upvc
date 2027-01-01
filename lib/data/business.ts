@@ -1,15 +1,16 @@
 import { BusinessSettings, ServiceVertical, Project, Testimonial, FAQ, ServiceArea } from '@/types/entities';
 
+// Canonical business facts. Keep identical on Google Business Profile and Justdial.
 export const businessSettings: BusinessSettings = {
-  name: "Daddy uPVC & Aluminium",
-  tagline: "25+ Years of Custom Fabrication & Precision Installation",
-  phone: "+91 98860 12345",
-  whatsapp: "+919886012345",
-  email: "contact@daddyupvc.com",
-  address: "Bangalore Fabrication Workshop & Office, Bengaluru, Karnataka, India",
+  name: "Viswakarma uPVC & Aluminium",
+  tagline: "Custom Fabrication & Installation in Rajahmundry",
+  phone: "+91 73370 13989",
+  whatsapp: "+919505683584",
+  email: "",
+  address: "Door No. 3-144, Venkatagiri Konda Street, Bommuru, Rajahmundry, Andhra Pradesh 533124, India",
   hours: "Monday - Saturday: 9:30 AM - 7:00 PM",
-  googleMapUrl: "",
-  experienceYears: 25
+  googleMapUrl: "https://www.google.com/maps/search/?api=1&query=Viswakarma+upvc+Bommuru+Rajahmundry",
+  experienceYears: 0
 };
 
 export const serviceVerticals: ServiceVertical[] = [
@@ -17,154 +18,94 @@ export const serviceVerticals: ServiceVertical[] = [
     id: "upvc",
     title: "uPVC Windows & Doors",
     slug: "upvc",
-    description: "Premium German-engineered uPVC profiles providing excellent thermal insulation, acoustic damping (up to 40dB reduction), water-tightness, and multi-point locking security. Customized for modern apartments and private villas.",
+    description: "uPVC profiles with thermal insulation, sound reduction, water-tight sealing and multi-point locking security. Custom sizes for homes and villas in Rajahmundry.",
     image: "https://5.imimg.com/data5/RU/GG/VF/SELLER-64612523/upvc-sliding-window-profiles-500x500.jpg",
     system: "upvc",
-    features: [
-      "20-Year Profile Warranty",
-      "Multi-point Locking Systems",
-      "Steel Reinforcement Core",
-      "Excellent Sound Insulation",
-      "Zero Maintenance required"
-    ]
+    features: ["Profile Warranty Support", "Multi-point Locking Systems", "Steel Reinforcement Core", "Sound Insulation", "Low Maintenance"]
   },
   {
     id: "aluminium",
     title: "Aluminium Windows & Doors",
     slug: "aluminium",
-    description: "Sleek, architectural-grade aluminium systems with slim sightlines, thermal break technology, and superior structural strength. Ideal for large structural openings, high-rise wind loads, and modern panoramic views.",
+    description: "Slim aluminium systems for large openings and modern elevations, fabricated to size at our Bommuru workshop.",
     image: "https://5.imimg.com/data5/QG/ME/JW/SELLER-64612523/upvc-casement-window-500x500.jpg",
     system: "aluminium",
-    features: [
-      "Slim Architectural Profiles",
-      "Thermal Break Technology",
-      "Heavy Wind-Load Resistant",
-      "Anodized & Powder Coated Finishes",
-      "Lifetime Structural Durability"
-    ]
+    features: ["Slim Profiles", "Large Opening Options", "Anodized & Powder Coated Finishes", "Strong Structural Frames"]
   },
   {
     id: "mesh",
     title: "Mosquito Mesh Systems",
     slug: "mosquito-mesh",
-    description: "Mosquito protection screens integrated directly into window/door profiles or retrofitted cleanly. We offer flexible fiberglass mesh, pleated mesh for wide balcony doors, and high-strength stainless steel security mesh.",
+    description: "Pleated, sliding and roll-up mosquito mesh fitted into window and door profiles, including wide balcony doors.",
     image: "https://5.imimg.com/data5/SU/TW/MD/SELLER-64612523/heavy-duty-adjustable-copper-wheel-roller-500x500.jpg",
     system: "mesh",
-    features: [
-      "Pleated, Sliding & Roll-up systems",
-      "SS304 Marine Grade Mesh",
-      "Fiberglass Invisible Mesh",
-      "Pest & Mosquito Shielding",
-      "Smooth Child-Safe Operation"
-    ]
+    features: ["Pleated, Sliding & Roll-up systems", "Stainless Steel Mesh Options", "Fiberglass Mesh", "Smooth Operation"]
   },
   {
     id: "glass",
     title: "Glass Railing & Structural Glass",
     slug: "glass-railing",
-    description: "Premium architectural glass solutions including frameless glass railings for balconies, spider-fitting elevation glass, double-glazed structural partitions, and premium toughened glass work.",
+    description: "Frameless glass railings for balconies, elevation glass and toughened glass work, measured and installed by our team.",
     image: "https://5.imimg.com/data5/NM/TM/OQ/SELLER-64612523/toughened-glass-sliding-door-500x500.jpg",
     system: "glass",
-    features: [
-      "Toughened & Laminated Safety Glass",
-      "Stainless Steel 316 Spigots & Handrails",
-      "Spider-Fitting Structural Glazing",
-      "Wind-Load Engineered Balconies",
-      "Modern Architectural Look"
-    ]
+    features: ["Toughened & Laminated Safety Glass", "Stainless Steel Fittings", "Balcony Glass Railing", "Elevation Glass"]
   }
 ];
 
+// Example systems we fabricate. Replace with real job photos and areas as they are collected.
 export const projectsList: Project[] = [
   {
-    id: "proj-1",
-    title: "Modern Villa uPVC Installation",
-    description: "Full-house custom uPVC casement windows and wide sliding doors installed for a luxury villa in Sarjapur, featuring Golden Oak wood finish and double-glazed toughened glass.",
+    id: "sys-1",
+    title: "uPVC Sliding Windows",
+    description: "Custom uPVC sliding windows with steel reinforcement and multi-point locking, made to your opening size.",
     image: "https://5.imimg.com/data5/MM/LH/JN/SELLER-64612523/upvc-modern-windows-500x500.jpg",
     category: "upvc",
-    location: "Sarjapur Road, Bangalore",
-    completedYear: 2025,
-    specs: {
-      system: "uPVC Windows & Doors",
-      series: "88mm Premium Sliding",
-      glass: "6mm + 12Ar + 6mm DGU Toughened",
-      color: "Golden Oak Finish"
-    }
+    location: "Rajahmundry",
+    completedYear: 2026,
+    specs: { system: "uPVC Windows & Doors", series: "Premium Sliding", glass: "Toughened Glass Options", color: "White / Colour Options" }
   },
   {
-    id: "proj-2",
-    title: "High-Rise Apartment Aluminium Work",
-    description: "Sleek slate-grey anodized aluminium sliding balcony windows engineered for high-altitude wind load resistance in a 24th-floor apartment in Whitefield.",
+    id: "sys-2",
+    title: "Aluminium Sliding Windows",
+    description: "Slim aluminium sliding systems for balconies and large openings.",
     image: "https://5.imimg.com/data5/QR/VY/TK/SELLER-64612523/casement-window-500x500.jpeg",
     category: "aluminium",
-    location: "Whitefield, Bangalore",
-    completedYear: 2025,
-    specs: {
-      system: "Slimline Aluminium Systems",
-      series: "90mm Thermal Break Sliding",
-      glass: "6mm Clear Toughened Glass",
-      color: "Anthracite Matte Grey"
-    }
+    location: "Rajahmundry",
+    completedYear: 2026,
+    specs: { system: "Aluminium Systems", series: "Slimline Sliding", glass: "Toughened Glass Options", color: "Anodized / Powder Coated" }
   },
   {
-    id: "proj-3",
-    title: "Frameless Glass Railing Installation",
-    description: "Custom frameless glass balcony railings utilizing heavy-duty floor-mounted SS316 spigots and 12mm laminated toughened safety glass for clear views.",
+    id: "sys-3",
+    title: "Frameless Glass Railing",
+    description: "Balcony glass railing with stainless steel fittings and toughened safety glass.",
     image: "https://5.imimg.com/data5/NM/TM/OQ/SELLER-64612523/toughened-glass-sliding-door-500x500.jpg",
     category: "glass",
-    location: "Koramangala, Bangalore",
-    completedYear: 2024,
-    specs: {
-      system: "Frameless Glass Railing",
-      series: "Heavy-Duty SS316 Base Spigots",
-      glass: "12mm Laminated Toughened Safety Glass",
-      color: "Satin Brush Finish"
-    }
+    location: "Rajahmundry",
+    completedYear: 2026,
+    specs: { system: "Frameless Glass Railing", series: "SS Fittings", glass: "Toughened Safety Glass", color: "Clear / Tinted" }
   },
   {
-    id: "proj-4",
-    title: "uPVC Sliding Doors with Integrated Pleated Mesh",
-    description: "Multi-track uPVC sliding doors in Anthracite Grey color with integrated premium pleated mosquito mesh for a penthouse balcony in Indiranagar.",
+    id: "sys-4",
+    title: "Sliding Doors With Pleated Mesh",
+    description: "Wide sliding doors with integrated pleated mosquito mesh for balcony openings.",
     image: "https://5.imimg.com/data5/AL/LI/CS/SELLER-64612523/upvc-glass-double-door-500x500.jpg",
     category: "upvc",
-    location: "Indiranagar, Bangalore",
-    completedYear: 2024,
-    specs: {
-      system: "uPVC Sliding Doors",
-      series: "112mm Multi-Track Sliding",
-      glass: "5mm + 9Ar + 5mm DGU Tinted",
-      color: "Anthracite Grey"
-    }
+    location: "Rajahmundry",
+    completedYear: 2026,
+    specs: { system: "uPVC Sliding Doors", series: "Multi-Track Sliding", glass: "Toughened Glass Options", color: "White / Colour Options" }
   }
 ];
 
+// Verified public rating only. Add named customer reviews here as they are collected.
 export const testimonialsList: Testimonial[] = [
   {
-    id: "t-1",
-    name: "Subhash Chandran",
-    role: "Homeowner",
-    content: "We installed uPVC windows for our entire independent house in Jayanagar. The soundproofing is remarkable. We live near a busy intersection, and once we close the windows, it is dead silent. Highly professional installation team.",
+    id: "t-justdial",
+    name: "Justdial Customers",
+    role: "Public listing rating",
+    content: "Rated 4.6 from 6 ratings on Justdial for aluminium window work in Bommuru, Rajahmundry.",
     rating: 5,
-    location: "Jayanagar, Bangalore",
-    projectType: "uPVC Windows & Doors"
-  },
-  {
-    id: "t-2",
-    name: "Architect Anjali Mehta",
-    role: "Lead Architect, Mehta & Associates",
-    content: "As an architect, I am very picky about profiles and alignment. Daddy uPVC has fabricated and installed profiles for three of my villa projects. Their attention to detail on gaskets, corner joints, and silicone sealing is top-tier.",
-    rating: 5,
-    location: "HSR Layout, Bangalore",
-    projectType: "Architectural Aluminium Sliding Systems"
-  },
-  {
-    id: "t-3",
-    name: "Murali Krishna",
-    role: "Villa Owner",
-    content: "Highly recommend their pleated mosquito mesh systems. It slides smoothly and disappears when not in use. Their 25 years of experience shows in how they handled our crooked masonry openings and made everything look perfectly level.",
-    rating: 5,
-    location: "Indiranagar, Bangalore",
-    projectType: "Pleated Mesh & uPVC Sliding Doors"
+    location: "Bommuru, Rajahmundry",
+    projectType: "Aluminium Windows"
   }
 ];
 
@@ -172,52 +113,52 @@ export const faqsList: FAQ[] = [
   {
     id: "faq-1",
     question: "What is the difference between uPVC and Aluminium windows?",
-    answer: "uPVC is excellent for thermal insulation, energy efficiency, and noise reduction (acoustic damping) at a lower relative cost, making it ideal for residential rooms. Aluminium offers higher structural strength, allowing for slimmer frames and much larger glass panes, which makes it suitable for massive sliding balcony doors and high-rise buildings.",
+    answer: "uPVC is excellent for thermal insulation, energy efficiency, and noise reduction at a lower relative cost, making it ideal for residential rooms. Aluminium offers higher structural strength, allowing for slimmer frames and much larger glass panes, which makes it suitable for massive sliding balcony doors.",
     category: "general"
   },
   {
     id: "faq-2",
     question: "How long does a typical home installation take?",
-    answer: "Once site measurements are finalized, custom fabrication at our local fabrication facility takes about 7 to 10 days. The actual installation of windows in your home is fast, typically completed within 1 to 2 days depending on the number of units. We ensure minimal disruption and clean up after the job.",
+    answer: "Once site measurements are finalized, custom fabrication at our Bommuru workshop typically takes about 7 to 10 days. Installation is usually completed within 1 to 2 days depending on the number of units. We confirm the exact timeline with your quotation.",
     category: "installation"
   },
   {
     id: "faq-3",
     question: "Do you offer soundproofing glass?",
-    answer: "Yes. For acoustic damping, we recommend Double Glazed Units (DGU) with varying glass thicknesses (e.g., 6mm + 12mm air gap + 5mm glass) or laminated acoustic glass. This setup can reduce incoming street noise by up to 35 to 40 decibels.",
+    answer: "Yes. For noise reduction we can quote double glazed units or laminated glass options. Send your opening sizes on WhatsApp and we will recommend the right glass for your road-facing rooms.",
     category: "upvc"
   },
   {
     id: "faq-4",
     question: "What warranty do you provide on your profiles?",
-    answer: "We provide a 20-year warranty on our uPVC profiles against discoloration, cracking, or warping under UV exposure. We also provide a 2 to 5-year warranty on locking hardware, sliding rollers, and gaskets depending on the chosen grade.",
+    answer: "Warranty terms depend on the profile and hardware grade you choose. We confirm the exact profile, hardware and gasket warranty in writing with your final quotation, before you pay.",
     category: "general"
   },
   {
     id: "faq-5",
-    question: "Do you remove and dispose of our old wooden or steel windows?",
-    answer: "Yes, we offer complete replacement services. Our team will carefully dismantle your existing wooden, steel, or old aluminium windows, clear the opening, install the new uPVC/aluminium frames, and handle the removal of old scrap if requested.",
+    question: "Do you remove old wooden or steel windows?",
+    answer: "Yes, we offer replacement services. Our team can dismantle existing wooden, steel or old aluminium windows, clear the opening and install the new frames. Mention it during site measurement so it is included in the quote.",
     category: "installation"
+  },
+  {
+    id: "faq-6",
+    question: "How do I get a price quote?",
+    answer: "Call +91 73370 13989 or WhatsApp +91 95056 83584 with your area and approximate window sizes or photos. Site measurement in Rajahmundry is free, and the final quotation is given in writing after measurement.",
+    category: "general"
   }
 ];
 
 export const serviceAreas: ServiceArea[] = [
   {
     id: "sa-1",
-    city: "Bengaluru (Bangalore)",
-    areas: ["Indiranagar", "Jayanagar", "Whitefield", "Koramangala", "HSR Layout", "Sarjapur", "Malleshwaram", "Sadashivanagar", "Yelahanka", "Electronic City", "Bellandur", "Bannerghatta"],
+    city: "Rajahmundry",
+    areas: ["Bommuru", "Dowleswaram", "Katheru", "Morampudi", "Danavaipeta", "Aryapuram", "Lalacheruvu", "Hukumpeta"],
     isMajor: true
   },
   {
     id: "sa-2",
-    city: "Mysuru (Mysore)",
-    areas: ["Gokulam", "Vontikoppal", "Jayalakshmipuram", "Vijayanagar"],
-    isMajor: false
-  },
-  {
-    id: "sa-3",
-    city: "Tumakuru (Tumkur)",
-    areas: ["Siddhartha Nagar", "Sira Road", "Kyathasandra"],
+    city: "Nearby Areas",
+    areas: ["Rajanagaram", "Diwancheruvu", "Vemagiri", "Kadiyam", "Korukonda"],
     isMajor: false
   }
 ];

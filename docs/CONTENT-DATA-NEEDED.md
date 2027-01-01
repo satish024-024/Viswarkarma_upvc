@@ -5,7 +5,7 @@ This is a structured checklist of all real business information, assets, and pri
 ---
 
 ## 📞 1. Contact & Identity Information
-- [ ] **Official Business Name** (e.g., "Daddy uPVC & Aluminium", or official registered trade name)
+- [ ] **Official Business Name** (e.g., "Viswakarma uPVC & Aluminium", or official registered trade name)
 - [ ] **Call Phone Number** (Primary customer service number)
 - [ ] **WhatsApp Number** (Cell number that will receive the compiled configurator messages)
 - [ ] **Email Address** (e.g., info@businessname.com)
@@ -19,7 +19,7 @@ This is a structured checklist of all real business information, assets, and pri
 - [ ] **Company Logo** (High-res SVG, PNG, or Vector format)
 - [ ] **Hero Media Asset** (A premium video loop showing extrusion machines or installers sealing window apertures, or high-res photographs of villas)
 - [ ] **Factory Photographs** (Peenya production line photos showing corner fusion welding, profile extrusion bays, or glass assembly areas)
-- [ ] **Project Gallery Photos** (Photos of actual completed sites in Bangalore/Karnataka)
+- [ ] **Project Gallery Photos** (Photos of actual completed sites in Rajahmundry)
   - Villa uPVC wood-finish installations
   - Penthouse sliding glass panels
   - Balcony frameless railing setups
@@ -55,7 +55,7 @@ This is a structured checklist of all real business information, assets, and pri
 ---
 
 ## 📝 5. Editorial Copy & Social Proof
-- [ ] **About Us Heritage Copy** (More details on how the family-run business started 25+ years ago, credentials, and factory setup)
-- [ ] **Testimonials** (Quotes, names, project configurations, and Bangalore locations of previous happy clients)
-- [ ] **Service Areas list** (Served localities inside Bangalore, Mysuru, Tumakuru, and Mangaluru)
+- [ ] **About Us Heritage Copy** (More details on how the family-run business started (owner to confirm year), credentials, and factory setup)
+- [ ] **Testimonials** (Quotes, names, project configurations, and Rajahmundry locations of previous happy clients)
+- [ ] **Service Areas list** (Served localities around Rajahmundry)
 - [ ] **Common FAQ Questions** (Specific warnings or tips for local masonry openings, monsoon sealing, or glass strength standards)

@@ -625,7 +625,7 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
                           </label>
                           <Input
                             type="tel"
-                            placeholder="9886012345"
+                            placeholder="9505683584"
                             value={state.customerPhone}
                             onChange={(e) => setState(prev => ({ ...prev, customerPhone: e.target.value }))}
                           />
@@ -634,10 +634,10 @@ export default function Configurator({ initialFamily }: ConfiguratorProps) {
                         <div className="grid grid-cols-2 gap-4">
                           <div>
                             <label className="text-xs font-semibold text-brand-primary block mb-1">
-                              City / Area (Karnataka) *
+                              City / Area (Rajahmundry) *
                             </label>
                             <Input
-                              placeholder="Indiranagar, Bangalore"
+                              placeholder="Bommuru, Rajahmundry"
                               value={state.customerCity}
                               onChange={(e) => setState(prev => ({ ...prev, customerCity: e.target.value }))}
                             />

@@ -4,8 +4,8 @@ import { MapPin, Truck } from 'lucide-react';
 import { serviceAreas } from '@/lib/data/business';
 
 export const metadata = {
-  title: 'Service Areas & Locations Served | Daddy uPVC & Aluminium',
-  description: 'Daddy uPVC serves Bangalore (Whitefield, Indiranagar, Jayanagar), Mysuru, and Tumakuru, providing direct transport and professional installation.',
+  title: 'Service Areas & Locations Served | Viswakarma uPVC & Aluminium',
+  description: 'Viswakarma uPVC serves Rajahmundry (Bommuru, Dowleswaram, Katheru), Rajanagaram and nearby East Godavari areas, providing direct transport and professional installation.',
 };
 
 export default function ServiceAreasPage() {
@@ -16,7 +16,7 @@ export default function ServiceAreasPage() {
       <div className="space-y-3 max-w-2xl">
         <span className="text-xs font-bold text-brand-secondary uppercase tracking-wider block">OUR REGIONAL REACH</span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-primary tracking-tight">
-          Areas We Serve Across Karnataka
+          Areas We Serve Around Rajahmundry
         </h1>
         <p className="text-sm text-brand-muted leading-relaxed">
           From our local fabrication plant, we dispatch custom window sashes and technicians directly to building sites.

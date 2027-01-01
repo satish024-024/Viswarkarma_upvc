@@ -62,10 +62,10 @@ export default function Header() {
           {/* Logo / Title */}
           <Link href="/" className="flex items-center gap-2 group">
             <div className="w-10 h-10 rounded-lg bg-brand-primary flex items-center justify-center text-white font-bold transition-transform duration-300 group-hover:scale-105">
-              D
+              V
             </div>
             <div>
-              <span className="text-base font-bold text-brand-primary block tracking-tight">Daddy</span>
+              <span className="text-base font-bold text-brand-primary block tracking-tight">Viswakarma</span>
               <span className="text-[10px] font-bold text-brand-secondary block uppercase tracking-wider -mt-1.5">uPVC & Aluminium</span>
             </div>
           </Link>

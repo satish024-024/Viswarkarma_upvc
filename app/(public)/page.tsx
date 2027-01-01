@@ -32,13 +32,13 @@ export default function Homepage() {
             {/* Left: Text & Key Actions */}
             <div className="lg:col-span-7 space-y-6 sm:space-y-8">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-brand-accent text-brand-accent-text">
-                <Award className="w-3.5 h-3.5" /> 25+ Years Family-Run Fabrication
+                <Award className="w-3.5 h-3.5" /> Family-Run Fabrication in Bommuru
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-primary leading-tight">
-                Architectural <span className="text-brand-secondary font-medium">uPVC & Aluminium</span> Windows and Doors
+                uPVC & Aluminium <span className="text-brand-secondary font-medium">Windows and Doors</span> in Rajahmundry
               </h1>
               <p className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-xl">
-                We custom-fabricate high-performance window & door systems directly at our local fabrication workshop, ensuring precision insulation, soundproofing, and structural strength for your home.
+                We custom-fabricate window and door systems at our Bommuru workshop and install them across Rajahmundry. Free site measurement, written quotation, WhatsApp quote in minutes.
               </p>
               
               {/* Primary Actions - Highly visible, no scroll needed */}
@@ -66,10 +66,10 @@ export default function Homepage() {
               {/* Quick trust bullet checklist */}
               <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs font-semibold text-brand-primary pt-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-brand-secondary">✓</span> 20-Year Profile Warranty
+                  <span className="text-brand-secondary">✓</span> Profile Warranty Support
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-brand-secondary">✓</span> German Multi-Point Locks
+                  <span className="text-brand-secondary">✓</span> Multi-Point Locks
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-brand-secondary">✓</span> Demolition of Old Frames
@@ -170,7 +170,7 @@ export default function Homepage() {
                       {/* Video Caption info */}
                       <div className="absolute bottom-3 left-3 right-3 text-left z-10">
                         <span className="text-[9px] font-bold text-brand-secondary block uppercase tracking-wider">Video Guide</span>
-                        <span className="text-xs font-semibold text-white block mt-0.5">Bangalore Workshop Tour (1:45)</span>
+                        <span className="text-xs font-semibold text-white block mt-0.5">Bommuru Workshop</span>
                       </div>
                     </div>
 
@@ -191,19 +191,19 @@ export default function Homepage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-brand-primary text-white rounded-2xl py-8 px-6 sm:px-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <div className="space-y-1">
-            <span className="block text-3xl font-extrabold text-brand-secondary">25+</span>
-            <span className="block text-xs uppercase tracking-wider text-slate-300">Years Industry Trust</span>
+            <span className="block text-3xl font-extrabold text-brand-secondary">Free</span>
+            <span className="block text-xs uppercase tracking-wider text-slate-300">Site Measurement</span>
           </div>
           <div className="space-y-1 border-l border-slate-700/60 pl-4">
-            <span className="block text-3xl font-extrabold text-brand-secondary">5,000+</span>
-            <span className="block text-xs uppercase tracking-wider text-slate-300">Windows Fabricated</span>
+            <span className="block text-3xl font-extrabold text-brand-secondary">Custom</span>
+            <span className="block text-xs uppercase tracking-wider text-slate-300">Sizes, Made To Order</span>
           </div>
           <div className="space-y-1 border-l border-slate-700/60 pl-4">
             <span className="block text-3xl font-extrabold text-brand-secondary">100%</span>
             <span className="block text-xs uppercase tracking-wider text-slate-300">In-house Installation</span>
           </div>
           <div className="space-y-1 border-l border-slate-700/60 pl-4">
-            <span className="block text-3xl font-extrabold text-brand-secondary">Bangalore</span>
+            <span className="block text-3xl font-extrabold text-brand-secondary">Rajahmundry</span>
             <span className="block text-xs uppercase tracking-wider text-slate-300">Local Workshop</span>
           </div>
         </div>
@@ -216,7 +216,7 @@ export default function Homepage() {
           <div className="lg:col-span-6 space-y-6">
             <span className="text-xs font-bold text-brand-secondary uppercase tracking-wider block">HIGH PERFORMANCE SYSTEMS</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-primary tracking-tight">
-              German-Engineered uPVC Systems
+              uPVC Systems, Custom Fabricated
             </h2>
             <p className="text-brand-muted text-sm leading-relaxed">
               Our uPVC profiles are formulated with special UV stabilizers to withstand intense tropical heat without yellowing, cracking, or turning brittle. Equipped with double-gasket insulation and multi-chambered sash frames, they are the gold standard for peaceful, dust-free indoor living.
@@ -381,12 +381,12 @@ export default function Homepage() {
       {/* 5. PROJECTS / TRUST SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-bold text-brand-secondary uppercase tracking-wider block">OUR FABRICATION PORTFOLIO</span>
+          <span className="text-xs font-bold text-brand-secondary uppercase tracking-wider block">WHAT WE MAKE</span>
           <h2 className="text-3xl font-extrabold tracking-tight text-brand-primary">
-            Featured Balcony & Villa Installations
+            Systems We Fabricate
           </h2>
           <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
-            Take a look at some of our actual residential installations carried out across Bangalore, engineered for sound isolation, safety, and modern looks.
+            Examples of the window, door, mesh and glass systems we fabricate to custom sizes in Rajahmundry. Send your opening sizes on WhatsApp for a quote.
           </p>
         </div>
 

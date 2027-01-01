@@ -3,7 +3,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { faqsList } from '@/lib/data/business';
 
 export const metadata = {
-  title: 'Frequently Asked Questions | Daddy uPVC & Aluminium',
+  title: 'Frequently Asked Questions | Viswakarma uPVC & Aluminium',
   description: 'Find answers about uPVC vs aluminium window profiles, double-glazing specifications, sound insulation, in-house manufacturing, and home installations.',
 };
 

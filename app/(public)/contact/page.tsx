@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Clock, MessageSquare, Shield } from 'lucide-react';
+import { Phone, MapPin, Clock, MessageSquare, Shield } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -23,7 +23,7 @@ export default function ContactPage() {
       return;
     }
 
-    const whatsappMessage = `Hello Daddy uPVC & Aluminium! I have a general enquiry:
+    const whatsappMessage = `Hello Viswakarma uPVC & Aluminium! I have a general enquiry:
 - Name: ${formData.name}
 - Phone: ${formData.phone}
 - Location: ${formData.city}
@@ -99,7 +99,7 @@ export default function ContactPage() {
                     </label>
                     <Input 
                       type="tel"
-                      placeholder="9886012345"
+                      placeholder="9505683584"
                       value={formData.phone}
                       onChange={(e) => setFormData({...formData, phone: e.target.value})}
                       required
@@ -112,7 +112,7 @@ export default function ContactPage() {
                       City / Area *
                     </label>
                     <Input 
-                      placeholder="Indiranagar, Bangalore"
+                      placeholder="Bommuru, Rajahmundry"
                       value={formData.city}
                       onChange={(e) => setFormData({...formData, city: e.target.value})}
                       required
@@ -155,7 +155,7 @@ export default function ContactPage() {
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-brand-secondary flex-shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-brand-primary block">Bangalore Fabrication Facility</span>
+                  <span className="font-bold text-brand-primary block">Bommuru Fabrication Workshop</span>
                   <span className="text-brand-muted mt-0.5 block leading-relaxed">{businessSettings.address}</span>
                 </div>
               </li>
@@ -171,11 +171,11 @@ export default function ContactPage() {
               </li>
 
               <li className="flex items-start gap-3">
-                <Mail className="w-4 h-4 text-brand-secondary flex-shrink-0 mt-0.5" />
+                <MessageSquare className="w-4 h-4 text-brand-secondary flex-shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-brand-primary block">Email Specialist</span>
-                  <a href={`mailto:${businessSettings.email}`} className="text-brand-muted block mt-0.5 hover:underline">
-                    {businessSettings.email}
+                  <span className="font-bold text-brand-primary block">WhatsApp for Quote</span>
+                  <a href={`https://wa.me/${businessSettings.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="text-brand-muted block mt-0.5 hover:underline">
+                    +91 95056 83584
                   </a>
                 </div>
               </li>
