@@ -1,12 +1,19 @@
 export type ProductFamily = 'upvc' | 'aluminium';
+export type ProductCategory = 'windows' | 'doors' | 'mesh' | 'glass';
+export type PricingMode = 'per_sqft' | 'per_unit' | 'quote_only';
 
 export interface ProductType {
   id: string;
   name: string;
   family: ProductFamily;
+  category: ProductCategory;
+  universalFamily?: boolean; // true for Mesh & Glass items available under either material
   description: string;
-  basePricePerSqFt: number; // base price in INR
+  basePricePerSqFt: number; // base rate in INR (per sq.ft, or per unit when pricingMode === 'per_unit')
+  priceRangeLabel: string; // e.g. "Est. ₹450–₹600 / sq.ft*"
+  pricingMode?: PricingMode;
   image?: string;
+  imageFit?: 'cover' | 'contain';
   supportedSeries: string[]; // series IDs that support this type
 }
 
@@ -51,9 +58,10 @@ export interface HardwareOption {
 
 export interface ConfiguratorState {
   family: ProductFamily;
+  category: ProductCategory;
   typeId: string;
   seriesId: string;
-  totalAreaSqFt: number; // combined area across all windows/doors
+  totalAreaSqFt: number; // combined area across all windows/doors (or unit count for per-unit doors)
   colorId: string;
   glassId: string;
   meshId: string;
@@ -68,6 +76,7 @@ export interface ConfiguratorState {
 }
 
 export interface PriceBreakdown {
+  pricingMode: PricingMode;
   areaSqFt: number;
   basePricePerSqFt: number;
   seriesModifierPerSqFt: number;

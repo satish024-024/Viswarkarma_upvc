@@ -1,152 +1,367 @@
-import { ProductType, ProductSeries, ColorOption, GlassOption, MeshOption, HardwareOption } from '../types';
+import {
+  ProductType,
+  ProductSeries,
+  ColorOption,
+  GlassOption,
+  MeshOption,
+  HardwareOption,
+  ProductCategory,
+} from '../types';
 
+export const TYPE_CATEGORIES: {
+  id: ProductCategory;
+  label: string;
+  description: string;
+}[] = [
+  { id: 'windows', label: 'Windows', description: 'Sliding, casement, fixed & more' },
+  { id: 'doors', label: 'Doors', description: 'Balcony, French, bi-fold & panel' },
+  { id: 'mesh', label: 'Mesh', description: 'Pleated, sliding & SS304 screens' },
+  { id: 'glass', label: 'Glass', description: 'Railings, shower & facade glass' },
+];
+
+// All 29 catalogue designs with exact catalogue imagery and lower-mid India 2026-27 estimate rates.
 export const productTypes: ProductType[] = [
+  // ── uPVC Windows (12) ────────────────────────────────────────────────────────
   {
-    id: "sliding_window",
-    name: "uPVC Sliding Window",
+    id: "upvc-sliding-window",
+    name: "uPVC Sliding Windows",
     family: "upvc",
+    category: "windows",
     description: "Space-saving horizontal sliding panels with interlocking brush seals.",
-    basePricePerSqFt: 500, // Lower-mid of ₹450–₹650 India 2026-27 estimate
-    supportedSeries: ["60mm_series", "80mm_series", "88mm_series"]
+    basePricePerSqFt: 500,
+    priceRangeLabel: "Est. ₹450–₹600 / sq.ft*",
+    image: "/images/cat-upvc.jpg",
+    supportedSeries: ["60mm_series", "80mm_series", "88mm_series"],
   },
   {
-    id: "three_track_mesh_window",
-    name: "uPVC 3-Track Mesh Slider",
+    id: "upvc-3track-mesh-slider",
+    name: "uPVC 3-Track Mesh Sliding Windows",
     family: "upvc",
+    category: "windows",
     description: "2 glass shutters + 1 built-in mosquito mesh shutter on a 3-track frame.",
-    basePricePerSqFt: 620, // Lower-mid of ₹550–₹800 estimate
-    supportedSeries: ["80mm_series", "88mm_series", "112mm_series"]
+    basePricePerSqFt: 620,
+    priceRangeLabel: "Est. ₹550–₹720 / sq.ft*",
+    image: "/images/upvc-3track-mesh.jpg",
+    supportedSeries: ["80mm_series", "88mm_series", "112mm_series"],
   },
   {
-    id: "casement_window",
-    name: "uPVC Casement Window",
+    id: "upvc-casement-window",
+    name: "uPVC Casement Windows",
     family: "upvc",
-    description: "Classic side-hung openable window that swings outward, offering 100% ventilation.",
-    basePricePerSqFt: 620, // Lower-mid of ₹550–₹850 estimate
-    supportedSeries: ["60mm_series", "80mm_series", "88mm_series"]
+    category: "windows",
+    description: "Classic side-hung openable window that swings outward for full ventilation.",
+    basePricePerSqFt: 620,
+    priceRangeLabel: "Est. ₹550–₹750 / sq.ft*",
+    image: "/images/upvc-casement.jpg",
+    imageFit: "contain",
+    supportedSeries: ["60mm_series", "80mm_series", "88mm_series"],
   },
   {
-    id: "tilt_turn_window",
-    name: "uPVC Tilt & Turn Window",
+    id: "upvc-tilt-turn-window",
+    name: "uPVC Tilt & Turn Windows",
     family: "upvc",
-    description: "Dual-action window: tilt inward for gentle airflow or turn fully open for cleaning.",
-    basePricePerSqFt: 780, // Lower-mid of ₹700–₹1,000 estimate
-    supportedSeries: ["60mm_series", "80mm_series", "88mm_series"]
+    category: "windows",
+    description: "Dual-action window: tilt inward for airflow or turn fully open for cleaning.",
+    basePricePerSqFt: 780,
+    priceRangeLabel: "Est. ₹700–₹900 / sq.ft*",
+    image: "/images/upvc-tilt-turn.jpg",
+    supportedSeries: ["60mm_series", "80mm_series", "88mm_series"],
   },
   {
-    id: "top_hung_window",
-    name: "uPVC Top-Hung / Awning",
+    id: "upvc-top-hung-window",
+    name: "uPVC Top-Hung / Awning Windows",
     family: "upvc",
+    category: "windows",
     description: "Top-hinged outward opening shutter that keeps light rain out while ventilating.",
-    basePricePerSqFt: 620, // Lower-mid of ₹550–₹800 estimate
-    supportedSeries: ["60mm_series", "80mm_series"]
+    basePricePerSqFt: 620,
+    priceRangeLabel: "Est. ₹550–₹720 / sq.ft*",
+    image: "/images/upvc-top-hung.jpg",
+    supportedSeries: ["60mm_series", "80mm_series"],
   },
   {
-    id: "ventilator_window",
-    name: "Bathroom Ventilator / Louver",
+    id: "upvc-bay-window",
+    name: "uPVC Bay Windows",
     family: "upvc",
-    description: "Compact moisture-proof bathroom louver window with optional exhaust fan cutout.",
-    basePricePerSqFt: 350, // Lower-mid of ₹300–₹450 estimate
-    supportedSeries: ["60mm_series"]
+    category: "windows",
+    description: "Angled three- or five-panel projecting window adding daylight and ledge space.",
+    basePricePerSqFt: 920,
+    priceRangeLabel: "Est. ₹800–₹1,100 / sq.ft*",
+    image: "/images/upvc-corner-window.jpg",
+    supportedSeries: ["80mm_series", "88mm_series"],
   },
   {
-    id: "fixed_window",
-    name: "Fixed Window / Partition",
+    id: "upvc-arch-window",
+    name: "uPVC Arch Windows",
     family: "upvc",
-    description: "Non-operational picture window or office partition designed for maximum light.",
-    basePricePerSqFt: 400, // Lower-mid of ₹350–₹550 estimate
-    supportedSeries: ["60mm_series", "80mm_series"]
+    category: "windows",
+    description: "Custom heat-bent curved-top uPVC windows for arched villa elevations.",
+    basePricePerSqFt: 920,
+    priceRangeLabel: "Est. ₹800–₹1,100 / sq.ft*",
+    image: "/images/upvc-georgian-bar.jpg",
+    supportedSeries: ["60mm_series", "80mm_series"],
   },
   {
-    id: "sliding_door",
-    name: "uPVC Sliding Door",
+    id: "upvc-georgian-bar-window",
+    name: "uPVC Georgian Bar Windows",
     family: "upvc",
-    description: "Wide balcony doors sliding on heavy-duty reinforced tracks.",
-    basePricePerSqFt: 580, // Lower-mid of ₹500–₹900 estimate
-    supportedSeries: ["80mm_series", "88mm_series", "112mm_series"]
+    category: "windows",
+    description: "Classic colonial multi-pane grid look sealed inside low-maintenance frames.",
+    basePricePerSqFt: 920,
+    priceRangeLabel: "Est. ₹800–₹1,100 / sq.ft*",
+    image: "/images/upvc-georgian-bar.jpg",
+    supportedSeries: ["60mm_series", "80mm_series", "88mm_series"],
   },
   {
-    id: "openable_door",
-    name: "uPVC French Double Door",
+    id: "upvc-fixed-window",
+    name: "uPVC Fixed Windows",
     family: "upvc",
-    description: "Heavy-duty double-leaf swing door with multi-point lock cylinders.",
-    basePricePerSqFt: 680, // Lower-mid of ₹600–₹950 estimate
-    supportedSeries: ["80mm_series", "88mm_series"]
+    category: "windows",
+    description: "Non-opening glass panel sealed directly inside a frame for maximum daylight.",
+    basePricePerSqFt: 400,
+    priceRangeLabel: "Est. ₹350–₹500 / sq.ft*",
+    image: "/images/casement-window.jpg",
+    imageFit: "contain",
+    supportedSeries: ["60mm_series", "80mm_series"],
   },
   {
-    id: "slide_fold_door",
-    name: "uPVC Slide & Fold (Bi-Fold)",
+    id: "upvc-floor-to-ceiling-fixed",
+    name: "Floor-to-Ceiling Fixed Glass Window",
     family: "upvc",
-    description: "Concertina folding glass door that stacks panels aside for a wide open wall.",
-    basePricePerSqFt: 900, // Lower-mid of ₹800–₹1,200 estimate
-    supportedSeries: ["80mm_series", "88mm_series", "112mm_series"]
+    category: "windows",
+    description: "Full-height architectural picture window spanning from floor slab to ceiling.",
+    basePricePerSqFt: 440,
+    priceRangeLabel: "Est. ₹380–₹520 / sq.ft*",
+    image: "/images/floor-ceiling-fixed.jpg",
+    supportedSeries: ["60mm_series", "80mm_series", "88mm_series"],
   },
   {
-    id: "lift_slide_door",
-    name: "uPVC Lift & Slide Door",
+    id: "upvc-corner-window",
+    name: "uPVC Corner Glass Windows",
     family: "upvc",
-    description: "Heavy-duty lift-and-slide patio door for tall spans with airtight sealing.",
-    basePricePerSqFt: 950, // Lower-mid of ₹800–₹1,200 estimate
-    supportedSeries: ["88mm_series", "112mm_series"]
+    category: "windows",
+    description: "Two windows meeting at a 90° corner for wide panoramic daylight.",
+    basePricePerSqFt: 920,
+    priceRangeLabel: "Est. ₹800–₹1,100 / sq.ft*",
+    image: "/images/upvc-corner-window.jpg",
+    supportedSeries: ["80mm_series", "88mm_series"],
+  },
+  {
+    id: "upvc-bathroom-ventilator",
+    name: "uPVC Bathroom Ventilator / Louver",
+    family: "upvc",
+    category: "windows",
+    description: "Moisture-proof frosted louver window with optional exhaust fan cutout.",
+    basePricePerSqFt: 350,
+    priceRangeLabel: "Est. ₹300–₹420 / sq.ft*",
+    image: "/images/upvc-ventilator.jpg",
+    supportedSeries: ["60mm_series"],
   },
 
-  // Aluminium equivalents (India 2026-27 lower-mid estimates)
+  // ── uPVC Doors (6) ───────────────────────────────────────────────────────────
   {
-    id: "alu_sliding_window",
-    name: "Aluminium Sliding (38mm)",
+    id: "upvc-french-door",
+    name: "uPVC French Doors",
+    family: "upvc",
+    category: "doors",
+    description: "Double-leaf swing door with multi-point locks for sit-outs and terraces.",
+    basePricePerSqFt: 680,
+    priceRangeLabel: "Est. ₹600–₹850 / sq.ft*",
+    image: "/images/upvc-double-door.jpg",
+    supportedSeries: ["80mm_series", "88mm_series"],
+  },
+  {
+    id: "upvc-sliding-door",
+    name: "uPVC Sliding Doors",
+    family: "upvc",
+    category: "doors",
+    description: "Wide balcony doors sliding on heavy-duty reinforced tracks.",
+    basePricePerSqFt: 580,
+    priceRangeLabel: "Est. ₹500–₹750 / sq.ft*",
+    image: "/images/hero-poster.jpg",
+    supportedSeries: ["80mm_series", "88mm_series", "112mm_series"],
+  },
+  {
+    id: "upvc-slide-fold-door",
+    name: "uPVC Slide & Fold (Bi-Fold) Doors",
+    family: "upvc",
+    category: "doors",
+    description: "Concertina folding glass door stacking panels aside to open up to 90% width.",
+    basePricePerSqFt: 900,
+    priceRangeLabel: "Est. ₹800–₹1,050 / sq.ft*",
+    image: "/images/upvc-slide-fold.jpg",
+    supportedSeries: ["80mm_series", "88mm_series", "112mm_series"],
+  },
+  {
+    id: "upvc-lift-slide-door",
+    name: "uPVC Lift & Slide Doors",
+    family: "upvc",
+    category: "doors",
+    description: "Heavy-duty lift-and-slide patio door for tall spans with airtight sealing.",
+    basePricePerSqFt: 950,
+    priceRangeLabel: "Est. ₹850–₹1,150 / sq.ft*",
+    image: "/images/glass-sliding-door.jpg",
+    supportedSeries: ["88mm_series", "112mm_series"],
+  },
+  {
+    id: "upvc-panel-door",
+    name: "uPVC Panel Doors",
+    family: "upvc",
+    category: "doors",
+    pricingMode: "per_unit",
+    description: "Solid moisture-proof panel door for bathrooms, kitchens and utility rooms.",
+    basePricePerSqFt: 8200,
+    priceRangeLabel: "Est. ₹7,500–₹9,500 / unit*",
+    image: "/images/upvc-modern.jpg",
+    supportedSeries: ["60mm_series", "80mm_series"],
+  },
+  {
+    id: "upvc-main-entrance-panel",
+    name: "uPVC Main Entrance Panel Door",
+    family: "upvc",
+    category: "doors",
+    pricingMode: "per_unit",
+    description: "Steel-reinforced decorative entrance panel door with multi-point lock.",
+    basePricePerSqFt: 11500,
+    priceRangeLabel: "Est. ₹9,500–₹14,500 / unit*",
+    image: "/images/upvc-main-door.jpg",
+    supportedSeries: ["80mm_series", "88mm_series"],
+  },
+
+  // ── Aluminium Windows & Partitions (4) ───────────────────────────────────────
+  {
+    id: "aluminium-sliding-window",
+    name: "Aluminium Sliding Windows (38mm)",
     family: "aluminium",
+    category: "windows",
     description: "Slimline 38mm architectural aluminium sliding profiles with integrated tracks.",
-    basePricePerSqFt: 520, // Lower-mid of ₹450–₹750 estimate
-    supportedSeries: ["alu_50mm_series", "alu_90mm_series"]
+    basePricePerSqFt: 520,
+    priceRangeLabel: "Est. ₹450–₹650 / sq.ft*",
+    image: "/images/cat-aluminium.jpg",
+    supportedSeries: ["alu_50mm_series", "alu_90mm_series"],
   },
   {
-    id: "alu_casement_window",
-    name: "Aluminium Casement Window",
+    id: "aluminium-casement-window",
+    name: "Aluminium Casement Windows",
     family: "aluminium",
-    description: "Flush architectural casement window with friction hinges.",
-    basePricePerSqFt: 680, // Lower-mid of ₹600–₹950 estimate
-    supportedSeries: ["alu_50mm_series", "alu_90mm_series"]
+    category: "windows",
+    description: "Flush architectural casement window with stainless steel friction hinges.",
+    basePricePerSqFt: 680,
+    priceRangeLabel: "Est. ₹600–₹820 / sq.ft*",
+    image: "/images/upvc-casement.jpg",
+    imageFit: "contain",
+    supportedSeries: ["alu_50mm_series", "alu_90mm_series"],
   },
   {
-    id: "alu_slim_system",
-    name: "Slim Architectural System",
+    id: "aluminium-slim-window",
+    name: "Slim Architectural Aluminium System",
     family: "aluminium",
-    description: "Minimal-sightline slim aluminium window & sliding wall system for modern homes.",
-    basePricePerSqFt: 1180, // Lower-mid of ₹1,000–₹1,800 estimate
-    supportedSeries: ["alu_90mm_series", "alu_120mm_series"]
+    category: "windows",
+    description: "Minimal-sightline slim aluminium window & sliding wall system.",
+    basePricePerSqFt: 1180,
+    priceRangeLabel: "Est. ₹1,000–₹1,450 / sq.ft*",
+    image: "/images/cat-aluminium.jpg",
+    supportedSeries: ["alu_90mm_series", "alu_120mm_series"],
   },
   {
-    id: "alu_fixed_window",
-    name: "Aluminium Fixed / Partition",
+    id: "office-partitions",
+    name: "Office Glass Partitions",
     family: "aluminium",
-    description: "Slim frame fixed picture window or office glass partition.",
-    basePricePerSqFt: 380, // Lower-mid of ₹300–₹500 estimate
-    supportedSeries: ["alu_50mm_series", "alu_90mm_series"]
+    category: "windows",
+    description: "Slim-framed glazed cabin walls for offices, clinics and study rooms.",
+    basePricePerSqFt: 380,
+    priceRangeLabel: "Est. ₹300–₹450 / sq.ft*",
+    image: "/images/hero-poster.jpg",
+    supportedSeries: ["alu_50mm_series", "alu_90mm_series"],
   },
+
+  // ── Aluminium Doors (2) ──────────────────────────────────────────────────────
   {
-    id: "alu_sliding_door",
-    name: "Aluminium Balcony Sliding Door",
+    id: "aluminium-balcony-door",
+    name: "Aluminium Balcony Sliding Doors",
     family: "aluminium",
+    category: "doors",
     description: "Large-pane sliding patio doors with low thresholds and heavy rollers.",
-    basePricePerSqFt: 750, // Lower-mid of ₹650–₹950 estimate
-    supportedSeries: ["alu_90mm_series", "alu_120mm_series"]
+    basePricePerSqFt: 750,
+    priceRangeLabel: "Est. ₹650–₹950 / sq.ft*",
+    image: "/images/glass-sliding-door.jpg",
+    supportedSeries: ["alu_90mm_series", "alu_120mm_series"],
   },
   {
-    id: "alu_folding_door",
-    name: "Aluminium Folding (Bi-Fold)",
+    id: "aluminium-folding-door",
+    name: "Aluminium Folding (Bi-Fold) Doors",
     family: "aluminium",
+    category: "doors",
     description: "Heavy-duty folding glass door system for balconies, decks and terraces.",
-    basePricePerSqFt: 1020, // Lower-mid of ₹900–₹1,400 estimate
-    supportedSeries: ["alu_90mm_series", "alu_120mm_series"]
+    basePricePerSqFt: 1020,
+    priceRangeLabel: "Est. ₹900–₹1,200 / sq.ft*",
+    image: "/images/upvc-slide-fold.jpg",
+    supportedSeries: ["alu_90mm_series", "alu_120mm_series"],
+  },
+
+  // ── Mesh (1 — works with uPVC & Aluminium) ───────────────────────────────────
+  {
+    id: "pleated-sliding-mesh",
+    name: "Pleated & Sliding Mesh",
+    family: "upvc",
+    category: "mesh",
+    universalFamily: true,
+    description: "Custom pleated, sliding fiberglass, or SS304 stainless steel mosquito mesh.",
+    basePricePerSqFt: 185,
+    priceRangeLabel: "Est. ₹40–₹250 / sq.ft*",
+    image: "/images/cat-mesh.jpg",
+    supportedSeries: ["60mm_series", "80mm_series", "alu_50mm_series", "alu_90mm_series"],
+  },
+
+  // ── Glass (4 — works with uPVC & Aluminium) ──────────────────────────────────
+  {
+    id: "glass-railing",
+    name: "Frameless Glass Railing",
+    family: "aluminium",
+    category: "glass",
+    universalFamily: true,
+    description: "10–12mm toughened or laminated glass balcony and staircase safety railings.",
+    basePricePerSqFt: 720,
+    priceRangeLabel: "Est. ₹650–₹850 / sq.ft*",
+    image: "/images/cat-glass.jpg",
+    supportedSeries: ["alu_50mm_series", "alu_90mm_series"],
   },
   {
-    id: "alu_openable_door",
-    name: "Aluminium Casement Door",
+    id: "glass-shower-partition",
+    name: "Frameless Glass Shower Partition",
     family: "aluminium",
-    description: "Modern architectural swing door with high-security locks.",
-    basePricePerSqFt: 820, // Lower-mid of ₹600–₹950+ range
-    supportedSeries: ["alu_50mm_series", "alu_90mm_series"]
-  }
+    category: "glass",
+    universalFamily: true,
+    description: "8–10mm toughened glass wet/dry bathroom separator with SS304 fittings.",
+    basePricePerSqFt: 520,
+    priceRangeLabel: "Est. ₹450–₹650 / sq.ft*",
+    image: "/images/glass-shower-partition.jpg",
+    supportedSeries: ["alu_50mm_series", "alu_90mm_series"],
+  },
+  {
+    id: "balcony-glass-enclosure",
+    name: "Balcony Glass Enclosure",
+    family: "aluminium",
+    category: "glass",
+    universalFamily: true,
+    description: "Full-height sliding or fixed toughened glass barrier against rain and dust.",
+    basePricePerSqFt: 750,
+    priceRangeLabel: "Est. ₹650–₹920 / sq.ft*",
+    image: "/images/cat-glass.jpg",
+    supportedSeries: ["alu_90mm_series", "alu_120mm_series"],
+  },
+  {
+    id: "elevation-glass",
+    name: "Elevation Glass & Facade",
+    family: "aluminium",
+    category: "glass",
+    universalFamily: true,
+    pricingMode: "quote_only",
+    description: "Curtain wall glazing and spider-fitted exterior glass facades.",
+    basePricePerSqFt: 0,
+    priceRangeLabel: "Quote on survey",
+    image: "/images/cat-aluminium.jpg",
+    supportedSeries: ["alu_90mm_series", "alu_120mm_series"],
+  },
 ];
 
 export const productSeries: ProductSeries[] = [
