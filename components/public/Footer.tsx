@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="lg:col-span-4 space-y-6">
           <Link href="/" className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-light.png" alt="Viswakarma uPVC & Aluminium logo" className="h-11 w-auto" />
+            <img src="/logo-god.png" alt="Viswakarma uPVC & Aluminium logo" className="h-11 w-auto" />
             <div>
               <span className="text-xl font-bold text-white block tracking-tight font-serif">Viswakarma</span>
               <span className="text-[10px] font-bold text-brand-secondary block uppercase tracking-wider -mt-1.5">uPVC & Aluminium</span>

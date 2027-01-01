@@ -27,17 +27,24 @@ export default function Homepage() {
   // Scrolling scrubs the hero video: scroll down, the slide opens.
   useEffect(() => {
     let raf = 0;
+    let target = 0;
+    const tick = () => {
+      const video = videoRef.current;
+      if (video && video.duration && !video.seeking) {
+        const diff = target - video.currentTime;
+        if (Math.abs(diff) > 0.02) video.currentTime += diff * 0.35;
+      }
+      raf = requestAnimationFrame(tick);
+    };
     const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const hero = heroRef.current, video = videoRef.current;
-        if (!hero || !video || !video.duration) return;
-        const total = hero.offsetHeight - window.innerHeight;
-        const progress = Math.min(1, Math.max(0, window.scrollY / total));
-        video.currentTime = progress * video.duration;
-      });
+      const hero = heroRef.current, video = videoRef.current;
+      if (!hero || !video || !video.duration) return;
+      const total = hero.offsetHeight - window.innerHeight;
+      const progress = Math.min(1, Math.max(0, window.scrollY / total));
+      target = progress * video.duration;
     };
     onScroll();
+    raf = requestAnimationFrame(tick);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
   }, []);
@@ -48,7 +55,7 @@ export default function Homepage() {
       {/* 1. HERO: scroll plays the door-opening video */}
       <section ref={heroRef} className="relative h-[220vh]">
         <div className="sticky top-0 h-screen overflow-hidden">
-          <video ref={videoRef} src="/hero-video.mp4" poster="/images/hero-poster.jpg" muted playsInline preload="auto" aria-label="Sliding door opening" className="absolute inset-0 h-full w-full object-cover" />
+          <video ref={videoRef} src="/hero-video.mp4" poster="/images/hero-poster.jpg" muted playsInline preload="auto" aria-label="Sliding door opening" className="absolute inset-0 h-full w-full object-cover"><source src="/hero-video-mobile.mp4" media="(max-width: 768px)" type="video/mp4" /></video>
           <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/55 to-transparent" />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
             <div className="max-w-2xl space-y-6">
