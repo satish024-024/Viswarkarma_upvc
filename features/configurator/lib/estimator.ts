@@ -5,18 +5,15 @@ export function calculatePrice(state: ConfiguratorState): PriceBreakdown {
   const {
     typeId,
     seriesId,
-    width,
-    height,
+    totalAreaSqFt,
     colorId,
     glassId,
     meshId,
     hardwareId,
-    unitsCount,
     installationRequired
   } = state;
 
-  const safeUnits = Math.max(1, Math.min(100, Number.isFinite(unitsCount) ? Math.round(unitsCount) : 1));
-  const areaSqFt = Math.max(0, width * height);
+  const areaSqFt = Number.isFinite(totalAreaSqFt) ? Math.max(0, totalAreaSqFt) : 0;
 
   // Find options
   const typeObj = productTypes.find(t => t.id === typeId) || productTypes[0];
@@ -38,20 +35,20 @@ export function calculatePrice(state: ConfiguratorState): PriceBreakdown {
   // Real-world window calculation formula:
   // Frame profiles cost is affected by color multiplier (wood finish foils are expensive).
   // Glass and mesh are independent of frame color.
-  // Hardware is a flat charge per unit.
+  // Hardware is a flat charge when area > 0.
   const profileCostPerSqFt = (basePricePerSqFt + seriesModifierPerSqFt) * colorMultiplier;
   const glassCostPerSqFt = glassModifierPerSqFt;
   const meshCostPerSqFt = meshModifierPerSqFt;
 
-  const unitPrice = Math.round(
-    (profileCostPerSqFt + glassCostPerSqFt + meshCostPerSqFt) * areaSqFt + hardwareModifierPerUnit
+  const hardwareCharge = areaSqFt > 0 ? hardwareModifierPerUnit : 0;
+  const subtotal = Math.round(
+    (profileCostPerSqFt + glassCostPerSqFt + meshCostPerSqFt) * areaSqFt + hardwareCharge
   );
+  const unitPrice = subtotal;
 
-  const subtotal = unitPrice * safeUnits;
-
-  // Installation charges (realistic: ₹60 per sq ft, minimum ₹1,500 flat per unit)
-  const installationPrice = installationRequired
-    ? Math.round(Math.max(1500, areaSqFt * 60) * safeUnits)
+  // Installation charges (realistic: ₹60 per sq ft, minimum ₹1,500 flat)
+  const installationPrice = installationRequired && areaSqFt > 0
+    ? Math.round(Math.max(1500, areaSqFt * 60))
     : 0;
 
   // 15% range for uncertainty in site alignment, locks, weather-stripping or custom scaffolding
@@ -59,8 +56,6 @@ export function calculatePrice(state: ConfiguratorState): PriceBreakdown {
   const estimatedMaxTotal = Math.round(estimatedMinTotal * 1.15);
 
   return {
-    width,
-    height,
     areaSqFt,
     basePricePerSqFt,
     seriesModifierPerSqFt,

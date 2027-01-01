@@ -9,6 +9,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  Calculator,
 } from 'lucide-react';
 import Configurator from '@/features/configurator/components/Configurator';
 import { ProductFamily } from '@/features/configurator/types';
@@ -79,15 +80,29 @@ const GALLERY_ITEMS = [
 export default function HomeConfigurator() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryKey | null>(null);
   const [presetKey, setPresetKey] = useState(0);
+  const [isEstimatorOpen, setIsEstimatorOpen] = useState(false);
+  const [openRequestId, setOpenRequestId] = useState(0);
 
   // Lightbox state for the gallery
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const lastGalleryTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const estimateHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const estimateSectionRef = useRef<HTMLDivElement | null>(null);
 
   const activeCategory = selectedCategory
     ? CATEGORIES.find((c) => c.id === selectedCategory)
     : undefined;
+
+  // Smooth-scroll to the configurator whenever it is explicitly opened
+  useEffect(() => {
+    if (!isEstimatorOpen || openRequestId === 0) return;
+    const frame = requestAnimationFrame(() => {
+      estimateSectionRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isEstimatorOpen, openRequestId]);
 
   // Lightbox keyboard handling
   useEffect(() => {
@@ -112,16 +127,16 @@ export default function HomeConfigurator() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [lightboxIndex]);
 
+  const handleOpenEstimator = () => {
+    setIsEstimatorOpen(true);
+    setOpenRequestId((n) => n + 1);
+  };
+
   const handleCategorySelect = (category: CategoryKey) => {
     setSelectedCategory(category);
     setPresetKey((k) => k + 1);
-
-    requestAnimationFrame(() => {
-      estimateHeadingRef.current?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
-    });
+    setIsEstimatorOpen(true);
+    setOpenRequestId((n) => n + 1);
   };
 
   const closeLightbox = () => {
@@ -206,6 +221,40 @@ export default function HomeConfigurator() {
           })}
         </div>
 
+        {/* Prominent Get Price Estimate CTA Card (navy + gold, right after category tiles) */}
+        <div className="max-w-4xl">
+          <button
+            type="button"
+            onClick={handleOpenEstimator}
+            aria-expanded={isEstimatorOpen}
+            aria-controls="estimate"
+            className="group w-full rounded-[16px] lg:rounded-[20px] bg-brand-primary border-2 border-brand-hero-gold/80 px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between gap-4 text-left shadow-[0_10px_28px_rgba(11,37,65,0.18)] hover:bg-brand-primary-hover active:scale-[0.99] transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+          >
+            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+              <span
+                aria-hidden="true"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-brand-hero-gold text-brand-primary flex items-center justify-center shrink-0 shadow-xs"
+              >
+                <Calculator className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={2.25} />
+              </span>
+              <div className="min-w-0">
+                <span className="block font-sans font-extrabold text-white text-[18px] sm:text-[21px] lg:text-[23px] leading-tight tracking-[-0.015em]">
+                  Get Price Estimate
+                </span>
+                <span className="block text-[12.5px] sm:text-[14px] text-brand-hero-action/95 mt-0.5 leading-snug">
+                  Enter your total sq.ft for an instant uPVC &amp; Aluminium guide
+                </span>
+              </div>
+            </div>
+            <span
+              aria-hidden="true"
+              className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brand-hero-gold text-brand-primary shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+            >
+              <ArrowRight className="w-5 h-5" strokeWidth={2.5} />
+            </span>
+          </button>
+        </div>
+
         {/* Mobile-only Compact Static Banner (skipped on desktop after the full hero) */}
         <div className="lg:hidden relative overflow-hidden rounded-[15px] bg-brand-primary w-full h-[112px] sm:h-[132px]">
           {/* Glazed door photo on the right */}
@@ -242,39 +291,53 @@ export default function HomeConfigurator() {
         </div>
       </div>
 
-      {/* Subtle Horizontal Divider */}
-      <hr className="my-7 lg:my-10 border-slate-200" />
-
-      {/* Full 6-Step Configurator Section */}
-      <div id="estimate" className="scroll-mt-[84px] space-y-4 lg:space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div className="space-y-1">
-            <h2
-              ref={estimateHeadingRef}
-              className="font-sans font-extrabold text-brand-primary tracking-[-0.025em] leading-[1.15] text-[25px] sm:text-[29px] lg:text-[38px] scroll-mt-[84px]"
-            >
-              Get a price estimate
-            </h2>
-            <p className="text-sm sm:text-base text-brand-muted max-w-2xl">
-              Configure uPVC or Aluminium systems, pick series, dimensions, glass, colour and mesh, then send your estimate on WhatsApp.
-            </p>
-          </div>
-          <Link
-            href="/quote"
-            className="text-sm font-semibold text-brand-bronze border-b border-brand-bronze pb-0.5 hover:text-brand-primary hover:border-brand-primary transition-colors whitespace-nowrap"
+      {/* Full 6-Step Configurator Section (hidden until customer opens it) */}
+      {isEstimatorOpen && (
+        <>
+          <hr className="my-7 lg:my-10 border-slate-200" />
+          <div
+            id="estimate"
+            ref={estimateSectionRef}
+            className="scroll-mt-[84px] space-y-4 lg:space-y-6"
           >
-            Open full-page estimator
-          </Link>
-        </div>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div className="space-y-1">
+                <h2 className="font-sans font-extrabold text-brand-primary tracking-[-0.025em] leading-[1.15] text-[25px] sm:text-[29px] lg:text-[38px]">
+                  Get a price estimate
+                </h2>
+                <p className="text-sm sm:text-base text-brand-muted max-w-2xl">
+                  Configure uPVC or Aluminium systems, pick series, total area (sq.ft), glass, colour and mesh, then send your estimate on WhatsApp.
+                </p>
+              </div>
+              <div className="flex items-center gap-4">
+                <Link
+                  href="/quote"
+                  className="text-sm font-semibold text-brand-bronze border-b border-brand-bronze pb-0.5 hover:text-brand-primary hover:border-brand-primary transition-colors whitespace-nowrap"
+                >
+                  Open full-page estimator
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setIsEstimatorOpen(false)}
+                  aria-label="Hide price estimator"
+                  className="inline-flex items-center gap-1 min-h-[38px] px-3 rounded-lg border border-brand-border bg-white text-xs font-bold text-brand-primary hover:bg-brand-light transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  Hide
+                </button>
+              </div>
+            </div>
 
-        <Configurator
-          key={presetKey}
-          embedded
-          initialFamily={activeCategory?.preset.family}
-          initialTypeId={activeCategory?.preset.typeId}
-          initialMeshId={activeCategory?.preset.meshId}
-        />
-      </div>
+            <Configurator
+              key={presetKey}
+              embedded
+              initialFamily={activeCategory?.preset.family}
+              initialTypeId={activeCategory?.preset.typeId}
+              initialMeshId={activeCategory?.preset.meshId}
+            />
+          </div>
+        </>
+      )}
 
       {/* Subtle Horizontal Divider */}
       <hr className="my-7 lg:my-10 border-slate-200" />

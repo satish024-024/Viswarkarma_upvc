@@ -38,11 +38,16 @@ export interface ConfiguratorProps {
 const STEPS = [
   { id: 1, name: 'System & Style', short: 'Style' },
   { id: 2, name: 'Profile Series', short: 'Series' },
-  { id: 3, name: 'Dimensions', short: 'Size' },
+  { id: 3, name: 'Total Area', short: 'Area' },
   { id: 4, name: 'Materials', short: 'Materials' },
   { id: 5, name: 'Contact & Handoff', short: 'Contact' },
   { id: 6, name: 'Estimated Quote', short: 'Summary' },
 ];
+
+const formatSqFt = (value: number) => {
+  if (!Number.isFinite(value) || value <= 0) return '0';
+  return Number.isInteger(value) ? String(value) : value.toFixed(1);
+};
 
 const TYPE_IMAGES: Record<string, string> = {
   sliding_window: '/images/upvc-sliding.jpg',
@@ -78,13 +83,11 @@ export default function Configurator({
       family,
       typeId: defaultType,
       seriesId: defaultSeries,
-      width: 4,
-      height: 4,
+      totalAreaSqFt: 20,
       colorId: 'white',
       glassId: 'single_5mm_clear',
       meshId: initialMeshId || 'none',
       hardwareId: 'standard',
-      unitsCount: 1,
       installationRequired: true,
       customerName: '',
       customerPhone: '',
@@ -136,20 +139,12 @@ export default function Configurator({
       return;
     }
     if (currentStep === 3) {
-      if (!Number.isFinite(state.width) || state.width < 1.5 || state.width > 12) {
-        setError('Width must be between 1.5 and 12 feet.');
-        return;
-      }
-      if (!Number.isFinite(state.height) || state.height < 1.5 || state.height > 10) {
-        setError('Height must be between 1.5 and 10 feet.');
-        return;
-      }
       if (
-        !Number.isInteger(state.unitsCount) ||
-        state.unitsCount < 1 ||
-        state.unitsCount > 100
+        !Number.isFinite(state.totalAreaSqFt) ||
+        state.totalAreaSqFt < 1 ||
+        state.totalAreaSqFt > 10000
       ) {
-        setError('Please enter a valid whole number of units (1–100).');
+        setError('Please enter a valid total area between 1 and 10,000 sq.ft.');
         return;
       }
     }
@@ -192,27 +187,13 @@ export default function Configurator({
     priceBreakdown
   );
 
-  // Helper to render SVG blueprint based on width/height proportions and type
+  // Helper to render representative SVG schematic for selected opening style
   const renderSVGBlueprint = () => {
-    const w = state.width;
-    const h = state.height;
     const isDoor = state.typeId.includes('door');
     const isSliding = state.typeId.includes('sliding');
 
-    // Proportional canvas sizing
-    const maxCanvas = 240;
-    let canvasW = maxCanvas;
-    let canvasH = maxCanvas;
-
-    if (w > h) {
-      canvasH = (h / w) * maxCanvas;
-    } else {
-      canvasW = (w / h) * maxCanvas;
-    }
-
-    // Minimum sizes for SVG visibility
-    canvasW = Math.max(96, canvasW);
-    canvasH = Math.max(96, canvasH);
+    const canvasW = isDoor ? 156 : 210;
+    const canvasH = isDoor ? 220 : 176;
 
     const frameColorHex = selectedColorObj.hex;
     const frameBorderColor = state.colorId === 'white' ? '#94a3b8' : '#1e293b';
@@ -223,7 +204,7 @@ export default function Configurator({
         height={canvasH}
         viewBox="0 0 100 100"
         className="transition-all duration-300 drop-shadow-md max-w-full"
-        aria-label={`Dynamic schematic preview of ${selectedTypeObj?.name || 'window'} at ${state.width} by ${state.height} feet`}
+        aria-label={`Illustrative schematic preview of ${selectedTypeObj?.name || 'window'}`}
       >
         {/* Outer Brick/Aperture bounds */}
         <rect
@@ -727,115 +708,61 @@ export default function Configurator({
                     </div>
                   )}
 
-                  {/* STEP 3: DIMENSIONS */}
+                  {/* STEP 3: TOTAL AREA */}
                   {currentStep === 3 && (
-                    <div className="space-y-7">
+                    <div className="space-y-6">
                       <div>
                         <p className="text-xs font-extrabold text-brand-bronze uppercase tracking-wider mb-1">
-                          1. Set Frame Dimensions (feet)
+                          Enter Total Area (sq.ft)
                         </p>
-                        <p className="text-xs sm:text-sm text-brand-muted mb-5">
-                          Enter approximate dimensions of the window/door opening. Exact sizes will be confirmed during our specialist survey.
+                        <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                          Add up all your windows or doors together. Exact sizes will be measured during our free site visit in Rajahmundry.
                         </p>
-
-                        <div className="space-y-6">
-                          {/* Width slider */}
-                          <div className="rounded-2xl border border-brand-border bg-brand-ivory/50 p-4 space-y-3">
-                            <div className="flex justify-between items-baseline text-sm">
-                              <span className="text-brand-primary font-extrabold text-[15px] tabular-nums">
-                                Width: {state.width} ft
-                              </span>
-                              <span className="text-xs font-semibold text-brand-muted">
-                                1.5 – 12 ft
-                              </span>
-                            </div>
-                            <input
-                              type="range"
-                              aria-label="Width in feet"
-                              min="1.5"
-                              max="12"
-                              step="0.5"
-                              value={state.width}
-                              onChange={(e) =>
-                                setState((prev) => ({
-                                  ...prev,
-                                  width: parseFloat(e.target.value),
-                                }))
-                              }
-                              className="w-full h-2.5 bg-brand-border rounded-lg appearance-none cursor-pointer accent-brand-primary"
-                            />
-                          </div>
-
-                          {/* Height slider */}
-                          <div className="rounded-2xl border border-brand-border bg-brand-ivory/50 p-4 space-y-3">
-                            <div className="flex justify-between items-baseline text-sm">
-                              <span className="text-brand-primary font-extrabold text-[15px] tabular-nums">
-                                Height: {state.height} ft
-                              </span>
-                              <span className="text-xs font-semibold text-brand-muted">
-                                1.5 – 10 ft
-                              </span>
-                            </div>
-                            <input
-                              type="range"
-                              aria-label="Height in feet"
-                              min="1.5"
-                              max="10"
-                              step="0.5"
-                              value={state.height}
-                              onChange={(e) =>
-                                setState((prev) => ({
-                                  ...prev,
-                                  height: parseFloat(e.target.value),
-                                }))
-                              }
-                              className="w-full h-2.5 bg-brand-border rounded-lg appearance-none cursor-pointer accent-brand-primary"
-                            />
-                          </div>
-                        </div>
                       </div>
 
-                      <div className="border-t border-brand-border pt-5 grid grid-cols-2 gap-3.5">
-                        <div>
-                          <label
-                            htmlFor="cfg-units"
-                            className="text-xs font-extrabold text-brand-primary uppercase tracking-wider block mb-2"
-                          >
-                            Number of Units
-                          </label>
+                      <div className="rounded-2xl border-2 border-brand-border bg-brand-ivory/60 p-4 sm:p-5 space-y-3">
+                        <label
+                          htmlFor="cfg-total-area"
+                          className="text-sm font-extrabold text-brand-primary block"
+                        >
+                          Total area (sq.ft)
+                        </label>
+                        <div className="relative">
                           <input
-                            id="cfg-units"
+                            id="cfg-total-area"
                             type="number"
-                            inputMode="numeric"
+                            inputMode="decimal"
                             min="1"
-                            max="100"
-                            step="1"
-                            value={state.unitsCount === 0 ? '' : state.unitsCount}
+                            max="10000"
+                            step="any"
+                            placeholder="e.g. 20"
+                            value={state.totalAreaSqFt === 0 ? '' : state.totalAreaSqFt}
                             onChange={(e) => {
                               const raw = e.target.value;
                               if (raw === '') {
-                                setState((prev) => ({ ...prev, unitsCount: 0 }));
+                                setState((prev) => ({ ...prev, totalAreaSqFt: 0 }));
                                 return;
                               }
-                              const parsed = Number(raw);
+                              const parsed = parseFloat(raw);
                               if (Number.isFinite(parsed)) {
                                 setState((prev) => ({
                                   ...prev,
-                                  unitsCount: Math.trunc(parsed),
+                                  totalAreaSqFt: Math.max(0, parsed),
                                 }));
                               }
                             }}
-                            className="flex h-12 w-full rounded-xl border-2 border-brand-border bg-white px-4 text-base font-bold text-brand-primary focus:border-brand-primary focus:outline-none tabular-nums"
+                            className="flex h-14 w-full rounded-xl border-2 border-brand-border bg-white pl-4 pr-16 text-xl font-extrabold text-brand-primary placeholder:text-brand-muted-light focus:border-brand-primary focus:outline-none tabular-nums"
                           />
-                        </div>
-                        <div>
-                          <span className="text-xs font-extrabold text-brand-primary uppercase tracking-wider block mb-2">
-                            Aperture Area
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-bold text-brand-bronze"
+                          >
+                            sq.ft
                           </span>
-                          <div className="h-12 flex items-center px-4 rounded-xl bg-brand-ivory border border-brand-hero-gold/60 text-base font-extrabold text-brand-primary tabular-nums">
-                            {(state.width * state.height).toFixed(2)} sq. ft.
-                          </div>
                         </div>
+                        <p className="text-xs sm:text-[13px] text-brand-muted leading-relaxed">
+                          Example: a <span className="font-bold text-brand-primary">4 × 5 ft window = 20 sq.ft</span>. Add all windows together (e.g., 3 windows of 20 sq.ft = 60 sq.ft).
+                        </p>
                       </div>
                     </div>
                   )}
@@ -1187,10 +1114,9 @@ export default function Configurator({
                             </span>
                           </div>
                           <div className="rounded-xl bg-brand-light/70 p-3">
-                            <span className="text-brand-muted block mb-0.5">Dimensions</span>
+                            <span className="text-brand-muted block mb-0.5">Total Area</span>
                             <span className="font-extrabold text-brand-primary tabular-nums">
-                              {state.width}ft × {state.height}ft (
-                              {(state.width * state.height).toFixed(1)} sq.ft)
+                              {formatSqFt(priceBreakdown.areaSqFt)} sq.ft
                             </span>
                           </div>
                           <div className="rounded-xl bg-brand-light/70 p-3">
@@ -1217,13 +1143,7 @@ export default function Configurator({
                               {selectedHardwareObj?.name}
                             </span>
                           </div>
-                          <div className="rounded-xl bg-brand-light/70 p-3">
-                            <span className="text-brand-muted block mb-0.5">Quantity</span>
-                            <span className="font-extrabold text-brand-primary tabular-nums">
-                              {state.unitsCount} units
-                            </span>
-                          </div>
-                          <div className="rounded-xl bg-brand-light/70 p-3">
+                          <div className="rounded-xl bg-brand-light/70 p-3 col-span-2">
                             <span className="text-brand-muted block mb-0.5">Installation</span>
                             <span className="font-extrabold text-brand-primary">
                               {state.installationRequired ? 'Included' : 'Supply Only'}
@@ -1319,19 +1239,19 @@ export default function Configurator({
           <div className="rounded-2xl border border-brand-border bg-brand-ivory/40 overflow-hidden shadow-xs">
             <div className="px-5 py-3.5 bg-brand-primary text-white flex items-center justify-between">
               <span className="text-xs font-extrabold uppercase tracking-wider">
-                Dynamic Schematic Preview
+                {currentStep === 3 ? 'Live Estimate Summary' : 'Style Preview & Estimate'}
               </span>
               <Scale className="w-4 h-4 text-brand-hero-gold" />
             </div>
 
-            <div className="p-5 sm:p-6 flex flex-col items-center justify-center min-h-[260px] sm:min-h-[290px] border-b border-brand-border bg-white">
-              {renderSVGBlueprint()}
-              <div className="mt-4 flex items-center gap-4 text-xs font-extrabold text-brand-primary bg-brand-ivory px-4 py-1.5 rounded-full border border-brand-hero-gold/60 tabular-nums">
-                <span>W: {state.width} ft</span>
-                <span className="text-brand-secondary">×</span>
-                <span>H: {state.height} ft</span>
+            {currentStep !== 3 && (
+              <div className="p-5 sm:p-6 flex flex-col items-center justify-center min-h-[240px] sm:min-h-[270px] border-b border-brand-border bg-white">
+                {renderSVGBlueprint()}
+                <div className="mt-4 flex items-center gap-2 text-xs font-extrabold text-brand-primary bg-brand-ivory px-4 py-1.5 rounded-full border border-brand-hero-gold/60 tabular-nums">
+                  <span>{formatSqFt(priceBreakdown.areaSqFt)} sq.ft total</span>
+                </div>
               </div>
-            </div>
+            )}
 
             <div className="p-5 sm:p-6 space-y-4">
               <h4 className="text-xs font-extrabold text-brand-bronze uppercase tracking-wider">
@@ -1339,9 +1259,9 @@ export default function Configurator({
               </h4>
               <div className="space-y-2.5 text-xs tabular-nums">
                 <div className="flex justify-between gap-3">
-                  <span className="text-brand-muted">Opening Area</span>
+                  <span className="text-brand-muted">Total Area</span>
                   <span className="font-bold text-brand-primary whitespace-nowrap">
-                    {priceBreakdown.areaSqFt.toFixed(1)} sq.ft
+                    {formatSqFt(priceBreakdown.areaSqFt)} sq.ft
                   </span>
                 </div>
                 <div className="flex justify-between gap-3">
@@ -1398,20 +1318,14 @@ export default function Configurator({
                       Security Lock Accessories ({selectedHardwareObj?.name})
                     </span>
                     <span className="font-bold text-brand-primary whitespace-nowrap shrink-0">
-                      +{formatINR(priceBreakdown.hardwareModifierPerUnit)}/unit
+                      +{formatINR(priceBreakdown.hardwareModifierPerUnit)}
                     </span>
                   </div>
                 )}
                 <div className="border-t border-brand-border pt-2.5 flex justify-between font-extrabold text-sm text-brand-primary">
-                  <span>Unit Price Subtotal</span>
-                  <span>{formatINR(priceBreakdown.unitPrice)}</span>
+                  <span>Material Subtotal</span>
+                  <span>{formatINR(priceBreakdown.subtotal)}</span>
                 </div>
-                {state.unitsCount > 1 && (
-                  <div className="flex justify-between text-brand-muted">
-                    <span>Subtotal ({state.unitsCount} Units)</span>
-                    <span className="font-bold">{formatINR(priceBreakdown.subtotal)}</span>
-                  </div>
-                )}
                 {state.installationRequired && (
                   <div className="flex justify-between text-brand-muted">
                     <span>Professional Installation Service</span>
