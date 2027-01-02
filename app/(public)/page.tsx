@@ -175,6 +175,34 @@ export default function Homepage() {
             </div>
           </div>
         </div>
+        {/* Find Us — Google Map */}
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="font-sans text-2xl sm:text-[28px] font-extrabold tracking-[-0.02em] text-brand-primary">
+              Find our workshop
+            </h2>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=Viswakarma+uPVC+%26+Aluminium+Bommuru+Rajahmundry+533124"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-bronze border-b border-brand-bronze pb-0.5 hover:text-brand-primary"
+            >
+              Get Directions
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
+          <p className="text-sm text-slate-600">{businessSettings.address}</p>
+          <div className="overflow-hidden rounded-2xl border border-brand-border">
+            <iframe
+              title="Viswakarma uPVC and Aluminium location map"
+              src="https://www.google.com/maps?q=Viswakarma+uPVC+%26+Aluminium+Bommuru+Rajahmundry+533124&output=embed"
+              className="w-full h-[320px] lg:h-[400px] border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </div>
       </section>
     </div>
   );
